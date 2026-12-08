@@ -1,0 +1,33 @@
+/* AI Job Mixer — brand layer. Loaded last on every page so it wins over legacy inline styles.
+   Only landing-page colours (tokens.css). One radius scale, one stroke, one shadow, one motion curve. */
+:root{--ease-out:cubic-bezier(.2,.7,.2,1);--dur:180ms;--stroke:1px;--focus:0 0 0 3px rgba(206,182,214,.55)}
+
+/* Wordmark: record mark + Inter Tight / Newsreader italic, same pairing as the hero */
+.wm{display:inline-flex!important;align-items:center;gap:10px;letter-spacing:0!important;text-transform:none!important;font:600 19px/1 var(--f-display)!important}
+.wm-mark{width:30px;height:30px;flex:none;display:block;transition:transform 600ms var(--ease-out)}
+.wm:hover .wm-mark{transform:rotate(-14deg)}
+.wm-t{letter-spacing:-.02em;white-space:nowrap}
+.wm-t em{font:italic 400 1.12em/1 var(--f-serif);letter-spacing:-.01em;color:color-mix(in srgb,currentColor 62%,var(--mauve))}
+.rail .sidebar .wm{justify-content:center;padding:0!important}
+.rail .sidebar .wm-t{display:none}
+
+/* Buttons: pill, 44px, calm hover (colour only, no bounce) */
+.cta,.btn,.pfb,.wbtn,.hbtn,.pill{border-radius:var(--r-pill)!important;transition:background-color var(--dur) var(--ease-out),color var(--dur) var(--ease-out),border-color var(--dur) var(--ease-out),box-shadow var(--dur) var(--ease-out)!important}
+.cta:hover,.btn:hover,.pfb:hover,.wbtn:hover,.hbtn:hover,.pill:hover,.tc:hover{transform:none!important}
+.cta:active,.btn:active,.pfb:active,.wbtn:active,.pill:active{transform:translateY(1px)!important}
+.pill,.home-view .pill,.ws .pill{box-shadow:none!important}
+.rip{display:none!important}
+
+/* Surfaces: one radius per role, one hairline stroke, one shadow */
+.hcard,.tc,.ws .card,.rcard,.tile,.pcard,.cred-item,.faq-item,.pf .tile{border-radius:var(--r-md)!important}
+.tc{border-top-width:var(--stroke)!important;box-shadow:none!important}
+.hcard,.pcard{box-shadow:var(--shadow)!important}
+
+/* Inputs */
+.hsearch input,.ws input:not([type=checkbox]):not([type=radio]):not([type=range]),.ws select,.ws textarea,.ivfield input,.sp-fld input,.sp-fld select,.sp-fld textarea{border-radius:var(--r-sm)!important;border-width:var(--stroke)!important;min-height:44px}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:none!important;box-shadow:var(--focus)!important}
+
+/* Remove decorative AI tells */
+.count{background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--cream)!important}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

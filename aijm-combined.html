@@ -3,7 +3,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,400;1,6..72,500&display=swap">
-<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/tokens.css"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.hugeicons.com/font/hgi-stroke-rounded.css">
 <style>
 /* Layout: one app. Signed in, a persistent sidebar wraps every page; the homepage stays as it is beside it (sidebar collapsed to a rail so the story keeps its stage), tools open in the same shell. */
@@ -1038,43 +1038,43 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
 <div class="ws ws-side">
   <aside class="sidebar" id="sidebar" aria-label="Your workspace">
     <div class="side-top">
-      <a class="wm" href="#home" data-go="home">AI JOB MIXER</a>
-      <button class="collapse" type="button" id="collapseBtn" aria-label="Collapse sidebar" aria-pressed="false" title="Collapse sidebar"><span class=\"hgi-stroke hgi-arrow-left-01\" aria-hidden=\"true\"></span></button>
+      <a class="wm" href="#home" data-go="home"><img class="wm-mark" src="assets/logo-mark.svg" alt="" width="30" height="30"><span class="wm-t">AI Job <em>Mixer</em></span></a>
+      <button class="collapse" type="button" id="collapseBtn" aria-label="Collapse sidebar" aria-pressed="false" title="Collapse sidebar"><span class="hgi-stroke hgi-arrow-left-01" aria-hidden="true"></span></button>
     </div>
     <button class="my-record" type="button" data-go="my-record" aria-label="Open My record, your listening room" title="My record">
       <span class="mini" aria-hidden="true"><span class="vinyl"><span class="rot"><span class="disc"></span><span class="lb"></span></span><span class="sheen"></span></span></span>
       <span class="txt"><b>My record</b><small>7 tracks · 1 playing</small></span>
     </button>
     <nav class="navgroup" aria-label="Home">
-      <ul><li><a href="#home" data-go="home" data-nav="home" title="Home"><span class=\"ic hgi-stroke hgi-home-01\" aria-hidden=\"true\"></span><span class="lbl">Home</span></a></li></ul>
+      <ul><li><a href="#home" data-go="home" data-nav="home" title="Home"><span class="ic hgi-stroke hgi-home-01" aria-hidden="true"></span><span class="lbl">Home</span></a></li></ul>
     </nav>
     <nav class="navgroup" aria-label="Side A, Get hired">
       <p><i>A</i><span>Get hired</span></p>
       <ul>
-        <li><a href="#find" data-go="find" data-nav="find" title="Find jobs"><span class=\"ic hgi-stroke hgi-job-search\" aria-hidden=\"true\"></span><span class="lbl">Find jobs</span></a></li>
-        <li><a href="#improve" data-go="improve" data-nav="cv" title="CV &amp; letters"><span class=\"ic hgi-stroke hgi-file-edit\" aria-hidden=\"true\"></span><span class="lbl">CV &amp; letters</span><small>3</small></a></li>
-        <li><a href="#my-record" data-go="my-record" data-nav="record" title="Applications"><span class=\"ic hgi-stroke hgi-check-list\" aria-hidden=\"true\"></span><span class="lbl">Applications</span><small>7</small></a></li>
-        <li><a href="#interview" data-go="interview" data-nav="interview" title="Interview prep"><span class=\"ic hgi-stroke hgi-bubble-chat\" aria-hidden=\"true\"></span><span class="lbl">Interview prep</span></a></li>
-        <li><a href="#salary" data-go="salary" data-nav="salary" title="Offer &amp; salary"><span class=\"ic hgi-stroke hgi-dollar-circle\" aria-hidden=\"true\"></span><span class="lbl">Offer &amp; salary</span></a></li>
+        <li><a href="#find" data-go="find" data-nav="find" title="Find jobs"><span class="ic hgi-stroke hgi-job-search" aria-hidden="true"></span><span class="lbl">Find jobs</span></a></li>
+        <li><a href="#improve" data-go="improve" data-nav="cv" title="CV &amp; letters"><span class="ic hgi-stroke hgi-file-edit" aria-hidden="true"></span><span class="lbl">CV &amp; letters</span><small>3</small></a></li>
+        <li><a href="#my-record" data-go="my-record" data-nav="record" title="Applications"><span class="ic hgi-stroke hgi-check-list" aria-hidden="true"></span><span class="lbl">Applications</span><small>7</small></a></li>
+        <li><a href="#interview" data-go="interview" data-nav="interview" title="Interview prep"><span class="ic hgi-stroke hgi-bubble-chat" aria-hidden="true"></span><span class="lbl">Interview prep</span></a></li>
+        <li><a href="#salary" data-go="salary" data-nav="salary" title="Offer &amp; salary"><span class="ic hgi-stroke hgi-dollar-circle" aria-hidden="true"></span><span class="lbl">Offer &amp; salary</span></a></li>
       </ul>
     </nav>
     <nav class="navgroup" aria-label="Side B, Build identity">
       <p><i>B</i><span>Build identity</span></p>
       <ul>
-        <li><a href="pages/profile.html" title="Profile"><span class=\"ic hgi-stroke hgi-user\" aria-hidden=\"true\"></span><span class="lbl">Profile</span></a></li>
-        <li><a href="pages/linkedin.html" title="LinkedIn"><span class=\"ic hgi-stroke hgi-linkedin-01\" aria-hidden=\"true\"></span><span class="lbl">LinkedIn</span></a></li>
-        <li><a href="#" class="route" data-route="/dashboard/portfolio" title="Portfolio Studio"><span class=\"ic hgi-stroke hgi-album-02\" aria-hidden=\"true\"></span><span class="lbl">Portfolio Studio</span></a></li>
+        <li><a href="pages/profile.html" title="Profile"><span class="ic hgi-stroke hgi-user" aria-hidden="true"></span><span class="lbl">Profile</span></a></li>
+        <li><a href="pages/linkedin.html" title="LinkedIn"><span class="ic hgi-stroke hgi-linkedin-01" aria-hidden="true"></span><span class="lbl">LinkedIn</span></a></li>
+        <li><a href="#" class="route" data-route="/dashboard/portfolio" title="Portfolio Studio"><span class="ic hgi-stroke hgi-album-02" aria-hidden="true"></span><span class="lbl">Portfolio Studio</span></a></li>
       </ul>
     </nav>
     <nav class="navgroup" aria-label="Learning">
       <p><i>L</i><span>Learning</span></p>
       <ul>
-        <li><a href="pages/courses.html" title="Courses"><span class=\"ic hgi-stroke hgi-mortarboard-02\" aria-hidden=\"true\"></span><span class="lbl">Courses</span></a></li>
-        <li><a href="pages/career-news.html" title="Career news"><span class=\"ic hgi-stroke hgi-news\" aria-hidden=\"true\"></span><span class="lbl">Career news</span></a></li>
+        <li><a href="pages/courses.html" title="Courses"><span class="ic hgi-stroke hgi-mortarboard-02" aria-hidden="true"></span><span class="lbl">Courses</span></a></li>
+        <li><a href="pages/career-news.html" title="Career news"><span class="ic hgi-stroke hgi-news" aria-hidden="true"></span><span class="lbl">Career news</span></a></li>
       </ul>
     </nav>
     <div class="side-foot navgroup">
-      <ul><li><a href="pages/quiz.html" title="Find my next step"><span class=\"ic hgi-stroke hgi-help-circle\" aria-hidden=\"true\"></span><span class="lbl">Find my next step</span></a></li></ul>
+      <ul><li><a href="pages/quiz.html" title="Find my next step"><span class="ic hgi-stroke hgi-help-circle" aria-hidden="true"></span><span class="lbl">Find my next step</span></a></li></ul>
     </div>
   </aside>
 </div>
@@ -1086,8 +1086,8 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
 
 <header class="nav">
   <div class="nav-in pad">
-    <button class="navmenu si" type="button" data-menu aria-label="Open menu"><span class=\"hgi-stroke hgi-menu-01\" aria-hidden=\"true\" style=\"margin-right:6px;font-size:15px\"></span>Menu</button>
-    <a class="wm" href="#top">AI JOB MIXER</a>
+    <button class="navmenu si" type="button" data-menu aria-label="Open menu"><span class="hgi-stroke hgi-menu-01" aria-hidden="true" style="margin-right:6px;font-size:15px"></span>Menu</button>
+    <a class="wm" href="#top"><img class="wm-mark" src="assets/logo-mark.svg" alt="" width="30" height="30"><span class="wm-t">AI Job <em>Mixer</em></span></a>
     <a class="n" href="pages/dashboard.html">Get hired</a>
     <a class="n route" href="#" data-route="/dashboard/portfolio">Build identity</a>
     <a class="n" href="pages/portfolios.html">Portfolios</a>
@@ -1284,7 +1284,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
 
   <div class="main">
     <header class="topbar">
-      <button class="btn btn-ghost btn-sm menu-btn" id="menuBtn" data-menu aria-expanded="false" aria-controls="sidebar"><span class=\"hgi-stroke hgi-menu-01\" aria-hidden=\"true\" style=\"margin-right:6px;font-size:15px\"></span>Menu</button>
+      <button class="btn btn-ghost btn-sm menu-btn" id="menuBtn" data-menu aria-expanded="false" aria-controls="sidebar"><span class="hgi-stroke hgi-menu-01" aria-hidden="true" style="margin-right:6px;font-size:15px"></span>Menu</button>
       <p class="crumbs">Side A / <b id="crumb">CV &amp; letters</b></p>
       <span class="save-state">Saved just now</span>
       <span class="avatar" aria-label="Signed in as Mira de Vries (example)">MV</span>
@@ -1467,7 +1467,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
 <!-- ======================= FIND JOBS ======================= -->
 <div id="viewFind" class="find-view" hidden>
   <header class="topbar">
-    <button class="btn btn-ghost btn-sm menu-btn" type="button" data-menu aria-controls="sidebar" aria-expanded="false"><span class=\"hgi-stroke hgi-menu-01\" aria-hidden=\"true\" style=\"margin-right:6px;font-size:15px\"></span>Menu</button>
+    <button class="btn btn-ghost btn-sm menu-btn" type="button" data-menu aria-controls="sidebar" aria-expanded="false"><span class="hgi-stroke hgi-menu-01" aria-hidden="true" style="margin-right:6px;font-size:15px"></span>Menu</button>
     <p class="crumbs">Side A / <b>Find jobs</b></p>
     <span class="save-state">Search saved in the link</span>
     <span class="avatar" aria-label="Signed in as Mira de Vries (example)">MV</span>
@@ -1541,7 +1541,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
 <!-- ======================= INTERVIEW PREP ======================= -->
 <div id="viewInterview" class="tool-view" hidden>
   <header class="topbar">
-    <button class="btn btn-ghost btn-sm menu-btn" type="button" data-menu aria-controls="sidebar" aria-expanded="false"><span class=\"hgi-stroke hgi-menu-01\" aria-hidden=\"true\" style=\"margin-right:6px;font-size:15px\"></span>Menu</button>
+    <button class="btn btn-ghost btn-sm menu-btn" type="button" data-menu aria-controls="sidebar" aria-expanded="false"><span class="hgi-stroke hgi-menu-01" aria-hidden="true" style="margin-right:6px;font-size:15px"></span>Menu</button>
     <p class="crumbs">Side A / <b>Interview prep</b></p>
     <span class="save-state">Saved just now</span>
     <span class="avatar" aria-label="Signed in as Mira de Vries (example)">MV</span>
@@ -1664,7 +1664,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
               <p class="qtext" id="ivQ"></p>
               <p class="qmeta"><span id="ivTests"></span><span class="qtag" id="ivTag"></span></p>
             </div>
-            <button class="listen route" type="button" data-route="read the question aloud (text to speech)" aria-label="Listen to the question"><span class=\"hgi-stroke hgi-volume-high\" aria-hidden=\"true\"></span></button>
+            <button class="listen route" type="button" data-route="read the question aloud (text to speech)" aria-label="Listen to the question"><span class="hgi-stroke hgi-volume-high" aria-hidden="true"></span></button>
           </div>
           <div class="amodes"><h3 class="ivh3" style="margin:0">Your answer</h3>
             <div class="pills" role="tablist" aria-label="Answer mode">
@@ -1712,7 +1712,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
 <!-- ======================= OFFER & SALARY ======================= -->
 <div id="viewSalary" class="tool-view" hidden>
   <header class="topbar">
-    <button class="btn btn-ghost btn-sm menu-btn" type="button" data-menu aria-controls="sidebar" aria-expanded="false"><span class=\"hgi-stroke hgi-menu-01\" aria-hidden=\"true\" style=\"margin-right:6px;font-size:15px\"></span>Menu</button>
+    <button class="btn btn-ghost btn-sm menu-btn" type="button" data-menu aria-controls="sidebar" aria-expanded="false"><span class="hgi-stroke hgi-menu-01" aria-hidden="true" style="margin-right:6px;font-size:15px"></span>Menu</button>
     <p class="crumbs">Side A / <b>Offer &amp; salary</b></p>
     <span class="save-state">Saved just now</span>
     <span class="avatar" aria-label="Signed in as Mira de Vries (example)">MV</span>
@@ -1778,7 +1778,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
 <div class="ws">
 <div id="viewRoom" class="room-view" hidden>
   <header class="room-top">
-    <button class="back navmenu" type="button" data-menu aria-label="Open menu"><span class=\"hgi-stroke hgi-menu-01\" aria-hidden=\"true\" style=\"margin-right:6px;font-size:15px\"></span>Menu</button>
+    <button class="back navmenu" type="button" data-menu aria-label="Open menu"><span class="hgi-stroke hgi-menu-01" aria-hidden="true" style="margin-right:6px;font-size:15px"></span>Menu</button>
     <h1>My record. <em>Your listening room.</em></h1>
     <div class="pills" role="group" aria-label="View">
       <button class="pill" type="button" aria-pressed="true" data-rv="room">Room</button>
@@ -3255,7 +3255,7 @@ body.visitor .toast{bottom:76px}
 
 <script>document.addEventListener('click',function(e){var b=e.target.closest('.st-top .back');if(b){e.preventDefault();e.stopImmediatePropagation();parent.postMessage({aijm:'studio-back'},'*');}},true);<\/script>
 </head><body><header class="st-top">
-  <a class="back" href="#" data-toast="Back to your workspace (My record)"><span class=\"hgi-stroke hgi-arrow-left-01\" aria-hidden=\"true\" style=\"font-size:16px\"></span><span class="hide-m">Workspace</span></a>
+  <a class="back" href="#" data-toast="Back to your workspace (My record)"><span class="hgi-stroke hgi-arrow-left-01" aria-hidden="true" style="font-size:16px"></span><span class="hide-m">Workspace</span></a>
   <span class="ttl">Portfolio Studio</span>
   <span class="urlpill" title="Your live portfolio"><i class="live-dot"></i><span>aijobmixer.com/portfolio/<b id="urlSlug">snealam</b></span></span>
   <span class="grow"></span>
@@ -3854,3 +3854,4 @@ if (location.hash === '#visitor') visitor(true);
 })();
 </script>
 </body></html>
+<link rel="stylesheet" href="assets/brand.css">
