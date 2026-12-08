@@ -3,23 +3,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,400;1,6..72,500&display=swap">
+<link rel="stylesheet" href="assets/tokens.css">
 <link rel="stylesheet" href="https://cdn.hugeicons.com/font/hgi-stroke-rounded.css">
 <style>
 /* Layout: one app. Signed in, a persistent sidebar wraps every page; the homepage stays as it is beside it (sidebar collapsed to a rail so the story keeps its stage), tools open in the same shell. */
 
 /* Layout: a keynote in eight scenes. One object (the record) on a dark stage; light scenes only where the product is shown. One idea per screen. */
-:root{
-  --night:#120a14; --night-2:#1b0f1e; --plum:#2D1A30;
-  --cream:#F7EEDC; --paper:#FFFAF0; --lavender:#CEB6D6; --mauve:#8D7291; --mauve-ink:#6B5270;
-  --yellow:#E1E58A; --teal:#9BBEB6; --ink:#2D1A30; --ink-2:#5c4d5e; --mist:rgba(247,238,220,.62);
-  --label:#8D7291; --label-ink:#F7EEDC;
-  --f-display:"Inter Tight","Helvetica Neue",Arial,sans-serif;
-  --f-serif:"Newsreader","Iowan Old Style",Georgia,serif;
-  --f-ui:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-  color-scheme:dark;
-}
-body[data-palette="discovery"]{--label:#E1E58A;--label-ink:#2D1A30}
-body[data-palette="calm"]{--label:#9BBEB6;--label-ink:#2D1A30}
 *,*::before,*::after{box-sizing:border-box}
 .home-view{background:var(--night);color:var(--cream);font-family:var(--f-ui);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
 
@@ -341,17 +330,6 @@ body.rm .home-view .window{height:auto}
 
 
 /* Layout: app shell = plum sidebar (Side A / Side B / Learning) + cream work area with an editable document and a suggestion rail. Second view: "My record" room, a listening room where your applications live on a shelf. */
-:root{
-  --night:#120a14; --plum:#2D1A30; --plum-2:#3b2440; --plum-3:#241526;
-  --cream:#F7EEDC; --paper:#FFFAF0; --cream-2:#EEE3CE; --line:rgba(45,26,48,.14);
-  --lavender:#CEB6D6; --mauve:#8D7291; --mauve-ink:#6B5270; --yellow:#E1E58A; --teal:#9BBEB6;
-  --ink:#2D1A30; --ink-2:#5c4d5e; --ok:#3f7a55; --warn:#9a5b1e;
-  --f-display:"Inter Tight","Helvetica Neue",Arial,sans-serif;
-  --f-serif:"Newsreader",Georgia,serif;
-  --f-ui:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-  --side:264px; --top:60px;
-  color-scheme:light;
-}
 *,*::before,*::after{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.5 var(--f-ui);-webkit-font-smoothing:antialiased}
@@ -2757,20 +2735,11 @@ body.studio-open{overflow:hidden}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@400;600&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Archivo+Black&display=swap">
+<link rel="stylesheet" href="assets/tokens.css">
 <link rel="stylesheet" href="https://cdn.hugeicons.com/font/hgi-stroke-rounded.css">
 <style>
 /* Portfolio Studio: left = controls in three levels (template, make it yours, personal touches), right = the live portfolio on a turntable.
    The portfolio (#pf) is one component with CSS variables, used both in the Studio canvas and full-screen for visitors. */
-:root{
-  --night:#120a14; --plum:#2D1A30; --plum-2:#3b2440; --plum-3:#241526;
-  --cream:#F7EEDC; --paper:#FFFAF0; --cream-2:#EEE3CE; --line:rgba(45,26,48,.14);
-  --lavender:#CEB6D6; --mauve:#8D7291; --mauve-ink:#6B5270; --yellow:#E1E58A;
-  --ink:#2D1A30; --ink-2:#5c4d5e; --ok:#3f7a55; --warn:#9a5b1e;
-  --f-display:"Inter Tight","Helvetica Neue",Arial,sans-serif;
-  --f-serif:"Newsreader",Georgia,serif;
-  --f-ui:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-  color-scheme:light;
-}
 *,*::before,*::after{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--plum-3);color:var(--ink);font:400 15px/1.5 var(--f-ui);-webkit-font-smoothing:antialiased}
