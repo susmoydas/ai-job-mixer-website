@@ -387,7 +387,7 @@ const CATS = {
 };
 const TPL = {
   studio: { n: 'Studio', s: 'Cream, plum, lavender', bg: '#F7EEDC', sf: '#FFFAF0', ink: '#2D1A30', mu: '#6b5a6d', acc: '#CEB6D6', acc2: '#E1E58A', font: 'modern', vinyl: 'black' },
-  sunset: { n: 'Sunset', s: 'Your current look, kept', bg: '#FFF7F1', sf: '#ffffff', ink: '#2a1033', mu: '#6e5a72', acc: '#FFAC5F', acc2: '#BE2EFF', font: 'modern', vinyl: 'colour', hero: { g: 'linear', angle: 88, stops: ['#be2eff', '#ffac5f'] } },
+  sunset: { n: 'Dusk', s: 'Your current look, kept', bg: '#F7EEDC', sf: '#ffffff', ink: '#2D1A30', mu: '#6e5a72', acc: '#CEB6D6', acc2: '#2D1A30', font: 'modern', vinyl: 'colour', hero: { g: 'linear', angle: 88, stops: ['#2D1A30', '#6B5270'] } },
   terminal: { n: 'Terminal', s: 'Dark, mono, green', bg: '#0E1311', sf: '#151d19', ink: '#DDF5E6', mu: '#8FA89A', acc: '#7CF29C', acc2: '#F2D46B', font: 'mono', vinyl: 'colour' },
   clinic: { n: 'Clinic', s: 'Calm white and teal', bg: '#F3F7F6', sf: '#ffffff', ink: '#12343B', mu: '#5a7378', acc: '#8FD1C4', acc2: '#F6C9B5', font: 'editorial', vinyl: 'black' },
   gallery: { n: 'Gallery', s: 'Loud type, white walls', bg: '#F1EFEA', sf: '#ffffff', ink: '#111111', mu: '#666666', acc: '#FF5B3A', acc2: '#3A6BFF', font: 'loud', vinyl: 'splatter' },
@@ -414,7 +414,7 @@ const defSections = cat => {
 };
 
 /* ---------------- state ---------------- */
-const S = { cat: 'business', tpl: 'sunset', acc: '#FFAC5F', acc2: '#BE2EFF', bg: { type: 'template', solid: '#F7EEDC', g: 'linear', angle: 88, stops: ['#be2eff', '#ffac5f'] }, tx: 'auto', font: 'modern', vinyl: 'colour', spin: true, flipAnim: true, sideB: true, side: 'A', open: -1, sections: defSections('business'), slug: 'snealam', vis: 'Public', playing: false };
+const S = { cat: 'business', tpl: 'sunset', acc: '#CEB6D6', acc2: '#2D1A30', bg: { type: 'template', solid: '#F7EEDC', g: 'linear', angle: 88, stops: ['#2D1A30', '#6B5270'] }, tx: 'auto', font: 'modern', vinyl: 'colour', spin: true, flipAnim: true, sideB: true, side: 'A', open: -1, sections: defSections('business'), slug: 'snealam', vis: 'Public', playing: false };
 const label = s => s.label || CATS[S.cat].L[s.k] || SEC[s.k].n;
 const count = k => ({ projects: D.projects.length, experience: D.experience.length, skills: D.skills.length, education: D.education.length, leadership: D.leadership.length, certificates: 0, awards: 0, about: 1, personal: 1, photos: D.photos.length, videos: D.videos.length, documents: 0 }[k]);
 const url = () => 'aijobmixer.com/portfolio/' + S.slug;

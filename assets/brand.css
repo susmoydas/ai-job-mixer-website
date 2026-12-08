@@ -7,7 +7,9 @@
 .wm-mark{width:30px;height:30px;flex:none;display:block;transition:transform 600ms var(--ease-out)}
 .wm:hover .wm-mark{transform:rotate(-14deg)}
 .wm-t{letter-spacing:-.02em;white-space:nowrap}
-.wm-t em{font:italic 400 1.12em/1 var(--f-serif);letter-spacing:-.01em;color:color-mix(in srgb,currentColor 62%,var(--mauve))}
+.wm-t em{font:italic 400 1.12em/1 var(--f-serif);letter-spacing:-.01em;color:var(--lavender)}
+.nav .wm,.sidebar .wm{color:var(--cream)!important}
+.st-top .wm-t em,.on-light .wm-t em{color:var(--mauve-ink)}
 .rail .sidebar .wm{justify-content:center;padding:0!important}
 .rail .sidebar .wm-t{display:none}
 
@@ -31,3 +33,5 @@
 .count{background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--cream)!important}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* Portfolio thumbnails: text follows each theme's ink */
+a.pthumb{color:var(--th-ink,var(--cream))!important}
