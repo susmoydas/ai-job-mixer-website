@@ -171,7 +171,7 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 .drop b{color:var(--ink)}
 .avrow{display:flex;gap:12px;align-items:center}
 .av{width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;font:800 18px var(--f-display);color:var(--ink);background:var(--lavender)}
-.av.wide{border-radius:10px;width:84px;height:56px;background:linear-gradient(88deg,#be2eff,#ffac5f)}
+.av.wide{border-radius:10px;width:84px;height:56px;background:var(--mauve,#8D7291)}
 /* share */
 .qrbox{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;padding:14px;border-radius:14px;background:var(--paper);border:1px solid var(--line)}
 .qr{width:120px;height:120px;border-radius:10px;background:#fff;display:grid;place-items:center;padding:8px}
@@ -181,7 +181,7 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 .slug input{flex:1;min-width:0;border:0;background:transparent;padding:10px 12px 10px 2px;font:600 13.5px var(--f-ui)}
 
 /* canvas */
-.canvas{position:relative;overflow:hidden;display:flex;flex-direction:column;background:radial-gradient(circle at 50% 0,#3b2440 0,var(--plum-3) 60%);}
+.canvas{position:relative;overflow:hidden;display:flex;flex-direction:column;background:var(--plum-3);}
 .cbar{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 16px;color:var(--cream)}
 .cbar .seg{display:inline-flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.08)}
 .cbar .seg button{min-height:32px;padding:0 14px;border-radius:999px;border:0;background:none;color:rgba(247,238,220,.7);font:600 13px var(--f-display);cursor:pointer}
@@ -304,7 +304,7 @@ body.visitor .toast{bottom:76px}
 .lbl small{font:700 8.5px/1 var(--fb);letter-spacing:.2em;text-transform:uppercase}
 .lbl::after{content:"";position:absolute;width:7%;height:7%;border-radius:50%;background:var(--bg);box-shadow:0 0 0 1px rgba(0,0,0,.2)}
 .lbl .ring{position:absolute;inset:6%;border-radius:50%;border:1px dashed currentColor;opacity:.35}
-.lbl.photo{background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 70%,#fff),var(--acc))}
+.lbl.photo{background:var(--acc)}
 .arm{position:absolute;right:-3%;top:-2%;width:30%;z-index:3;transform-origin:78% 12%;transform:rotate(-26deg);transition:transform .8s cubic-bezier(.3,.7,.3,1);pointer-events:none}
 .pf.playing .arm{transform:rotate(0deg)}
 .arm svg{width:100%;display:block;overflow:visible}
@@ -419,7 +419,7 @@ body.visitor .toast{bottom:76px}
 .tile.acc .tt{color:inherit;opacity:.7}
 .tile .chips{position:relative;z-index:1;max-width:70%;display:flex;flex-wrap:wrap;gap:6px}
 .tile .chips span{padding:6px 12px;border-radius:999px;background:color-mix(in srgb,currentColor 10%,transparent);font:600 13px var(--fb,var(--f-ui))}
-.tile .painting{position:absolute;right:-30px;bottom:-30px;width:180px;height:180px;border-radius:24px;transform:rotate(-8deg);background:linear-gradient(140deg,#e6457a,#f2a0b6 45%,#c23a6a);box-shadow:0 14px 30px rgba(0,0,0,.3)}
+.tile .painting{position:absolute;right:-30px;bottom:-30px;width:180px;height:180px;border-radius:24px;transform:rotate(-8deg);background:#CEB6D6;box-shadow:0 14px 30px rgba(0,0,0,.3)}
 .tile .painting::after{content:"“Where are you really from?”";position:absolute;left:14px;top:14px;right:14px;font:italic 400 12px var(--fq);color:#fff}
 .tile.big .q{font:italic 400 clamp(20px,2.4cqi,28px)/1.25 var(--fq);max-width:24ch;position:relative}
 .nowsong{display:flex;align-items:center;gap:12px}
@@ -523,7 +523,7 @@ body.visitor .toast{bottom:76px}
 </style>
 
 </head><body><header class="st-top">
-  <a class="back" href="dashboard.html" target="_top" aria-label="Back to your workspace"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg><img class="wm-mark" src="../assets/logo-mark.svg" alt="" width="26" height="26"><span class="hide-m">Workspace</span></a>
+  <a class="back" href="dashboard.html" target="_top" aria-label="Back to your workspace"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg><img class="wm-mark" src="../assets/logo-mark-dark.svg" alt="" width="26" height="26"><span class="hide-m">Workspace</span></a>
   <span class="ttl">Portfolio Studio</span>
   <span class="urlpill" title="Your live portfolio"><i class="live-dot"></i><span>aijobmixer.com/portfolio/<b id="urlSlug">snealam</b></span></span>
   <span class="grow"></span>
@@ -562,7 +562,7 @@ body.visitor .toast{bottom:76px}
         <div class="pills" role="radiogroup" aria-label="Background type" id="bgType">
           <button class="pill" type="button" role="radio" aria-checked="true" data-bg="template">Template</button>
           <button class="pill" type="button" role="radio" aria-checked="false" data-bg="solid">Solid</button>
-          <button class="pill" type="button" role="radio" aria-checked="false" data-bg="gradient">Gradient</button>
+          
         </div>
         <div class="gradbox" id="solidBox" hidden><div class="stop"><input type="color" id="solidC" value="#F7EEDC" aria-label="Solid colour"><input type="text" id="solidT" value="#F7EEDC" aria-label="Solid colour hex"><span></span></div></div>
         <div class="gradbox" id="gradBox" hidden>
@@ -707,7 +707,7 @@ const D = {
   videos: [['Instagram', 'instagram.com/reel/DXcUGU5DLqm', 'Behind AI Job Mixer'], ['Instagram', 'instagram.com/reel/DXLkvsuDBlk', 'Why we built it'], ['TikTok', 'tiktok.com/@jobmixer.ai/video/7629…', 'Hiring, explained'], ['LinkedIn', 'lnkd.in/p/euPVNiRj', 'On stage']],
   socials: [['LinkedIn', 'in'], ['Instagram · AI Job Mixer', 'ig'], ['Instagram · Bånded', 'ig'], ['TikTok', 'tt']]
 };
-const ART = ['linear-gradient(135deg,#2D1A30,#8D7291)', 'linear-gradient(135deg,#6B5270,#CEB6D6)', 'linear-gradient(135deg,#5c6b4a,#E1E58A)', 'linear-gradient(135deg,#3b2440,#9BBEB6)', 'linear-gradient(135deg,#241526,#6B5270)', 'linear-gradient(135deg,#4d6e68,#9BBEB6)', 'linear-gradient(135deg,#8D7291,#F7EEDC)', 'linear-gradient(135deg,#120a14,#5c4d5e)'];
+const ART = ['#2D1A30', '#6B5270', '#5c6b4a', '#3b2440', '#241526', '#4d6e68', '#8D7291', '#120a14'];
 
 /* ---------------- fields, templates, styles ---------------- */
 const ICON = {
@@ -773,8 +773,9 @@ const valid = h => /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(h);
 function heroSpec() {
   const t = TPL[S.tpl];
   if (S.bg.type === 'solid') return { css: S.bg.solid, cols: [S.bg.solid] };
-  const g = S.bg.type === 'gradient' ? S.bg : t.hero;
+  const g = t.hero;
   if (!g) return { css: t.bg, cols: [t.bg] };
+  { const c = g.stops.filter(valid)[0] || t.bg; return { css: c, cols: [c] }; }
   const st = g.stops.filter(valid);
   return { css: g.g === 'radial' ? `radial-gradient(circle at 70% 40%, ${st.join(', ')})` : `linear-gradient(${g.angle}deg, ${st.join(', ')})`, cols: st };
 }
@@ -965,7 +966,7 @@ function drawCats() {
   $('#cats').innerHTML = Object.entries(CATS).map(([k, c]) => `<button class="cat" type="button" role="radio" aria-checked="${S.cat === k}" data-cat="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg><span><b>${c.n}</b><small>${c.s}</small></span></button>`).join('');
   const rec = CATS[S.cat].tpl;
   const order = [...rec, ...Object.keys(TPL).filter(k => !rec.includes(k))];
-  $('#tpls').innerHTML = order.map(k => { const t = TPL[k]; const hero = t.hero ? (t.hero.g === 'radial' ? `radial-gradient(circle at 70% 40%,${t.hero.stops.join(',')})` : `linear-gradient(${t.hero.angle}deg,${t.hero.stops.join(',')})`) : t.bg; return `<button class="tpl" type="button" role="radio" aria-checked="${S.tpl === k}" data-tpl="${k}">${rec.includes(k) ? '<span class="rec">Recommended</span>' : ''}<span class="sw" style="display:block;background:${hero};--a:${t.acc}"><span class="d"></span><span class="s" style="background:${t.ink}"></span><span class="t" style="color:${t.ink};font-family:${FONTS[t.font].h}">Aa</span></span><span class="meta"><b>${t.n}</b><small>${t.s}</small></span></button>`; }).join('');
+  $('#tpls').innerHTML = order.map(k => { const t = TPL[k]; const hero = t.hero ? t.hero.stops[0] : t.bg; return `<button class="tpl" type="button" role="radio" aria-checked="${S.tpl === k}" data-tpl="${k}">${rec.includes(k) ? '<span class="rec">Recommended</span>' : ''}<span class="sw" style="display:block;background:${hero};--a:${t.acc}"><span class="d"></span><span class="s" style="background:${t.ink}"></span><span class="t" style="color:${t.ink};font-family:${FONTS[t.font].h}">Aa</span></span><span class="meta"><b>${t.n}</b><small>${t.s}</small></span></button>`; }).join('');
   $('#tplNote').textContent = 'Top picks for ' + CATS[S.cat].n.split(' /')[0].toLowerCase();
 }
 $('#cats').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (!b) return; S.cat = b.dataset.cat; S.sections = defSections(S.cat); useTpl(CATS[S.cat].tpl[0], true); say(`Section names and order set for <b>${CATS[S.cat].n}</b>. Rename anything in Content.`); });
@@ -1097,3 +1098,4 @@ if (location.hash === '#visitor') visitor(true);
 </body></html>
 <link rel="stylesheet" href="../assets/brand.css">
 <style>.st-top .back .wm-mark{width:26px;height:26px}.st-top .back{border-radius:var(--r-sm);color:inherit}</style>
+<script src="../assets/auth.js"></script>

@@ -35,3 +35,30 @@
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 /* Portfolio thumbnails: text follows each theme's ink */
 a.pthumb{color:var(--th-ink,var(--cream))!important}
+
+/* Account: real menu instead of prototype toggle */
+.authbar,.proto{display:none!important}
+.nav-in{position:relative}
+.av{cursor:pointer}
+.acct-menu{position:absolute;right:16px;top:calc(100% + 8px);min-width:200px;padding:6px;border-radius:var(--r-md);background:var(--paper);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow);z-index:100;display:flex;flex-direction:column}
+.acct-menu[hidden]{display:none}
+.acct-menu a,.acct-menu button{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:var(--r-sm);font:500 14px/1.2 var(--f-ui);color:var(--ink);text-decoration:none;background:none;border:0;cursor:pointer}
+.acct-menu a:hover,.acct-menu button:hover{background:var(--cream-2)}
+.acct-menu hr{border:0;border-top:1px solid var(--line);margin:4px 6px}
+
+/* My record room: no blurry gradients, real artwork, calm motion, readable labels */
+.ws .canvas{background:url("room-portrait.svg") center/cover no-repeat,#EEE3CE!important}
+.ws .canvas::before,.ws .canvas::after{display:none!important}
+.ws .painting{transition:transform .4s var(--ease-out)!important}
+.ws .painting:hover{transform:translateY(-4px)!important}
+.ws .player .tag{left:auto!important;right:0!important;transform:none!important}
+.floor::after{display:none!important}
+.lamp::after{box-shadow:none!important}
+.cabinet{background:#4a3127!important}
+.bin .box{background:#3b3340!important}
+.crate .box{transition:transform .25s var(--ease-out),box-shadow .25s var(--ease-out)!important}
+.ws .vinyl .lb{background:var(--mauve)!important}
+.ws .platter .lb{position:absolute}
+.ws .platter .lb::after{content:"";position:absolute;left:50%;top:14%;width:18%;height:6%;margin-left:-9%;border-radius:4px;background:rgba(45,26,48,.55)}
+.ws .platter .lb::before{content:"";position:absolute;inset:44%;border-radius:50%;background:var(--night)}
+.ws .room-top .pill{box-shadow:none!important}
