@@ -61,7 +61,7 @@
   var ICON={'save':'hgi-bookmark-02','saved':'hgi-bookmark-check-02','edit':'hgi-pencil-edit-02','continue':'hgi-arrow-right-01','open':'hgi-arrow-up-right-01','copy':'hgi-copy-01','share':'hgi-share-08','download':'hgi-download-04','upload':'hgi-upload-04','delete':'hgi-delete-02','remove':'hgi-delete-02','add':'hgi-add-01','search':'hgi-search-01','apply':'hgi-sent','read the story':'hgi-book-open-01','start':'hgi-play','preview':'hgi-view','export':'hgi-file-export','retry':'hgi-refresh'};
   function deco(root){
     (root||document).querySelectorAll('button,a.btn,a[class*="btn"]').forEach(function(b){
-      if(b.dataset.ic||b.querySelector('svg,[class*="hgi-"],img'))return;
+      if(b.dataset.ic||b.closest('.ui-seg,[role=tablist],.pills')||b.querySelector('svg,[class*="hgi-"],img'))return;
       var t=(b.textContent||'').replace(/[•·+›→]/g,'').trim().toLowerCase();
       var k=ICON[t]||ICON[t.split(' ')[0]];if(!k||t.length>22)return;
       b.dataset.ic='1';

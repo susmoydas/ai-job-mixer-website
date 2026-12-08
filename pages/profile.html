@@ -1144,6 +1144,24 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
 @media (max-width:1100px){.pgrid{grid-template-columns:1fr}.pside{position:static}}
 @media (max-width:640px){.pid{flex-direction:column;align-items:flex-start}.acts{flex-wrap:wrap}.ptabs{overflow-x:auto}}
 </style>
+<style>
+/* profile on components */
+.pmain .ui-h2{font:600 22px/1.2 var(--f-display)!important;margin:0!important;color:var(--ink)!important}
+.pmain .ui-card,.pside .ui-card{background:#fff!important;border:1px solid var(--line)!important}
+.pmain .sec{margin:0 0 40px}
+.pmain .head-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.pmain .ui-card{margin-bottom:12px}
+.pmain .exp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:12px}
+.pmain .exp-tools{display:flex;align-items:center;gap:8px;flex:none}
+.pmain .exp-co{margin:4px 0 0}
+.pmain .exp-list{margin:0;padding-left:18px;display:grid;gap:6px;color:var(--ink-2);font-size:15px;line-height:1.55}
+.pmain .rec-text{margin:0;font-size:16px;line-height:1.6;color:var(--ink)}
+.pmain .skills{display:flex;flex-wrap:wrap;gap:8px}
+.ptabs{padding:0 24px!important;margin-top:20px;border-top:1px solid var(--line);border-bottom:0!important}
+.ptabs a{padding:14px 14px 14px!important}
+.pside .ui-card{padding:20px}
+.phero .ui-btn [class*="hgi-"]{font-size:18px}
+</style>
 </head>
 <body class="signed">
 <script>(function(){try{if(localStorage.getItem('aijm_signed')!=='1')location.replace('sign-in.html');}catch(e){}})();</script>
@@ -1213,26 +1231,26 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
               <p>Product strategist · Amsterdam · <span class="open"><i></i>Open to work</span></p>
             </div>
             <div class="acts">
-              <a class="pbtn ghost" href="portfolio-public.html"><span class="hgi-stroke hgi-link-square-02" aria-hidden="true"></span>Public portfolio</a>
-              <button class="pbtn" type="button" onclick="document.getElementById('sumH').scrollIntoView({behavior:'smooth'})"><span class="hgi-stroke hgi-pencil-edit-02" aria-hidden="true"></span>Edit profile</button>
+              <a class="ui-btn ui-btn--secondary" href="portfolio-public.html"><span class="hgi-stroke hgi-link-square-02" aria-hidden="true"></span>Public portfolio</a>
+              <button class="ui-btn ui-btn--primary" type="button" onclick="document.getElementById('sumH').scrollIntoView({behavior:'smooth'})"><span class="hgi-stroke hgi-pencil-edit-02" aria-hidden="true"></span>Edit profile</button>
             </div>
           </div>
-          <nav class="ptabs" aria-label="Profile sections"><a href="#sumH">Summary</a><a href="#expH">Experience</a><a href="#skH">Skills</a><a href="#edH">Education</a><a href="#flH">Files</a><a href="#shH">Sharing</a></nav>
+          <nav class="ui-tabs ptabs" aria-label="Profile sections"><a href="#sumH">Summary</a><a href="#expH">Experience</a><a href="#skH">Skills</a><a href="#edH">Education</a><a href="#flH">Files</a><a href="#shH">Sharing</a></nav>
         </header>
         <div class="pgrid"><div class="pmain">
 
         <!-- 1 · Summary -->
         <section class="sec" aria-labelledby="sumH">
           <div class="head-row">
-            <h2 class="sub-h" id="sumH">Summary</h2>
-            <p class="eyb">1 paragraph</p>
+            <h2 class="ui-h2 sub-h" id="sumH">Summary</h2>
+            <p class="ui-meta">1 paragraph</p>
           </div>
-          <div class="card pad">
+          <div class="ui-card card">
             <div class="exp-head">
-              <p class="eyb">Your words</p>
+              <p class="ui-meta">Your words</p>
               <div class="exp-tools">
-                <span class="status" style="--dot:var(--ok)">Approved</span>
-                <button class="btn btn-ghost btn-sm" type="button" data-edit="sumText">Edit</button>
+                <span class="ui-chip ui-status status" style="--dot:var(--ok)">Approved</span>
+                <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-edit="sumText">Edit</button>
               </div>
             </div>
             <p class="rec-text" id="sumText" spellcheck="false">Product strategist who turns user research into roadmaps teams can ship. Four years across civic services and internal tools, running the workshops that get clients and engineers in the same room.</p>
@@ -1242,19 +1260,19 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
         <!-- 2 · Experience -->
         <section class="sec" aria-labelledby="expH">
           <div class="head-row">
-            <h2 class="sub-h" id="expH">Experience</h2>
-            <p class="eyb">3 roles · Example</p>
+            <h2 class="ui-h2 sub-h" id="expH">Experience</h2>
+            <p class="ui-meta">3 roles · Example</p>
           </div>
 
-          <div class="card pad">
+          <div class="ui-card card">
             <div class="exp-head">
               <div>
-                <h3 class="exp-role">Product Strategist</h3>
-                <p class="exp-co">North Studio · Amsterdam, hybrid · <span data-dates>2024 – now</span> · part-time contract</p>
+                <h3 class="ui-card__title exp-role">Product Strategist</h3>
+                <p class="ui-meta exp-co">North Studio · Amsterdam, hybrid · <span data-dates>2024 – now</span> · part-time contract</p>
               </div>
               <div class="exp-tools">
-                <span class="status" style="--dot:var(--ok)">Approved</span>
-                <button class="btn btn-ghost btn-sm" type="button" data-edit="exp1">Edit</button>
+                <span class="ui-chip ui-status status" style="--dot:var(--ok)">Approved</span>
+                <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-edit="exp1">Edit</button>
               </div>
             </div>
             <ul class="exp-list" id="exp1" spellcheck="false">
@@ -1263,15 +1281,15 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
             </ul>
           </div>
 
-          <div class="card pad">
+          <div class="ui-card card">
             <div class="exp-head">
               <div>
-                <h3 class="exp-role">Project Lead</h3>
-                <p class="exp-co">Fieldnote Labs · <span data-dates>2023 – now</span></p>
+                <h3 class="ui-card__title exp-role">Project Lead</h3>
+                <p class="ui-meta exp-co">Fieldnote Labs · <span data-dates>2023 – now</span></p>
               </div>
               <div class="exp-tools">
-                <span class="status" style="--dot:var(--ok)">Approved</span>
-                <button class="btn btn-ghost btn-sm" type="button" data-edit="exp2">Edit</button>
+                <span class="ui-chip ui-status status" style="--dot:var(--ok)">Approved</span>
+                <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-edit="exp2">Edit</button>
               </div>
             </div>
             <ul class="exp-list" id="exp2" spellcheck="false">
@@ -1280,15 +1298,15 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
             </ul>
           </div>
 
-          <div class="card pad">
+          <div class="ui-card card">
             <div class="exp-head">
               <div>
-                <h3 class="exp-role">Strategy Analyst</h3>
-                <p class="exp-co">Common Ground · <span data-dates>2021 – 2023</span></p>
+                <h3 class="ui-card__title exp-role">Strategy Analyst</h3>
+                <p class="ui-meta exp-co">Common Ground · <span data-dates>2021 – 2023</span></p>
               </div>
               <div class="exp-tools">
-                <span class="status" style="--dot:var(--warn)">Needs review</span>
-                <button class="btn btn-ghost btn-sm" type="button" data-edit="exp3">Edit</button>
+                <span class="ui-chip ui-status status" style="--dot:var(--warn)">Needs review</span>
+                <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-edit="exp3">Edit</button>
               </div>
             </div>
             <ul class="exp-list" id="exp3" spellcheck="false">
@@ -1297,8 +1315,8 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
             </ul>
             <div class="flag"><b>This date still conflicts with CV_2023_design.pdf. Pick one.</b>
               <span class="flag-opts">
-                <button class="btn btn-ghost btn-sm" type="button" data-resolve="2021 – 2023">Keep 2021 – 2023</button>
-                <button class="btn btn-ghost btn-sm" type="button" data-resolve="2021 – 2022">Use 2021 – 2022</button>
+                <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-resolve="2021 – 2023">Keep 2021 – 2023</button>
+                <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-resolve="2021 – 2022">Use 2021 – 2022</button>
               </span>
             </div>
           </div>
@@ -1307,18 +1325,18 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
         <!-- 3 · Skills -->
         <section class="sec" aria-labelledby="skH">
           <div class="head-row">
-            <h2 class="sub-h" id="skH">Skills</h2>
-            <p class="eyb">7 in your record</p>
+            <h2 class="ui-h2 sub-h" id="skH">Skills</h2>
+            <p class="ui-meta">7 in your record</p>
           </div>
-          <div class="card pad">
+          <div class="ui-card card">
             <div class="skills">
-              <span>Product discovery</span>
-              <span>Roadmaps</span>
-              <span>Workshop facilitation</span>
-              <span>Service blueprinting</span>
-              <span>User research</span>
-              <span>Stakeholder management</span>
-              <span>Figma</span>
+              <span class="ui-chip">Product discovery</span>
+              <span class="ui-chip">Roadmaps</span>
+              <span class="ui-chip">Workshop facilitation</span>
+              <span class="ui-chip">Service blueprinting</span>
+              <span class="ui-chip">User research</span>
+              <span class="ui-chip">Stakeholder management</span>
+              <span class="ui-chip">Figma</span>
               <button class="pill" type="button" id="addSkill">+ Add skill</button>
             </div>
             <p class="note">Example · every skill should point at a role, project or file.</p>
@@ -1328,30 +1346,30 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
         <!-- 4 · Education -->
         <section class="sec" aria-labelledby="edH">
           <div class="head-row">
-            <h2 class="sub-h" id="edH">Education</h2>
-            <p class="eyb">2 items · Example</p>
+            <h2 class="ui-h2 sub-h" id="edH">Education</h2>
+            <p class="ui-meta">2 items · Example</p>
           </div>
-          <div class="card pad">
+          <div class="ui-card card">
             <div class="ed-item">
               <div>
                 <p id="ed1">MSc Strategic Product Design · TU Delft</p>
                 <small><span data-dates>2021</span> · Graduated with distinction</small>
               </div>
               <div class="exp-tools">
-                <span class="status" style="--dot:var(--ok)">Approved</span>
-                <button class="btn btn-ghost btn-sm" type="button" data-edit="ed1">Edit</button>
+                <span class="ui-chip ui-status status" style="--dot:var(--ok)">Approved</span>
+                <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-edit="ed1">Edit</button>
               </div>
             </div>
           </div>
-          <div class="card pad">
+          <div class="ui-card card">
             <div class="ed-item">
               <div>
                 <p id="ed2">BA Communication Design · Rotterdam University of Applied Sciences</p>
                 <small><span data-dates>2019</span> · Minor in social research</small>
               </div>
               <div class="exp-tools">
-                <span class="status" style="--dot:var(--ok)">Approved</span>
-                <button class="btn btn-ghost btn-sm" type="button" data-edit="ed2">Edit</button>
+                <span class="ui-chip ui-status status" style="--dot:var(--ok)">Approved</span>
+                <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-edit="ed2">Edit</button>
               </div>
             </div>
           </div>
@@ -1360,15 +1378,15 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
         <!-- 5 · Files -->
         <section class="sec" aria-labelledby="flH">
           <div class="head-row">
-            <h2 class="sub-h" id="flH">Files</h2>
-            <p class="eyb">3 files</p>
+            <h2 class="ui-h2 sub-h" id="flH">Files</h2>
+            <p class="ui-meta">3 files</p>
           </div>
-          <div class="card pad">
+          <div class="ui-card card">
             <ul class="src-list">
-              <li><b>CV_2026.pdf</b><span class="t">CV · uploaded 2 Oct 2026 · 3 roles, 12 skills</span><span class="status" style="--dot:var(--ok)">Used</span></li>
-              <li><b>CV_2023_design.pdf</b><span class="t">Older CV · uploaded Mar 2023 · 2 roles, 9 skills</span><span class="status" style="--dot:var(--ok)">Used</span></li>
-              <li><b>linkedin-export.zip</b><span class="t">Export · imported Oct 2026 · roles, education</span><span class="status" style="--dot:var(--ok)">Used</span></li>
-              <li class="add"><button class="btn btn-ghost btn-sm" type="button" id="addFile"><span class="hgi-stroke hgi-add-01" aria-hidden="true"></span> Add a file</button><span class="t">Every upload is kept in your profile, not replaced.</span></li>
+              <li><b>CV_2026.pdf</b><span class="t">CV · uploaded 2 Oct 2026 · 3 roles, 12 skills</span><span class="ui-chip ui-status status" style="--dot:var(--ok)">Used</span></li>
+              <li><b>CV_2023_design.pdf</b><span class="t">Older CV · uploaded Mar 2023 · 2 roles, 9 skills</span><span class="ui-chip ui-status status" style="--dot:var(--ok)">Used</span></li>
+              <li><b>linkedin-export.zip</b><span class="t">Export · imported Oct 2026 · roles, education</span><span class="ui-chip ui-status status" style="--dot:var(--ok)">Used</span></li>
+              <li class="add"><button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" id="addFile"><span class="hgi-stroke hgi-add-01" aria-hidden="true"></span> Add a file</button><span class="t">Every upload is kept in your profile, not replaced.</span></li>
             </ul>
           </div>
         </section>
@@ -1376,8 +1394,8 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
         <!-- 6 · What is shared where -->
         <section class="sec" aria-labelledby="shH">
           <div class="head-row">
-            <h2 class="sub-h" id="shH">What is shared where</h2>
-            <p class="eyb">5 destinations</p>
+            <h2 class="ui-h2 sub-h" id="shH">What is shared where</h2>
+            <p class="ui-meta">5 destinations</p>
           </div>
           <div class="card list-view">
             <div class="list-scroll">
@@ -1396,9 +1414,9 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
           <p class="close-line">Nothing is published without you.</p>
         </section></div>
         <aside class="pside">
-          <div class="pcard"><h3>Profile strength</h3><div class="meter"><i style="width:82%"></i></div><p><b>82%</b> complete. Resolve 1 date conflict to reach 90%.</p></div>
-          <div class="pcard"><h3>Details</h3><dl><dt>Email</dt><dd>mira@example.com</dd><dt>Location</dt><dd>Amsterdam, NL</dd><dt>Work</dt><dd>Hybrid or remote</dd></dl></div>
-          <div class="pcard"><h3>Links</h3><ul class="plinks"><li><span class="hgi-stroke hgi-linkedin-01" aria-hidden="true"></span>linkedin.com/in/mira</li><li><span class="hgi-stroke hgi-globe-02" aria-hidden="true"></span>aijobmixer.com/mira</li></ul></div>
+          <div class="ui-card pcard"><h3>Profile strength</h3><div class="meter"><i style="width:82%"></i></div><p><b>82%</b> complete. Resolve 1 date conflict to reach 90%.</p></div>
+          <div class="ui-card pcard"><h3>Details</h3><dl><dt>Email</dt><dd>mira@example.com</dd><dt>Location</dt><dd>Amsterdam, NL</dd><dt>Work</dt><dd>Hybrid or remote</dd></dl></div>
+          <div class="ui-card pcard"><h3>Links</h3><ul class="plinks"><li><span class="hgi-stroke hgi-linkedin-01" aria-hidden="true"></span>linkedin.com/in/mira</li><li><span class="hgi-stroke hgi-globe-02" aria-hidden="true"></span>aijobmixer.com/mira</li></ul></div>
         </aside></div>
       </main>
     </div>
@@ -1490,4 +1508,5 @@ function say(html){var t=document.getElementById('toast');document.getElementByI
 </script>
 </body></html>
 <link rel="stylesheet" href="../assets/brand.css">
+<link rel="stylesheet" href="../assets/ui.css">
 <script src="../assets/auth.js"></script>

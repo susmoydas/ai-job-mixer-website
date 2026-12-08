@@ -54,3 +54,9 @@
 
 /* Spacing: sections 64px, groups 24px, items 12px. */
 .ui-stack{display:grid;gap:12px}.ui-stack--lg{gap:24px}.ui-section{padding:64px 0}
+/* components win over legacy page styles */
+.ui-btn--primary,.ui-btn--primary:hover{color:var(--cream)!important}
+.ui-btn--secondary,.ui-btn--quiet{color:var(--plum)!important}
+.on-dark .ui-btn--primary,.on-dark .ui-btn--primary:hover{color:var(--plum)!important}
+.on-dark .ui-btn--secondary{color:var(--cream)!important}
+.ui-seg [aria-pressed="true"]{color:var(--cream)!important}
