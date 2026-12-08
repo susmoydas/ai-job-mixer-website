@@ -1,3 +1,10 @@
+/* Signed-out by default: app pages need a sign-in first */
+(function(){
+  var root=document.currentScript.src.replace(/assets\/auth\.js.*$/,'');
+  var path=location.pathname, pub=/(aijm-combined|sign-in|onboarding|pricing|privacy|terms|support|portfolio-public)\.html$|\/$/.test(path);
+  var signed=false;try{signed=localStorage.getItem('aijm_signed')==='1'}catch(e){}
+  if(!signed&&!pub&&window.top===window)location.replace(root+'pages/sign-in.html');
+})();
 /* Real sign-in state: no prototype toggle. Avatar opens a small account menu with Sign out. */
 (function(){
   var root=document.currentScript.src.replace(/assets\/auth\.js.*$/,'');

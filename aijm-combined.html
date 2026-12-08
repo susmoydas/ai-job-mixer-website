@@ -981,7 +981,7 @@ body.rail .ws .collapse svg{transform:rotate(180deg)}
 .ws .my-record .txt{min-width:0;white-space:nowrap}
 @media (min-width:861px){
 body.rail .ws .side-top{flex-direction:column}
-body.rail .ws .side-top .wm,body.rail .ws .lbl,body.rail .ws .navgroup p span,body.rail .ws .my-record .txt,body.rail .ws .navgroup a small{display:none}
+body.rail .ws .side-top .wm,body.rail .ws .sidebar .lbl,body.rail .ws .navgroup p span,body.rail .ws .my-record .txt,body.rail .ws .navgroup a small{display:none}
 body.rail .ws .navgroup a{justify-content:center;padding:0}
 body.rail .ws .navgroup p{justify-content:center;padding:0 0 6px}
 body.rail .ws .my-record{justify-content:center;padding:6px;border-radius:50%;width:56px;height:56px;margin:0 auto}
@@ -1092,7 +1092,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
     <a class="n route" href="#" data-route="/dashboard/portfolio">Build identity</a>
     <a class="n" href="pages/portfolios.html">Portfolios</a>
     <a class="n so" href="pages/sign-in.html">Sign in</a>
-    <a class="cta lav so" href="pages/onboarding.html">Build my record</a>
+    <a class="cta lav so" href="pages/sign-in.html#create">Create account</a>
     <a class="cta lav si" href="home.html">My record</a>
     <span class="av si" aria-label="Signed in as Mira de Vries (example)">MV</span>
   </div>
@@ -1107,7 +1107,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
         <h1 class="mega" id="h1"><span>All your tracks.</span><span class="serif lav">One record.</span></h1>
         <p class="sub">The job market was built around jobs. We’re rebuilding it around people.</p>
         <div class="hero-ctas">
-          <a class="cta so" href="pages/onboarding.html">Build my record</a>
+          <a class="cta so" href="pages/sign-in.html#create">Build my record</a>
           <a class="cta si" href="#my-record" data-go="my-record">Open my record</a>
           <a class="link" href="#tabs">Watch the story <span class="hgi-stroke hgi-arrow-right-01" aria-hidden="true"></span></a>
         </div>
@@ -2716,8 +2716,8 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
   $('#dNextTool').addEventListener('click', e => { const to = e.currentTarget.dataset.to || 'tailor'; closeDrawer(); location.hash = to; });
   salRender();
 
-  let initSigned = true;
-  try { const sv = localStorage.getItem('aijm_signed'); if (sv === '0') initSigned = false; } catch (e) {}
+  let initSigned = false;
+  try { initSigned = localStorage.getItem('aijm_signed') === '1'; } catch (e) {}
   setSigned(initSigned, true);
 })();
 

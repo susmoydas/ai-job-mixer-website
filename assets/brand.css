@@ -110,3 +110,14 @@ h1 em,h2 em,h3 em{word-spacing:.02em!important;letter-spacing:-.01em!important}
 .bin .box *{color:#2D1A30!important}
 /* labels never touch the row above */
 .feedlab,.gridlab,main .eyb[class*="lab"],.listlab,.hs-note{margin:24px 0 12px!important;display:block}
+.nav .cta.ghost{background:transparent!important;color:var(--cream)!important;border:1px solid rgba(247,238,220,.3)!important}
+/* round 7: no glass, calmer chips, tighter rail */
+*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#tabsStage .tab{border-radius:10px!important;padding:10px 18px 10px 10px!important}
+#tabsStage .tab i{background:none!important;width:40px!important;height:40px!important;border-radius:0!important}
+.rail .sidebar .navgroup + .navgroup{margin-top:6px!important}
+.rail .sidebar .navgroup ul{gap:2px!important}
+.rail .sidebar .navgroup a{min-height:36px!important}
+/* room: deck must not match the vinyl */
+.ws .player{background:#CFC3AE!important;border-color:rgba(45,26,48,.15)!important}
+.ws .arm svg *{stroke:#2D1A30!important}.ws .arm svg circle{fill:#2D1A30!important}
