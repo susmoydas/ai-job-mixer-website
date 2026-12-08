@@ -21,3 +21,17 @@
     });
   });
 })();
+/* Strip decorative linear gradients and wide tracking left over in inline styles */
+(function(){
+  function clean(root){
+    (root.querySelectorAll?root:document).querySelectorAll('*').forEach(function(e){
+      var cs=getComputedStyle(e);
+      if(cs.backgroundImage.indexOf('linear-gradient')===0&&!e.closest('[data-keep-gradient]'))e.style.setProperty('background-image','none','important');
+      var ls=parseFloat(cs.letterSpacing),fs=parseFloat(cs.fontSize);
+      if(ls>0&&fs&&ls/fs>.06)e.style.setProperty('letter-spacing','.01em','important');
+    });
+  }
+  var t;function later(){clearTimeout(t);t=setTimeout(function(){clean(document)},120)}
+  function go(){clean(document);new MutationObserver(later).observe(document.body,{childList:true,subtree:true})}
+  document.readyState!=='loading'?go():document.addEventListener('DOMContentLoaded',go);
+})();

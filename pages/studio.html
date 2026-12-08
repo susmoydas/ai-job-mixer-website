@@ -528,8 +528,37 @@ body.visitor .toast{bottom:76px}
 }
 </style>
 
+<style>
+/* round 5: studio matches the app */
+.st-top{background:var(--night,#120a14)!important;color:var(--cream,#F7EEDC);border-bottom:1px solid rgba(247,238,220,.1)!important}
+.st-top .back{color:var(--cream)}.st-top .back:hover{background:rgba(247,238,220,.08)!important}
+.st-top .back img{width:28px!important;height:28px!important;flex:none;object-fit:contain}
+.st-top .ttl{color:var(--cream)}
+.st-top .urlpill{background:rgba(247,238,220,.06)!important;color:rgba(247,238,220,.75)!important;border-color:rgba(247,238,220,.12)!important}
+.st-top .urlpill b{color:var(--cream)!important}
+.st-top .savestate{color:rgba(247,238,220,.6)!important}
+.st-top .btn-ghost{color:var(--cream)!important;border-color:rgba(247,238,220,.3)!important;background:transparent!important}
+.st-top .btn-ink{background:var(--cream)!important;color:var(--plum,#2D1A30)!important}
+.st-top .pill{color:var(--cream)!important;border-color:rgba(247,238,220,.25)!important}
+.st-top .pill[aria-selected="true"]{background:var(--cream)!important;color:var(--plum)!important}
+.cats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+.cat{grid-template-columns:1fr!important;gap:10px!important;padding:14px!important;border:1px solid var(--line)!important;border-radius:14px!important;background:#fff!important;min-height:92px;align-content:space-between;transition:border-color .15s,background-color .15s}
+.cat:hover{border-color:var(--mauve)!important}
+.cat svg{justify-self:start!important;width:24px!important;height:24px!important;stroke:var(--plum,#2D1A30)!important}
+.cat b{font-size:14px!important;line-height:1.25}
+.cat small{display:none!important}
+.cat[aria-checked="true"]{background:var(--plum,#2D1A30)!important;border-color:var(--plum)!important;color:var(--cream)!important}
+.cat[aria-checked="true"] svg{stroke:var(--yellow,#E1E58A)!important}
+.tpl{border:1px solid var(--line)!important;transition:border-color .15s!important}
+.tpl:hover{transform:none!important;border-color:var(--mauve)!important}
+.tpl[aria-checked="true"]{border-color:var(--plum)!important;outline:2px solid var(--plum);outline-offset:2px}
+.tpl .sw{height:104px!important}
+.tpl .sw .d{right:12px!important;top:50%!important;transform:translateY(-50%);width:72px!important;height:72px!important}
+.tpl .sw .s{top:50%!important;transform:translateY(-50%);width:64px!important;height:64px!important}
+.tpl .sw .t{display:none}
+</style>
 </head><body><header class="st-top">
-  <a class="back" href="dashboard.html" target="_top" aria-label="Back to your workspace"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg><img class="wm-mark" src="../assets/logo-mark-dark.svg" alt="" width="26" height="26"><span class="hide-m">Workspace</span></a>
+  <a class="back" href="dashboard.html" target="_top" aria-label="Back to your workspace"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg><img class="wm-mark" src="../assets/logo-mark.svg" alt="" width="26" height="26"><span class="hide-m">Workspace</span></a>
   <span class="ttl">Portfolio Studio</span>
   <span class="urlpill" title="Your live portfolio"><i class="live-dot"></i><span>aijobmixer.com/portfolio/<b id="urlSlug">snealam</b></span></span>
   <span class="grow"></span>
@@ -714,7 +743,7 @@ const D = {
   videos: [['Instagram', 'instagram.com/reel/DXcUGU5DLqm', 'Behind AI Job Mixer'], ['Instagram', 'instagram.com/reel/DXLkvsuDBlk', 'Why we built it'], ['TikTok', 'tiktok.com/@jobmixer.ai/video/7629…', 'Hiring, explained'], ['LinkedIn', 'lnkd.in/p/euPVNiRj', 'On stage']],
   socials: [['LinkedIn', 'in'], ['Instagram · AI Job Mixer', 'ig'], ['Instagram · Bånded', 'ig'], ['TikTok', 'tt']]
 };
-const ART = ['#2D1A30', '#6B5270', '#5c6b4a', '#3b2440', '#241526', '#4d6e68', '#8D7291', '#120a14'];
+const ART = ['#2D1A30', '#8D7291', '#CEB6D6', '#9BBEB6', '#6B5270', '#E1E58A', '#E9DCC3', '#3b2440'];
 
 /* ---------------- fields, templates, styles ---------------- */
 const ICON = {
