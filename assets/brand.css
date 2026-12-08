@@ -47,7 +47,7 @@ a.pthumb{color:var(--th-ink,var(--cream))!important}
 .acct-menu hr{border:0;border-top:1px solid var(--line);margin:4px 6px}
 
 /* My record room: no blurry gradients, real artwork, calm motion, readable labels */
-.ws .canvas{background:url("room-art.svg") center/cover no-repeat,#EEE3CE!important}
+.ws .canvas{background:url("room-art2.svg") center/cover no-repeat,#EEE3CE!important}
 .ws .canvas::before,.ws .canvas::after{display:none!important}
 .ws .painting{transition:transform .4s var(--ease-out)!important}
 .ws .painting:hover{transform:translateY(-4px)!important}
@@ -89,9 +89,24 @@ h1 em,h2 em,h3 em{word-spacing:.02em!important;letter-spacing:-.01em!important}
 .ws .poster{width:12%!important;aspect-ratio:auto!important;transform:none!important;gap:.8cqw!important;padding:1.3cqw!important}
 .ws .poster strong{font-size:2cqw!important;line-height:1!important}
 .ws .painting{background:#F7EEDC!important}
-.ws .canvas{background:url("room-art.svg") center/cover no-repeat,#F7EEDC!important}
+.ws .canvas{background:url("room-art2.svg") center/cover no-repeat,#F7EEDC!important}
 .ws .player{background:#3a2a3d!important;border-radius:1.2cqw!important;border:1px solid rgba(247,238,220,.08)}
 .ws .platter{background:#1d141f!important}
 .ws .arm svg *{stroke:#CEB6D6!important}
 .ws .arm svg circle{fill:#CEB6D6!important;stroke:none!important}
 .ws .vinyl .sheen{display:none!important}
+/* sidebar rhythm */
+.sidebar .navgroup ul{display:grid!important;gap:4px!important}
+.sidebar .navgroup a{min-height:40px!important;border-radius:10px!important}
+.sidebar .navgroup + .navgroup{margin-top:18px!important}
+/* collapsed rail: only the logo on top, no duplicate vinyl */
+.rail .sidebar .my-record,.sidebar.collapsed .my-record,body.rail .my-record{display:none!important}
+#tabsStage .tab i{width:48px!important;height:48px!important;border-radius:12px!important;background:rgba(247,238,220,.06)!important}
+#tabsStage .tab i svg{width:40px!important;height:40px!important}
+.ws .vinyl .lb,.ws .platter .lb{background:#F7EEDC!important}
+.ws .platter .lb::after{background:#2D1A30!important}
+.bin .box{background:#E9DCC3!important;color:#2D1A30!important;border:1px solid rgba(45,26,48,.12)!important}
+.bin.trash .box,.bin:last-child .box{background:#D9CFC0!important}
+.bin .box *{color:#2D1A30!important}
+/* labels never touch the row above */
+.feedlab,.gridlab,main .eyb[class*="lab"],.listlab,.hs-note{margin:24px 0 12px!important;display:block}

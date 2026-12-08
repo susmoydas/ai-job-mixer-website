@@ -27,6 +27,13 @@
     (root.querySelectorAll?root:document).querySelectorAll('*').forEach(function(e){
       var cs=getComputedStyle(e);
       if(cs.backgroundImage.indexOf('linear-gradient')===0&&!e.closest('[data-keep-gradient]'))e.style.setProperty('background-image','none','important');
+      var bt=parseFloat(cs.borderTopWidth),bb=parseFloat(cs.borderBottomWidth);if(bt>=3&&bb<=1.5&&!e.closest('[data-keep-strip]')){e.style.setProperty('border-top-width',bb?bb+'px':'0','important');if(bb)e.style.setProperty('border-top-color',cs.borderBottomColor,'important')}
+      var r=e.getBoundingClientRect(),rad=parseFloat(cs.borderTopLeftRadius),bw=parseFloat(cs.borderTopWidth);
+      if(r.height&&!e.closest('.ws,.pf,.canvas,[data-keep-radius]')&&cs.display!=='inline'){
+        var boxed=bw>0||(cs.backgroundColor!=='rgba(0, 0, 0, 0)'&&cs.backgroundColor!=='transparent');
+        if(boxed&&r.height<=44&&r.width<360&&rad>=2&&rad<20&&!/INPUT|TEXTAREA|SELECT|IMG/.test(e.tagName))e.style.setProperty('border-radius','999px','important');
+        else if(boxed&&r.height>80&&rad>0&&rad!==16)e.style.setProperty('border-radius','16px','important');
+      }
       var ls=parseFloat(cs.letterSpacing),fs=parseFloat(cs.fontSize);
       if(ls>0&&fs&&ls/fs>.06)e.style.setProperty('letter-spacing','.01em','important');
     });
