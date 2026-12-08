@@ -1,3 +1,5 @@
 .env*
 .gitignore
 .DS_Store
+.claude
+DESIGN-AUDIT.md
