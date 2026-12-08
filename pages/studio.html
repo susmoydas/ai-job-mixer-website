@@ -34,11 +34,11 @@ h1,h2,h3,h4,p{margin:0}
 .btn-ghost{background:transparent;border-color:rgba(45,26,48,.3)}
 .btn-ghost:hover{border-color:var(--ink);background:var(--paper)}
 .btn-lav{background:var(--lavender)}
-.btn-sm{min-height:34px;padding:0 12px;font-size:13px}
+.btn-sm{min-height:36px;padding:0 12px;font-size:13px}
 .credits{font:600 11.5px var(--f-ui);padding:3px 8px;border-radius:999px;background:var(--yellow);color:var(--ink)}
 .textbtn{background:none;border:0;padding:0;cursor:pointer;font:500 13.5px var(--f-ui);text-decoration:underline;text-underline-offset:3px}
 .pills{display:flex;flex-wrap:wrap;gap:6px}
-.pill{min-height:34px;padding:0 13px;border-radius:999px;border:1px solid rgba(45,26,48,.22);background:var(--paper);font:600 13px var(--f-display);cursor:pointer;transition:background-color .18s,border-color .18s}
+.pill{min-height:36px;padding:0 13px;border-radius:999px;border:1px solid rgba(45,26,48,.22);background:var(--paper);font:600 13px var(--f-display);cursor:pointer;transition:background-color .18s,border-color .18s}
 .pill:hover{border-color:var(--ink)}
 .pill[aria-pressed="true"],.pill[aria-checked="true"],.pill[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
 
@@ -461,8 +461,8 @@ body.visitor .toast{bottom:76px}
 .card-mini b{display:block;margin-top:12px;text-align:center;font:700 17px var(--fh);text-transform:none;letter-spacing:-.01em}
 .card-mini small{display:block;text-align:center;color:var(--muted);font-size:12.5px}
 .card-mini .wl{display:grid;gap:6px;margin-top:14px}
-.wbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;border-radius:12px;border:0;background:#111;color:#fff;font:600 13px var(--fb,var(--f-ui))}
-.wbtn.g{background:#fff;color:#111;border:1.5px solid #ddd}
+.wbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:999px;border:0;background:#120a14;color:#F7EEDC;font:600 13px var(--fb,var(--f-ui))}
+.wbtn.g{background:#FFFAF0;color:#2D1A30;border:1px solid rgba(45,26,48,.22)}
 .pf-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:22px clamp(18px,5cqi,56px);background:var(--ink);color:color-mix(in srgb,var(--bg) 70%,transparent);font-size:13px;border-top:1px solid color-mix(in srgb,var(--bg) 14%,transparent)}
 .pf-foot a{color:var(--bg);font-weight:600}
 .hide-empty{display:none}
@@ -555,7 +555,7 @@ body.visitor .toast{bottom:76px}
 
     <!-- 02 STYLE -->
     <div class="pbody" data-tp="1" hidden>
-      <div class="lvl"><span class="n">2</span><p><b>Make it yours.</b> Colours, type and the record itself. We check every change for readability, so nothing you pick is hard to read.</p></div>
+      <div class="lvl"><span class="n">2</span><p><b>Make it yours.</b> Colour, type and the record. We keep every combination readable.</p></div>
       <div class="grp"><div class="gl"><h3>Label colour</h3><small>Side A</small></div><div class="swatches" id="sw1" role="radiogroup" aria-label="Side A label colour"></div></div>
       <div class="grp"><div class="gl"><h3>Second colour</h3><small>Side B and highlights</small></div><div class="swatches" id="sw2" role="radiogroup" aria-label="Side B colour"></div></div>
       <div class="grp"><div class="gl"><h3>Sleeve and header</h3><small>Background behind your name</small></div>
@@ -574,7 +574,7 @@ body.visitor .toast{bottom:76px}
           <p class="note" style="font-family:'JetBrains Mono',monospace;font-size:11.5px" id="gcode"></p>
         </div>
       </div>
-      <div class="grp"><div class="gl"><h3>Text on the header</h3><small>Was “text colour” in the old editor</small></div>
+      <div class="grp"><div class="gl"><h3>Text on the header</h3><small>Auto picks the most readable</small></div>
         <div class="pills" role="radiogroup" aria-label="Header text colour" id="txtMode">
           <button class="pill" type="button" role="radio" aria-checked="true" data-tx="auto">Auto</button>
           <button class="pill" type="button" role="radio" aria-checked="false" data-tx="light">Light</button>
@@ -605,7 +605,7 @@ body.visitor .toast{bottom:76px}
         <p class="note">Empty sections stay hidden for visitors. Tap A/B to move a section to the other side.</p></div>
       <div class="grp"><div class="gl"><h3 id="projH">Projects</h3><button class="textbtn" type="button" id="addProj">+ Add</button></div><ul class="items" id="projList"></ul></div>
       <div class="grp"><div class="gl"><h3 id="skillH">Skills</h3><small id="skillN"></small></div><div class="chipsin" id="skillChips"></div><div class="addrow"><input id="skillIn" placeholder="Add a skill" aria-label="Add a skill"><button class="btn btn-ink btn-sm" type="button" id="skillAdd">Add</button></div></div>
-      <div class="lvl" style="margin-top:26px"><span class="n">3</span><p><b>Personal touches.</b> The things a CV leaves out. They live on Side B.</p></div>
+      <div class="lvl" style="margin-top:26px"><span class="n">3</span><p><b>Personal touches.</b> What a CV leaves out. Lives on Side B.</p></div>
       <div class="grp">
         <div class="fld"><label for="pQ">The question I keep asking</label><input type="text" id="pQ"></div>
         <div class="fld"><label for="pSong">Now playing</label><input type="text" id="pSong"></div>
@@ -644,7 +644,7 @@ body.visitor .toast{bottom:76px}
         <div class="slug"><span>aijobmixer.com/portfolio/</span><input id="slugIn" value="snealam" aria-label="Portfolio link name"></div></div>
       <div class="grp"><div class="gl"><h3>Your digital card</h3><small>Share in one tap</small></div>
         <div class="qrbox"><div class="qr" id="qrStudio"></div><div><p style="font:700 15px var(--f-display)">Scan, save, done.</p><p class="note">The QR opens your portfolio. The card saves your name, title and link to someone’s phone.</p></div></div>
-        <div class="wact" style="margin-top:10px"><button class="wbtn" type="button" data-act="apple">Apple Wallet</button><button class="wbtn g" type="button" data-act="google">Google Wallet</button><button class="btn btn-ghost btn-sm" type="button" data-act="vcf">Download contact</button><button class="btn btn-ghost btn-sm" type="button" data-act="copy">Copy link</button></div>
+        <div class="wact" style="margin-top:10px"><button class="wbtn" type="button" data-act="apple">Apple Wallet</button><button class="wbtn g" type="button" data-act="google">Google Wallet</button><button class="btn btn-ghost" type="button" data-act="vcf">Download contact</button><button class="btn btn-ghost" type="button" data-act="copy">Copy link</button></div>
         <button class="btn btn-lav" type="button" data-act="wallet" style="width:100%;margin-top:8px">Preview the card</button></div>
       <div class="grp"><div class="gl"><h3>Share to</h3></div><div class="pills"><button class="pill" type="button" data-act="share" data-to="LinkedIn">LinkedIn</button><button class="pill" type="button" data-act="share" data-to="WhatsApp">WhatsApp</button><button class="pill" type="button" data-act="share" data-to="X">X</button><button class="pill" type="button" data-act="share" data-to="Facebook">Facebook</button><button class="pill" type="button" data-act="share" data-to="email">Email</button></div></div>
       <div class="grp"><div class="gl"><h3>Link preview</h3><small>How it looks when shared</small></div>
@@ -730,7 +730,7 @@ const CATS = {
 };
 const TPL = {
   studio: { n: 'Studio', s: 'Cream, plum, lavender', bg: '#F7EEDC', sf: '#FFFAF0', ink: '#2D1A30', mu: '#6b5a6d', acc: '#CEB6D6', acc2: '#E1E58A', font: 'modern', vinyl: 'black' },
-  sunset: { n: 'Dusk', s: 'Plum to lavender, after hours', bg: '#F7EEDC', sf: '#FFFAF0', ink: '#2D1A30', mu: '#6B5270', acc: '#CEB6D6', acc2: '#E1E58A', font: 'modern', vinyl: 'colour', hero: { g: 'linear', angle: 120, stops: ['#2D1A30', '#8D7291'] } },
+  sunset: { n: 'Dusk', s: 'Plum to lavender, after hours', bg: '#F7EEDC', sf: '#FFFAF0', ink: '#2D1A30', mu: '#6B5270', acc: '#CEB6D6', acc2: '#E1E58A', font: 'modern', vinyl: 'colour', hero: { g: 'linear', angle: 120, stops: ['#2D1A30', '#6B5270'] } },
   terminal: { n: 'Terminal', s: 'Dark, mono, green', bg: '#0E1311', sf: '#151d19', ink: '#DDF5E6', mu: '#8FA89A', acc: '#9BBEB6', acc2: '#E1E58A', font: 'mono', vinyl: 'colour' },
   clinic: { n: 'Clinic', s: 'Calm white and teal', bg: '#F3F7F6', sf: '#ffffff', ink: '#12343B', mu: '#5a7378', acc: '#8FD1C4', acc2: '#F6C9B5', font: 'editorial', vinyl: 'black' },
   gallery: { n: 'Gallery', s: 'Loud type, white walls', bg: '#F1EFEA', sf: '#ffffff', ink: '#111111', mu: '#666666', acc: '#D9694F', acc2: '#2D1A30', font: 'loud', vinyl: 'splatter' },
@@ -759,7 +759,7 @@ const defSections = cat => {
 };
 
 /* ---------------- state ---------------- */
-const S = { cat: 'business', tpl: 'sunset', acc: '#CEB6D6', acc2: '#E1E58A', bg: { type: 'template', solid: '#F7EEDC', g: 'linear', angle: 120, stops: ['#2D1A30', '#8D7291'] }, tx: 'auto', font: 'modern', vinyl: 'colour', spin: true, flipAnim: true, sideB: true, side: 'A', open: -1, sections: defSections('business'), slug: 'snealam', vis: 'Public', playing: false };
+const S = { cat: 'business', tpl: 'sunset', acc: '#CEB6D6', acc2: '#E1E58A', bg: { type: 'template', solid: '#F7EEDC', g: 'linear', angle: 120, stops: ['#2D1A30', '#6B5270'] }, tx: 'auto', font: 'modern', vinyl: 'colour', spin: true, flipAnim: true, sideB: true, side: 'A', open: -1, sections: defSections('business'), slug: 'snealam', vis: 'Public', playing: false };
 const label = s => s.label || CATS[S.cat].L[s.k] || SEC[s.k].n;
 const count = k => ({ projects: D.projects.length, experience: D.experience.length, skills: D.skills.length, education: D.education.length, leadership: D.leadership.length, certificates: 0, awards: 0, about: 1, personal: 1, photos: D.photos.length, videos: D.videos.length, documents: 0 }[k]);
 const url = () => 'aijobmixer.com/portfolio/' + S.slug;
