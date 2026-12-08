@@ -1101,6 +1101,12 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
 .sugg button:disabled{opacity:.5;cursor:not-allowed}
 .crumbs a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 </style>
+<style>.cx-head{margin-bottom:28px}.cx-head .ui-body{margin-top:12px}
+.page .ui-card{background:#fff!important;border:1px solid var(--line)!important;margin-bottom:12px}
+.page .ui-h2{font:600 22px/1.2 var(--f-display)!important;margin:0!important}
+.page .head-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.page .sec{margin-bottom:40px}
+.sugg .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}</style>
 </head>
 <body class="signed">
 <script>(function(){try{if(localStorage.getItem('aijm_signed')!=='1')location.replace('sign-in.html');}catch(e){}})();</script>
@@ -1161,13 +1167,13 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
       </header>
 
       <main class="page">
-        <div class="tool-head">
+        <div class="tool-head cx-head">
           <div>
-            <p class="eyb">Side B · LinkedIn</p>
-            <h1>LinkedIn. <em>Drafts you accept.</em></h1>
-            <p class="lead">Headline and About drafts built from your approved record. Nothing here is posted for you.</p>
+            <p class="ui-meta">Side B · LinkedIn</p>
+            <h1 class="ui-h1">LinkedIn. <em>Drafts you accept.</em></h1>
+            <p class="ui-body lead">Headline and About drafts built from your approved record. Nothing here is posted for you.</p>
           </div>
-          <span class="status" style="--dot:var(--yellow)">Example</span>
+          <span class="ui-chip ui-status status" style="--dot:var(--yellow)">Example</span>
         </div>
 
         <div class="work">
@@ -1177,46 +1183,46 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
             <section class="sec" aria-labelledby="hlH">
               <div class="head-row">
                 <div>
-                  <p class="eyb">Example drafts · built from your record</p>
-                  <h2 class="sec-h" id="hlH">Headline</h2>
+                  <p class="ui-meta">Example drafts · built from your record</p>
+                  <h2 class="ui-h2 sec-h" id="hlH">Headline</h2>
                 </div>
-                <span class="status" style="--dot:var(--lavender)">3 suggestions</span>
+                <span class="ui-chip ui-status status" style="--dot:var(--lavender)">3 suggestions</span>
               </div>
               <div class="stack">
 
-                <article class="card sugg" data-kind="headline">
-                  <div class="where"><p class="eyb">Headline · suggestion 1</p></div>
+                <article class="ui-card card sugg" data-kind="headline">
+                  <div class="where"><p class="ui-meta">Headline · suggestion 1</p></div>
                   <div class="diff"><del>Product Strategist | Fieldnote Labs</del><ins>Product strategist turning research into roadmaps</ins></div>
                   <span class="src">From CV_2026.pdf</span>
                   <p class="why" hidden>Why this line: “turning research into roadmaps” comes from your Fieldnote Labs bullets — you ran discovery to a shipped roadmap.</p>
                   <div class="acts">
-                    <button class="btn btn-ink btn-sm" type="button" data-accept>Accept</button>
-                    <button class="btn btn-ghost btn-sm" type="button" data-reject>Reject</button>
-                    <button class="textbtn" type="button" data-why aria-expanded="false">Why this line</button>
+                    <button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-accept>Accept</button>
+                    <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-reject>Reject</button>
+                    <button class="ui-btn ui-btn--quiet ui-btn--sm textbtn" type="button" data-why aria-expanded="false">Why this line</button>
                   </div>
                 </article>
 
-                <article class="card sugg" data-kind="headline">
-                  <div class="where"><p class="eyb">Headline · suggestion 2</p></div>
+                <article class="ui-card card sugg" data-kind="headline">
+                  <div class="where"><p class="ui-meta">Headline · suggestion 2</p></div>
                   <div class="diff"><del>Product Strategist | Fieldnote Labs</del><ins>Product strategist · research, workshops, roadmaps</ins></div>
                   <span class="src">From your skills</span>
                   <p class="why" hidden>Why this line: it names the three skills that appear most often in your record, and it still reads on a phone screen.</p>
                   <div class="acts">
-                    <button class="btn btn-ink btn-sm" type="button" data-accept>Accept</button>
-                    <button class="btn btn-ghost btn-sm" type="button" data-reject>Reject</button>
-                    <button class="textbtn" type="button" data-why aria-expanded="false">Why this line</button>
+                    <button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-accept>Accept</button>
+                    <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-reject>Reject</button>
+                    <button class="ui-btn ui-btn--quiet ui-btn--sm textbtn" type="button" data-why aria-expanded="false">Why this line</button>
                   </div>
                 </article>
 
-                <article class="card sugg" data-kind="headline">
-                  <div class="where"><p class="eyb">Headline · suggestion 3</p></div>
+                <article class="ui-card card sugg" data-kind="headline">
+                  <div class="where"><p class="ui-meta">Headline · suggestion 3</p></div>
                   <div class="diff"><del>Product Strategist | Fieldnote Labs</del><ins>Product strategist for civic and internal tools · Amsterdam</ins></div>
                   <span class="src">From your experience · 2 roles</span>
                   <p class="why" hidden>Why this line: “civic services” comes from Common Ground and “internal tools” from Fieldnote Labs, so it reads like the range your record actually shows.</p>
                   <div class="acts">
-                    <button class="btn btn-ink btn-sm" type="button" data-accept>Accept</button>
-                    <button class="btn btn-ghost btn-sm" type="button" data-reject>Reject</button>
-                    <button class="textbtn" type="button" data-why aria-expanded="false">Why this line</button>
+                    <button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-accept>Accept</button>
+                    <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-reject>Reject</button>
+                    <button class="ui-btn ui-btn--quiet ui-btn--sm textbtn" type="button" data-why aria-expanded="false">Why this line</button>
                   </div>
                 </article>
 
@@ -1226,15 +1232,15 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
             <section class="sec" aria-labelledby="abH">
               <div class="head-row">
                 <div>
-                  <p class="eyb">Example drafts · built from your record</p>
-                  <h2 class="sec-h" id="abH">About</h2>
+                  <p class="ui-meta">Example drafts · built from your record</p>
+                  <h2 class="ui-h2 sec-h" id="abH">About</h2>
                 </div>
-                <span class="status" style="--dot:var(--teal)">2 suggestions</span>
+                <span class="ui-chip ui-status status" style="--dot:var(--teal)">2 suggestions</span>
               </div>
               <div class="stack">
 
-                <article class="card sugg" data-kind="about">
-                  <div class="where"><p class="eyb">About · draft 1</p></div>
+                <article class="ui-card card sugg" data-kind="about">
+                  <div class="where"><p class="ui-meta">About · draft 1</p></div>
                   <div class="diff">
                     <del>Product strategist at Fieldnote Labs. I like research, workshops and turning messy problems into plans.</del>
                     <ins>I turn research into roadmaps teams can ship. Over four years I’ve worked across civic services and internal tools, from the first user interview to a plan the whole team commits to. I run the workshops that get clients and engineers in the same room.</ins>
@@ -1242,14 +1248,14 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
                   <span class="src">From CV_2026.pdf + your experience</span>
                   <p class="why" hidden>Why this text: the first line matches the headline you accepted, and the two sentences after it come straight from your Fieldnote Labs and Common Ground bullets.</p>
                   <div class="acts">
-                    <button class="btn btn-ink btn-sm" type="button" data-accept>Accept</button>
-                    <button class="btn btn-ghost btn-sm" type="button" data-reject>Reject</button>
-                    <button class="textbtn" type="button" data-why aria-expanded="false">Why this line</button>
+                    <button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-accept>Accept</button>
+                    <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-reject>Reject</button>
+                    <button class="ui-btn ui-btn--quiet ui-btn--sm textbtn" type="button" data-why aria-expanded="false">Why this line</button>
                   </div>
                 </article>
 
-                <article class="card sugg" data-kind="about">
-                  <div class="where"><p class="eyb">About · draft 2</p></div>
+                <article class="ui-card card sugg" data-kind="about">
+                  <div class="where"><p class="ui-meta">About · draft 2</p></div>
                   <div class="diff">
                     <del>Product strategist at Fieldnote Labs. I like research, workshops and turning messy problems into plans.</del>
                     <ins>I’ve shipped products used by millions and grown teams from three to twenty. My work has been featured in Fast Company and Wired.</ins>
@@ -1258,9 +1264,9 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
                   <p class="flag"><b>This sentence mentions a result your record doesn’t have. We won’t add it.</b></p>
                   <p class="why" hidden>Why this text: it is the kind of About that gets attention, but neither sentence can be checked against your files — so it stays a suggestion you cannot accept.</p>
                   <div class="acts">
-                    <button class="btn btn-ink btn-sm" type="button" data-accept disabled>Accept</button>
-                    <button class="btn btn-ghost btn-sm" type="button" data-reject>Reject</button>
-                    <button class="textbtn" type="button" data-why aria-expanded="false">Why this line</button>
+                    <button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-accept disabled>Accept</button>
+                    <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-reject>Reject</button>
+                    <button class="ui-btn ui-btn--quiet ui-btn--sm textbtn" type="button" data-why aria-expanded="false">Why this line</button>
                   </div>
                 </article>
 
@@ -1270,12 +1276,12 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
             <section class="sec" aria-labelledby="cpH">
               <div class="head-row">
                 <div>
-                  <p class="eyb">Take it with you</p>
-                  <h2 class="sec-h" id="cpH">Copy</h2>
+                  <p class="ui-meta">Take it with you</p>
+                  <h2 class="ui-h2 sec-h" id="cpH">Copy</h2>
                 </div>
               </div>
-              <div class="card pad">
-                <p class="eyb">Your headline right now</p>
+              <div class="ui-card card">
+                <p class="ui-meta">Your headline right now</p>
                 <p class="copy-text" id="curHead">Product Strategist | Fieldnote Labs</p>
                 <div class="acts-row">
                   <button class="btn btn-ghost" type="button" id="copyBtn">Copy</button>
@@ -1288,8 +1294,8 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
 
           <!-- ============ the rail ============ -->
           <aside class="rail" aria-label="Profile strength, versions and notes">
-            <div class="card pad">
-              <p class="eyb">Profile strength</p>
+            <div class="ui-card card">
+              <p class="ui-meta">Profile strength</p>
               <div class="msh"><span>LinkedIn profile</span><b>68%</b></div>
               <div class="mbar"><i style="width:68%"></i></div>
               <p class="note">6 of 9 parts are complete. Example.</p>
@@ -1308,8 +1314,8 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
               </ul>
             </div>
 
-            <div class="card versions">
-              <p class="eyb">Versions</p>
+            <div class="ui-card card versions">
+              <p class="ui-meta">Versions</p>
               <ul>
                 <li><b>v4 · North Studio</b><span>11 Nov</span></li>
                 <li><b>v3 · Current record</b><span>2 Oct</span></li>
@@ -1318,8 +1324,8 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
               <p class="note">Example · older drafts are kept, never overwritten.</p>
             </div>
 
-            <div class="card pad">
-              <p class="eyb">How this works</p>
+            <div class="ui-card card">
+              <p class="ui-meta">How this works</p>
               <p class="body-copy">Nothing is posted to LinkedIn from here. You copy and paste.</p>
             </div>
           </aside>

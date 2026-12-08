@@ -1124,6 +1124,18 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
   .story .savebtn{margin-left:0}
 }
 </style>
+<style>.cx-head{margin-bottom:28px}.cx-head .ui-body{margin-top:12px}
+.topics{margin-bottom:8px;flex-wrap:wrap}
+.ui-card.feat{background:#fff!important;border:1px solid var(--line)!important;padding:28px!important;margin-bottom:24px}
+.ui-card.feat h2,.ui-card.feat h3{font:600 26px/1.2 var(--f-display)!important}
+.stories{border-top:1px solid var(--line)}
+.story{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:18px 0!important;border-bottom:1px solid var(--line);background:none!important;border-radius:0!important}
+.story .s-title{font:600 17px/1.35 var(--f-display)!important}
+.story .s-main{display:grid;gap:6px;justify-items:start}
+.linkbtn{background:none;border:0;padding:0;text-align:left;color:var(--ink);cursor:pointer}
+.linkbtn:hover{text-decoration:underline;text-underline-offset:3px}
+.story[hidden],.feat[hidden]{display:none!important}
+.savebtn[aria-pressed="true"]{background:var(--plum)!important;color:var(--cream)!important;border-color:var(--plum)!important}</style>
 </head>
 <body class="signed">
 <script>(function(){try{if(localStorage.getItem('aijm_signed')!=='1')location.replace('sign-in.html');}catch(e){}})();</script>
@@ -1184,36 +1196,36 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
       </header>
 
       <main class="page">
-        <div class="tool-head">
+        <div class="tool-head cx-head">
           <div>
-            <p class="eyb">Learning · Career news</p>
-            <h1>Career news. <em>What’s changing.</em></h1>
-            <p class="lead">Short reads on hiring, pay and the way work is changing. Nothing here is advice — it’s reporting.</p>
+            <p class="ui-eyebrow">Learning · Career news</p>
+            <h1 class="ui-h1">Career news. <em>What’s changing.</em></h1>
+            <p class="ui-body lead">Short reads on hiring, pay and the way work is changing. Nothing here is advice — it’s reporting.</p>
           </div>
         </div>
 
         <div id="feed">
-          <div class="pills topics" role="group" aria-label="Filter stories by topic">
-            <button class="pill" type="button" aria-pressed="true" data-topic="all">All</button>
-            <button class="pill" type="button" aria-pressed="false" data-topic="hiring">Hiring</button>
-            <button class="pill" type="button" aria-pressed="false" data-topic="salaries">Salaries</button>
-            <button class="pill" type="button" aria-pressed="false" data-topic="ai">AI at work</button>
-            <button class="pill" type="button" aria-pressed="false" data-topic="visas">Visas</button>
-            <button class="pill" type="button" aria-pressed="false" data-topic="freelance">Freelance</button>
+          <div class="ui-seg topics" role="group" aria-label="Filter stories by topic">
+            <button type="button" aria-pressed="true" data-topic="all">All</button>
+            <button type="button" aria-pressed="false" data-topic="hiring">Hiring</button>
+            <button type="button" aria-pressed="false" data-topic="salaries">Salaries</button>
+            <button type="button" aria-pressed="false" data-topic="ai">AI at work</button>
+            <button type="button" aria-pressed="false" data-topic="visas">Visas</button>
+            <button type="button" aria-pressed="false" data-topic="freelance">Freelance</button>
           </div>
 
-          <p class="eyb feedlab">Example stories · sample data</p>
+          <p class="ui-meta feedlab">Example stories · sample data</p>
 
-          <article class="card feat" data-topic="hiring">
+          <article class="ui-card feat" data-topic="hiring">
             <div class="feat-band" aria-hidden="true"></div>
             <div class="feat-in">
-              <p class="eyb">Hiring</p>
+              <p class="ui-eyebrow">Hiring</p>
               <h2><button class="linkbtn" type="button" data-open="0">Shorter job ads, longer screening</button></h2>
               <p class="stand">Postings are getting shorter while the process between first click and first call gets longer. Employers say they are filtering harder and earlier.</p>
               <p class="fmeta">Work Weekly · 2 Dec 2026 · 6 min read</p>
               <div class="facts">
-                <button class="btn btn-ink btn-sm" type="button" data-open="0">Read the story</button>
-                <button class="savebtn" type="button" data-save="0" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span class="lbl">Save</span></button>
+                <button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-open="0">Read the story</button>
+                <button class="ui-btn ui-btn--secondary ui-btn--sm savebtn" data-ic="1" type="button" data-save="0" aria-pressed="false"><span class="hgi-stroke hgi-bookmark-02" aria-hidden="true"></span><span class="lbl">Save</span></button>
               </div>
             </div>
           </article>
@@ -1222,65 +1234,65 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
 
             <article class="story" data-topic="salaries">
               <div class="s-main">
-                <span class="tagp">Salaries</span>
+                <span class="ui-chip tagp">Salaries</span>
                 <h2 class="s-title"><button class="linkbtn" type="button" data-open="1">Pay bands are showing up before the interview</button></h2>
-                <p class="s-meta">The Hiring Report · 30 Nov 2026 · 4 min read</p>
+                <p class="ui-meta s-meta">The Hiring Report · 30 Nov 2026 · 4 min read</p>
               </div>
-              <button class="savebtn" type="button" data-save="1" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span class="lbl">Save</span></button>
+              <button class="ui-btn ui-btn--secondary ui-btn--sm savebtn" data-ic="1" type="button" data-save="1" aria-pressed="false"><span class="hgi-stroke hgi-bookmark-02" aria-hidden="true"></span><span class="lbl">Save</span></button>
             </article>
 
             <article class="story" data-topic="ai">
               <div class="s-main">
-                <span class="tagp">AI at work</span>
+                <span class="ui-chip tagp">AI at work</span>
                 <h2 class="s-title"><button class="linkbtn" type="button" data-open="2">Teams are writing their own AI rules now</button></h2>
-                <p class="s-meta">Europe Labour Notes · 28 Nov 2026 · 5 min read</p>
+                <p class="ui-meta s-meta">Europe Labour Notes · 28 Nov 2026 · 5 min read</p>
               </div>
-              <button class="savebtn" type="button" data-save="2" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span class="lbl">Save</span></button>
+              <button class="ui-btn ui-btn--secondary ui-btn--sm savebtn" data-ic="1" type="button" data-save="2" aria-pressed="false"><span class="hgi-stroke hgi-bookmark-02" aria-hidden="true"></span><span class="lbl">Save</span></button>
             </article>
 
             <article class="story" data-topic="visas">
               <div class="s-main">
-                <span class="tagp">Visas</span>
+                <span class="ui-chip tagp">Visas</span>
                 <h2 class="s-title"><button class="linkbtn" type="button" data-open="3">What a sponsorship question really costs you</button></h2>
-                <p class="s-meta">Work Weekly · 25 Nov 2026 · 7 min read</p>
+                <p class="ui-meta s-meta">Work Weekly · 25 Nov 2026 · 7 min read</p>
               </div>
-              <button class="savebtn" type="button" data-save="3" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span class="lbl">Save</span></button>
+              <button class="ui-btn ui-btn--secondary ui-btn--sm savebtn" data-ic="1" type="button" data-save="3" aria-pressed="false"><span class="hgi-stroke hgi-bookmark-02" aria-hidden="true"></span><span class="lbl">Save</span></button>
             </article>
 
             <article class="story" data-topic="freelance">
               <div class="s-main">
-                <span class="tagp">Freelance</span>
+                <span class="ui-chip tagp">Freelance</span>
                 <h2 class="s-title"><button class="linkbtn" type="button" data-open="4">Short contracts are filling the gap</button></h2>
-                <p class="s-meta">Europe Labour Notes · 22 Nov 2026 · 4 min read</p>
+                <p class="ui-meta s-meta">Europe Labour Notes · 22 Nov 2026 · 4 min read</p>
               </div>
-              <button class="savebtn" type="button" data-save="4" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span class="lbl">Save</span></button>
+              <button class="ui-btn ui-btn--secondary ui-btn--sm savebtn" data-ic="1" type="button" data-save="4" aria-pressed="false"><span class="hgi-stroke hgi-bookmark-02" aria-hidden="true"></span><span class="lbl">Save</span></button>
             </article>
 
             <article class="story" data-topic="hiring">
               <div class="s-main">
-                <span class="tagp">Hiring</span>
+                <span class="ui-chip tagp">Hiring</span>
                 <h2 class="s-title"><button class="linkbtn" type="button" data-open="5">Three interviews is now the average</button></h2>
-                <p class="s-meta">The Hiring Report · 19 Nov 2026 · 5 min read</p>
+                <p class="ui-meta s-meta">The Hiring Report · 19 Nov 2026 · 5 min read</p>
               </div>
-              <button class="savebtn" type="button" data-save="5" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span class="lbl">Save</span></button>
+              <button class="ui-btn ui-btn--secondary ui-btn--sm savebtn" data-ic="1" type="button" data-save="5" aria-pressed="false"><span class="hgi-stroke hgi-bookmark-02" aria-hidden="true"></span><span class="lbl">Save</span></button>
             </article>
 
             <article class="story" data-topic="salaries">
               <div class="s-main">
-                <span class="tagp">Salaries</span>
+                <span class="ui-chip tagp">Salaries</span>
                 <h2 class="s-title"><button class="linkbtn" type="button" data-open="6">The quiet return of the annual review</button></h2>
-                <p class="s-meta">Work Weekly · 15 Nov 2026 · 6 min read</p>
+                <p class="ui-meta s-meta">Work Weekly · 15 Nov 2026 · 6 min read</p>
               </div>
-              <button class="savebtn" type="button" data-save="6" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span class="lbl">Save</span></button>
+              <button class="ui-btn ui-btn--secondary ui-btn--sm savebtn" data-ic="1" type="button" data-save="6" aria-pressed="false"><span class="hgi-stroke hgi-bookmark-02" aria-hidden="true"></span><span class="lbl">Save</span></button>
             </article>
 
             <article class="story" data-topic="ai">
               <div class="s-main">
-                <span class="tagp">AI at work</span>
+                <span class="ui-chip tagp">AI at work</span>
                 <h2 class="s-title"><button class="linkbtn" type="button" data-open="7">Who reads the machine-written application?</button></h2>
-                <p class="s-meta">Europe Labour Notes · 11 Nov 2026 · 5 min read</p>
+                <p class="ui-meta s-meta">Europe Labour Notes · 11 Nov 2026 · 5 min read</p>
               </div>
-              <button class="savebtn" type="button" data-save="7" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span class="lbl">Save</span></button>
+              <button class="ui-btn ui-btn--secondary ui-btn--sm savebtn" data-ic="1" type="button" data-save="7" aria-pressed="false"><span class="hgi-stroke hgi-bookmark-02" aria-hidden="true"></span><span class="lbl">Save</span></button>
             </article>
 
           </div>
@@ -1288,13 +1300,13 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
 
         <div id="reader" hidden>
           <button class="btn btn-ghost btn-sm r-back" type="button" id="readerBack"><span class="hgi-stroke hgi-arrow-left-02" aria-hidden="true"></span> All stories</button>
-          <p class="eyb" id="rTopic"></p>
+          <p class="ui-eyebrow" id="rTopic"></p>
           <p class="r-meta" id="rMeta"></p>
           <h2 id="rTitle" tabindex="-1"></h2>
           <p class="r-stand" id="rStand"></p>
           <div class="r-body" id="rBody"></div>
           <div class="r-foot">
-            <button class="savebtn" type="button" id="rSave" data-save="" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span class="lbl">Save</span></button>
+            <button class="ui-btn ui-btn--secondary ui-btn--sm savebtn" data-ic="1" type="button" id="rSave" data-save="" aria-pressed="false"><span class="hgi-stroke hgi-bookmark-02" aria-hidden="true"></span><span class="lbl">Save</span></button>
             <p class="note">Example story · sample data. Not advice.</p>
           </div>
         </div>
@@ -1418,7 +1430,7 @@ function say(html){var t=document.getElementById('toast');document.getElementByI
       lastOpener=null;
 
   /* ---- topic filter ---- */
-  var pills=[].slice.call(document.querySelectorAll('.topics .pill')),
+  var pills=[].slice.call(document.querySelectorAll('.topics button')),
       items=[].slice.call(document.querySelectorAll('#feed .feat[data-topic], #feed .story[data-topic]')),
       cur='all';
   function apply(){items.forEach(function(el){el.hidden=!(cur==='all'||el.getAttribute('data-topic')===cur);});}
@@ -1481,7 +1493,7 @@ function say(html){var t=document.getElementById('toast');document.getElementByI
     window.scrollTo(0,0);
     if(lastOpener&&document.contains(lastOpener))lastOpener.focus();
     else{
-      var first=document.querySelector('#feed .topics .pill');
+      var first=document.querySelector('#feed .topics button');
       if(first)first.focus();
     }
   }
