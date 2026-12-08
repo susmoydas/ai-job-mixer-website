@@ -1244,7 +1244,7 @@ body{background:var(--night);color:var(--cream)}
     i.addEventListener('input',function(){setErr(id,'err'+id.charAt(0).toUpperCase()+id.slice(1),'');});
   });
 
-  function signIn(){try{localStorage.setItem('aijm_signed','1');}catch(e){}location.href='../aijm-combined.html';}
+  function signIn(){try{localStorage.setItem('aijm_signed','1');}catch(e){}location.href='../home.html';}
 
   function checkCreds(emailId,errEmail,passId,errPass,ok){
     var em=document.getElementById(emailId),pw=document.getElementById(passId);
