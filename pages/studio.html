@@ -98,10 +98,16 @@ h1,h2,h3,h4,p{margin:0}
 .tpl .meta small{font-size:11.5px;color:var(--ink-2)}
 .tpl .rec{position:absolute;top:8px;left:8px;font:700 9.5px var(--f-ui);letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:var(--yellow);color:var(--ink)}
 /* swatches */
+.pals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pal{display:grid;gap:8px;padding:8px;border:1px solid var(--line);border-radius:12px;background:#fff;font:600 12px/1 var(--f-ui,Inter);color:var(--ink);text-align:left;cursor:pointer;transition:border-color .15s}
+.pal:hover{border-color:var(--mauve,#8D7291)}
+.pal[aria-checked="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.pal .chips{display:flex;gap:4px;align-items:flex-end;justify-content:flex-end;height:44px;padding:6px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.pal .chips i{width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.6)}
 .swatches{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .swatch{width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line);cursor:pointer;padding:0}
 .swatch[aria-checked="true"]{box-shadow:0 0 0 2.5px var(--ink)}
-.swatch.custom{display:grid;place-items:center;background:conic-gradient(#f66,#fd6,#6d6,#6df,#86f,#f6d,#f66);position:relative;overflow:hidden}
+.swatch.custom{display:grid;place-items:center;background:#fff;border:1.5px dashed var(--mauve-ink,#6B5270);box-shadow:none;position:relative;overflow:hidden}
 .swatch.custom input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .opts.four{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -556,6 +562,7 @@ body.visitor .toast{bottom:76px}
     <!-- 02 STYLE -->
     <div class="pbody" data-tp="1" hidden>
       <div class="lvl"><span class="n">2</span><p><b>Make it yours.</b> Colour, type and the record. We keep every combination readable.</p></div>
+      <div class="grp"><div class="gl"><h3>Palettes</h3><small>One click sets every colour</small></div><div class="pals" id="pals" role="radiogroup" aria-label="Palette"></div></div>
       <div class="grp"><div class="gl"><h3>Label colour</h3><small>Side A</small></div><div class="swatches" id="sw1" role="radiogroup" aria-label="Side A label colour"></div></div>
       <div class="grp"><div class="gl"><h3>Second colour</h3><small>Side B and highlights</small></div><div class="swatches" id="sw2" role="radiogroup" aria-label="Side B colour"></div></div>
       <div class="grp"><div class="gl"><h3>Sleeve and header</h3><small>Background behind your name</small></div>
@@ -746,6 +753,7 @@ const FONTS = {
   loud: { n: 'Loud', h: '"Archivo Black","Inter Tight",sans-serif', w: 400, ls: '-.03em', tt: 'uppercase', b: '"Inter",sans-serif' }
 };
 const VINYL = { black: 'Black', colour: 'Colour', splatter: 'Splatter', picture: 'Picture disc' };
+const PALS = [['Night','#CEB6D6','#E1E58A','#120a14'],['Plum','#E1E58A','#CEB6D6','#2D1A30'],['Cream','#2D1A30','#8D7291','#F7EEDC'],['Paper','#6B5270','#9BBEB6','#FFFAF0'],['Lavender','#2D1A30','#E1E58A','#CEB6D6'],['Teal','#2D1A30','#F7EEDC','#9BBEB6']];
 const SWATCH = ['#CEB6D6', '#E1E58A', '#9BBEB6', '#8D7291', '#F7EEDC', '#2D1A30', '#E4C46B', '#F6C9B5', '#D9694F', '#9CC3E6'];
 const SEC = {
   projects: { e: 'Tracklist', n: 'Projects' }, experience: { e: 'Discography', n: 'Experience' }, skills: { e: 'Genres', n: 'Skills' }, education: { e: 'Early pressings', n: 'Education' },
@@ -791,8 +799,9 @@ function heroInk(cols) {
 function applyTheme() {
   const t = TPL[S.tpl], f = FONTS[S.font], pf = $('#pf'), h = heroSpec(), hi = heroInk(h.cols);
   const v = { '--bg': t.bg, '--surface': t.sf, '--ink': t.ink, '--muted': t.mu, '--acc': S.acc, '--acc2': S.acc2, '--acc-ink': ratio('#141414', S.acc) > ratio('#ffffff', S.acc) ? '#141414' : '#ffffff', '--hero': h.css, '--hero-ink': hi.ink, '--hero-on': ratio(hi.ink, '#141414') > ratio(hi.ink, '#ffffff') ? '#141414' : '#ffffff', '--line': lum(t.bg) < .2 ? 'rgba(255,255,255,.14)' : 'rgba(0,0,0,.12)', '--fh': f.h, '--fh-w': f.w, '--fh-ls': f.ls, '--fh-tt': f.tt, '--fb': f.b };
+  if (S.bg.type === 'solid' && valid(S.bg.solid)) { const dk = lum(S.bg.solid) < .2; v['--bg'] = S.bg.solid; v['--ink'] = dk ? '#F7EEDC' : '#2D1A30'; v['--muted'] = dk ? 'rgba(247,238,220,.68)' : '#6B5270'; v['--surface'] = dk ? 'rgba(247,238,220,.06)' : 'rgba(45,26,48,.05)'; }
   Object.entries(v).forEach(([k, x]) => pf.style.setProperty(k, x));
-  document.body.style.setProperty('--pf-bg', t.bg);
+  document.body.style.setProperty('--pf-bg', v['--bg']);
   pf.className = 'pf v-' + S.vinyl + (S.spin && !RM ? '' : ' still') + (S.playing ? ' playing' : '');
   const c = $('#contrast'); const ok = hi.min >= 4.5;
   c.className = 'contrast' + (ok ? '' : ' bad');
@@ -980,6 +989,7 @@ function useTpl(k, silent) {
 function drawStyle() {
   const sw = (id, key) => { $(id).innerHTML = SWATCH.map(c => `<button class="swatch" type="button" role="radio" aria-checked="${S[key].toLowerCase() === c.toLowerCase()}" data-c="${c}" style="background:${c}" aria-label="${c}"></button>`).join('') + `<label class="swatch custom" title="Custom colour"><input type="color" value="${S[key]}" data-key="${key}" aria-label="Custom colour"></label>`; };
   sw('#sw1', 'acc'); sw('#sw2', 'acc2');
+  $('#pals').innerHTML = PALS.map((p, i) => `<button class="pal" type="button" role="radio" aria-checked="${S.acc === p[1] && S.acc2 === p[2] && S.bg.type === 'solid' && S.bg.solid === p[3]}" data-pal="${i}"><span class="chips" style="background:${p[3]}"><i style="background:${p[1]}"></i><i style="background:${p[2]}"></i></span>${p[0]}</button>`).join('');
   radio($('#bgType'), '[data-bg]', 'bg', S.bg.type);
   $('#solidBox').hidden = S.bg.type !== 'solid'; $('#gradBox').hidden = S.bg.type !== 'gradient';
   $('#solidC').value = S.bg.solid; $('#solidT').value = S.bg.solid;
@@ -996,7 +1006,8 @@ const P = $('.panel');
 P.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const d = b.dataset;
-  if (d.c && b.closest('#sw1')) { S.acc = d.c; } else if (d.c && b.closest('#sw2')) { S.acc2 = d.c; }
+  if (d.pal) { const p = PALS[+d.pal]; S.acc = p[1]; S.acc2 = p[2]; S.bg.type = 'solid'; S.bg.solid = p[3]; }
+  else if (d.c && b.closest('#sw1')) { S.acc = d.c; } else if (d.c && b.closest('#sw2')) { S.acc2 = d.c; }
   else if (d.bg) { S.bg.type = d.bg; if (d.bg === 'gradient' && !S.bg.stops.length) S.bg.stops = ['#be2eff', '#ffac5f']; }
   else if (d.g) S.bg.g = d.g;
   else if (d.rm) S.bg.stops.splice(+d.rm, 1);
