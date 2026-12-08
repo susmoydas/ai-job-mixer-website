@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Style guide · AI Job Mixer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap">
+<link rel="stylesheet" href="https://cdn.hugeicons.com/font/hgi-stroke-rounded.css">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/ui.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.5 var(--f-ui);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:56px 32px 96px}
+header.top{display:flex;align-items:center;gap:12px;margin-bottom:48px}
+header.top img{width:32px;height:32px}
+header.top b{font:600 17px var(--f-display)}
+header.top em{font:italic 400 17px var(--f-serif);color:var(--mauve)}
+h2.sec{margin:64px 0 8px;font:600 24px/1.2 var(--f-display)}
+p.sub{margin:0 0 24px;color:var(--ink-2);max-width:62ch}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.sw{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.sw i{display:block;height:88px}
+.sw div{padding:12px 14px;font-size:13.5px}.sw b{display:block;font:600 14px var(--f-display)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.dark{background:var(--night);color:var(--cream);border-radius:16px;padding:24px}
+.rule{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
+.rule [class*="hgi-"]{font-size:20px;margin-top:2px}
+.rule.no [class*="hgi-"]{color:var(--err)}.rule.yes [class*="hgi-"]{color:var(--ok)}
+.rule b{font:600 15px var(--f-display)}
+.type p{margin:0 0 16px}
+.icons{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
+.icons span{display:grid;place-items:center;gap:6px;padding:16px 8px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:12px;color:var(--ink-2)}
+.icons [class*="hgi-"]{font-size:24px;color:var(--plum)}
+@media (max-width:800px){.g2,.g3,.g5{grid-template-columns:1fr 1fr}.icons{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><img src="../assets/logo-mark-dark.svg" alt=""><b>AI Job <em>Mixer</em></b><span class="ui-meta">· Style guide</span></header>
+
+  <p class="ui-eyebrow">Design system</p>
+  <h1 class="ui-h1">Flat, calm, <em>human.</em></h1>
+  <p class="ui-body" style="margin-top:16px">How we build every screen so it reads like a crafted product, not a generated one. Components live in <code>assets/ui.css</code>, tokens in <code>assets/tokens.css</code>.</p>
+
+  <h2 class="sec">Rules</h2>
+  <p class="sub">The quickest way to lose the "AI look" is to stop decorating. Structure, type and spacing carry the design.</p>
+  <div>
+    <div class="rule no"><span class="hgi-stroke hgi-cancel-circle"></span><div><b>No shadows, glows or glass</b><br><span class="ui-meta">No box-shadow, drop-shadow, backdrop blur or soft radial glows. Separate things with a 1px line or a change of surface.</span></div></div>
+    <div class="rule no"><span class="hgi-stroke hgi-cancel-circle"></span><div><b>No decorative gradients</b><br><span class="ui-meta">Solid fills only. No gradient text, no gradient strips on top of cards.</span></div></div>
+    <div class="rule no"><span class="hgi-stroke hgi-cancel-circle"></span><div><b>No all-caps labels or wide tracking</b><br><span class="ui-meta">Sentence case everywhere. Eyebrows are small and plain.</span></div></div>
+    <div class="rule no"><span class="hgi-stroke hgi-cancel-circle"></span><div><b>No bare text links as actions</b><br><span class="ui-meta">If it does something, it is a button. Links are for navigation inside text.</span></div></div>
+    <div class="rule yes"><span class="hgi-stroke hgi-checkmark-circle-02"></span><div><b>One accent per view</b><br><span class="ui-meta">Plum for action. Yellow, lavender and teal only for small highlights and illustration.</span></div></div>
+    <div class="rule yes"><span class="hgi-stroke hgi-checkmark-circle-02"></span><div><b>Icons with labels</b><br><span class="ui-meta">Hugeicons stroke rounded, 18–20px, next to the text they describe.</span></div></div>
+    <div class="rule yes"><span class="hgi-stroke hgi-checkmark-circle-02"></span><div><b>Two radii</b><br><span class="ui-meta">Pill (999px) for buttons, chips and inputs-in-bars. 16px for cards and panels. 12px only for inputs and small tiles.</span></div></div>
+    <div class="rule yes"><span class="hgi-stroke hgi-checkmark-circle-02"></span><div><b>Short copy</b><br><span class="ui-meta">One line of lead text under a heading. Cut anything that explains what the UI already shows.</span></div></div>
+  </div>
+
+  <h2 class="sec">Colour</h2>
+  <p class="sub">The landing palette only. Neutrals do most of the work.</p>
+  <div class="grid g5">
+    <div class="sw"><i style="background:#120a14"></i><div><b>Night</b>#120a14</div></div>
+    <div class="sw"><i style="background:#2D1A30"></i><div><b>Plum</b>#2D1A30 · action</div></div>
+    <div class="sw"><i style="background:#F7EEDC"></i><div><b>Cream</b>#F7EEDC · page</div></div>
+    <div class="sw"><i style="background:#FFFAF0"></i><div><b>Paper</b>#FFFAF0</div></div>
+    <div class="sw"><i style="background:#EEE3CE"></i><div><b>Sand</b>#EEE3CE · neutral fill</div></div>
+    <div class="sw"><i style="background:#CEB6D6"></i><div><b>Lavender</b>#CEB6D6</div></div>
+    <div class="sw"><i style="background:#8D7291"></i><div><b>Mauve</b>#8D7291</div></div>
+    <div class="sw"><i style="background:#6B5270"></i><div><b>Mauve ink</b>#6B5270</div></div>
+    <div class="sw"><i style="background:#E1E58A"></i><div><b>Yellow</b>#E1E58A · highlight</div></div>
+    <div class="sw"><i style="background:#9BBEB6"></i><div><b>Teal</b>#9BBEB6</div></div>
+  </div>
+
+  <h2 class="sec">Type</h2>
+  <div class="type">
+    <p class="ui-h1">Inter Tight 600 with <em>Newsreader italic</em></p>
+    <p class="ui-h2">Section heading · Inter Tight 600, 24px</p>
+    <p class="ui-body">Body · Inter 400, 16px, 1.55 line height, max 62 characters per line.</p>
+    <p class="ui-eyebrow">Eyebrow · Inter 500, 13px, sentence case</p>
+  </div>
+
+  <h2 class="sec">Buttons</h2>
+  <p class="sub">Primary for the one main action, secondary for the rest, quiet inside dense lists.</p>
+  <div class="row">
+    <a class="ui-btn ui-btn--primary" href="#"><span class="hgi-stroke hgi-file-edit"></span>Tailor my CV</a>
+    <a class="ui-btn ui-btn--secondary" href="#"><span class="hgi-stroke hgi-mic-01"></span>Practise</a>
+    <a class="ui-btn ui-btn--quiet" href="#">Cancel</a>
+    <a class="ui-btn ui-btn--primary ui-btn--sm" href="#">Continue<span class="hgi-stroke hgi-arrow-right-01"></span></a>
+    <a class="ui-btn ui-btn--secondary ui-btn--sm" href="#"><span class="hgi-stroke hgi-bookmark-02"></span>Save</a>
+    <button class="ui-iconbtn" aria-label="Share"><span class="hgi-stroke hgi-share-08"></span></button>
+  </div>
+  <div class="dark on-dark row" style="margin-top:16px">
+    <a class="ui-btn ui-btn--primary" href="#">Open my record</a>
+    <a class="ui-btn ui-btn--secondary" href="#">Watch the story<span class="hgi-stroke hgi-arrow-right-01"></span></a>
+  </div>
+
+  <h2 class="sec">Cards and rows</h2>
+  <div class="grid g2">
+    <div class="ui-card">
+      <div class="ui-card__head"><h3 class="ui-card__title">Product Strategist</h3><span class="ui-chip ui-status" style="--dot:var(--ok)">Approved</span></div>
+      <p class="ui-meta" style="margin:0 0 16px">North Studio · Amsterdam · 2024 – now</p>
+      <div class="row"><a class="ui-btn ui-btn--secondary ui-btn--sm" href="#"><span class="hgi-stroke hgi-pencil-edit-02"></span>Edit</a></div>
+    </div>
+    <div class="ui-card">
+      <div class="ui-row"><span class="ui-row__ic hgi-stroke hgi-search-01"></span><div><p class="ui-row__t">Find jobs</p><span class="ui-meta">Roles matched to your record</span></div><button class="ui-iconbtn" aria-label="Open"><span class="hgi-stroke hgi-arrow-right-01"></span></button></div>
+      <div class="ui-row"><span class="ui-row__ic hgi-stroke hgi-file-02"></span><div><p class="ui-row__t">CV & letters</p><span class="ui-meta">3 drafts</span></div><button class="ui-iconbtn" aria-label="Open"><span class="hgi-stroke hgi-arrow-right-01"></span></button></div>
+      <div class="ui-row" style="border:0"><span class="ui-row__ic hgi-stroke hgi-mic-01"></span><div><p class="ui-row__t">Interview prep</p><span class="ui-meta">Next: Thursday</span></div><button class="ui-iconbtn" aria-label="Open"><span class="hgi-stroke hgi-arrow-right-01"></span></button></div>
+    </div>
+  </div>
+
+  <h2 class="sec">Chips, tabs, inputs</h2>
+  <div class="row" style="margin-bottom:20px"><span class="ui-chip">B2B pricing</span><span class="ui-chip">SQL</span><span class="ui-chip ui-chip--line">Remote</span><span class="ui-chip ui-status" style="--dot:var(--warn)">Needs review</span></div>
+  <nav class="ui-tabs" style="margin-bottom:20px"><a class="on" href="#">Summary</a><a href="#">Experience</a><a href="#">Skills</a><a href="#">Files</a></nav>
+  <div class="ui-seg" style="margin-bottom:20px"><button aria-pressed="true">All</button><button aria-pressed="false">Saved</button><button aria-pressed="false">Done</button></div>
+  <div class="grid g2"><label class="ui-field">Email<input class="ui-input" placeholder="you@example.com"></label><label class="ui-field">Role<input class="ui-input" value="Product strategy"></label></div>
+
+  <h2 class="sec">Icons</h2>
+  <p class="sub">Hugeicons, stroke rounded. 20px in lists, 18px in buttons, 24px on their own.</p>
+  <div class="icons">
+    <span><i class="hgi-stroke hgi-search-01"></i>Search</span><span><i class="hgi-stroke hgi-file-02"></i>CV</span><span><i class="hgi-stroke hgi-mail-01"></i>Letter</span><span><i class="hgi-stroke hgi-mic-01"></i>Interview</span>
+    <span><i class="hgi-stroke hgi-money-bag-02"></i>Salary</span><span><i class="hgi-stroke hgi-user"></i>Profile</span><span><i class="hgi-stroke hgi-linkedin-01"></i>LinkedIn</span><span><i class="hgi-stroke hgi-vynil-03"></i>Record</span>
+    <span><i class="hgi-stroke hgi-bookmark-02"></i>Save</span><span><i class="hgi-stroke hgi-pencil-edit-02"></i>Edit</span><span><i class="hgi-stroke hgi-share-08"></i>Share</span><span><i class="hgi-stroke hgi-download-04"></i>Download</span>
+    <span><i class="hgi-stroke hgi-upload-04"></i>Upload</span><span><i class="hgi-stroke hgi-delete-02"></i>Delete</span><span><i class="hgi-stroke hgi-calendar-03"></i>Date</span><span><i class="hgi-stroke hgi-book-open-01"></i>Course</span>
+  </div>
+
+  <h2 class="sec">Spacing</h2>
+  <p class="sub">4px base. Items 12px apart, groups 24px, sections 64px. A label always has 12px below and 24px above.</p>
+  <div class="row"><span class="ui-chip">4</span><span class="ui-chip">8</span><span class="ui-chip">12</span><span class="ui-chip">16</span><span class="ui-chip">24</span><span class="ui-chip">32</span><span class="ui-chip">48</span><span class="ui-chip">64</span></div>
+</div>
+</body>
+</html>

@@ -1,7 +1,7 @@
 /* Signed-out by default: app pages need a sign-in first */
 (function(){
   var root=document.currentScript.src.replace(/assets\/auth\.js.*$/,'');
-  var path=location.pathname, pub=/(aijm-combined|sign-in|onboarding|pricing|privacy|terms|support|portfolio-public)\.html$|\/$/.test(path);
+  var path=location.pathname, pub=/(aijm-combined|sign-in|onboarding|style-guide|pricing|privacy|terms|support|portfolio-public)\.html$|\/$/.test(path);
   var signed=false;try{signed=localStorage.getItem('aijm_signed')==='1'}catch(e){}
   if(!signed&&!pub&&window.top===window)location.replace(root+'pages/sign-in.html');
 })();
@@ -34,6 +34,13 @@
     (root.querySelectorAll?root:document).querySelectorAll('*').forEach(function(e){
       var cs=getComputedStyle(e);
       if(cs.backgroundImage.indexOf('linear-gradient')===0&&!e.closest('[data-keep-gradient]'))e.style.setProperty('background-image','none','important');
+      var bi=cs.backgroundImage;
+      if(bi.indexOf('radial-gradient')===0&&bi.indexOf('repeating')<0&&!e.closest('[data-keep-gradient],.vinyl,.lb,.label,.disc,.rec,.platter')){
+        var ms=bi.match(/rgba?\([^)]*\)/g)||[],c=ms.length?ms[ms.length-1]:'',a=/rgba/.test(c)?parseFloat(c.split(',')[3]):1;
+        e.style.setProperty('background-image','none','important');
+        if(a>=.5&&(cs.backgroundColor==='rgba(0, 0, 0, 0)'))e.style.setProperty('background-color',c,'important');
+      }
+      if(cs.filter&&cs.filter.indexOf('blur')>-1)e.style.setProperty('filter','none','important');
       var bt=parseFloat(cs.borderTopWidth),bb=parseFloat(cs.borderBottomWidth);if(bt>=3&&bb<=1.5&&!e.closest('[data-keep-strip]')){e.style.setProperty('border-top-width',bb?bb+'px':'0','important');if(bb)e.style.setProperty('border-top-color',cs.borderBottomColor,'important')}
       var r=e.getBoundingClientRect(),rad=parseFloat(cs.borderTopLeftRadius),bw=parseFloat(cs.borderTopWidth);
       if(r.height&&!e.closest('.ws,.pf,.canvas,[data-keep-radius]')&&cs.display!=='inline'){
