@@ -49,3 +49,20 @@
   function go(){clean(document);new MutationObserver(later).observe(document.body,{childList:true,subtree:true})}
   document.readyState!=='loading'?go():document.addEventListener('DOMContentLoaded',go);
 })();
+/* Icons on common actions so buttons read at a glance (Hugeicons) */
+(function(){
+  var ICON={'save':'hgi-bookmark-02','saved':'hgi-bookmark-check-02','edit':'hgi-pencil-edit-02','continue':'hgi-arrow-right-01','open':'hgi-arrow-up-right-01','copy':'hgi-copy-01','share':'hgi-share-08','download':'hgi-download-04','upload':'hgi-upload-04','delete':'hgi-delete-02','remove':'hgi-delete-02','add':'hgi-add-01','search':'hgi-search-01','apply':'hgi-sent','read the story':'hgi-book-open-01','start':'hgi-play','preview':'hgi-view','export':'hgi-file-export','retry':'hgi-refresh'};
+  function deco(root){
+    (root||document).querySelectorAll('button,a.btn,a[class*="btn"]').forEach(function(b){
+      if(b.dataset.ic||b.querySelector('svg,[class*="hgi-"],img'))return;
+      var t=(b.textContent||'').replace(/[•·+›→]/g,'').trim().toLowerCase();
+      var k=ICON[t]||ICON[t.split(' ')[0]];if(!k||t.length>22)return;
+      b.dataset.ic='1';
+      b.childNodes.forEach(function(n){if(n.nodeType===3)n.textContent=n.textContent.replace(/^\s*[•·+]\s*/,'')});
+      var i=document.createElement('span');i.className='hgi-stroke '+k+' bic';i.setAttribute('aria-hidden','true');
+      if(k==='hgi-arrow-right-01'||k==='hgi-arrow-up-right-01')b.appendChild(i);else b.insertBefore(i,b.firstChild);
+    });
+  }
+  function go(){deco();var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(deco,150)}).observe(document.body,{childList:true,subtree:true})}
+  document.readyState!=='loading'?go():document.addEventListener('DOMContentLoaded',go);
+})();

@@ -2040,6 +2040,9 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
     const step = () => (hRail.querySelector('li:not([hidden])')?.offsetWidth || 260) + 16;
     $('#hRailPrev').addEventListener('click', () => hRail.scrollBy({ left: -step() * 2 }));
     $('#hRailNext').addEventListener('click', () => hRail.scrollBy({ left: step() * 2 }));
+    /* auto carousel: one card at a time, loops, pauses on hover/focus */
+    let hold = false; ['mouseenter','focusin','touchstart'].forEach(ev => hRail.addEventListener(ev, () => hold = true, { passive: true })); ['mouseleave','focusout'].forEach(ev => hRail.addEventListener(ev, () => hold = false));
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (hold || document.hidden || !hRail.offsetParent) return; const end = hRail.scrollLeft + hRail.clientWidth >= hRail.scrollWidth - 8; hRail.scrollTo({ left: end ? 0 : hRail.scrollLeft + step(), behavior: 'smooth' }); }, 3200);
     $$('[data-hf]').forEach(b => b.addEventListener('click', () => { $$('[data-hf]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); $$('li', hRail).forEach(li => li.hidden = b.dataset.hf !== 'all' && li.dataset.g !== b.dataset.hf); hRail.scrollTo({ left: 0 }); }));
   }
   const hsRots = $$('.hs-rec .rot');

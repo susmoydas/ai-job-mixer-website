@@ -1,15 +1,18 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>[hidden]{display:none!important}</style><style>
 .upnext{padding:40px clamp(20px,5vw,64px) 56px}
-.un-in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:16px 20px;border:1px solid rgba(247,238,220,.14);border-radius:16px;background:#1b0f1e}
-.un-ic svg{width:44px;height:44px;display:block}
+.un-in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:20px 24px;border-radius:16px;background:#F7EEDC;color:#2D1A30}
+.un-ic{width:52px;height:52px;border-radius:14px;background:#CEB6D6;display:grid;place-items:center;font-size:26px;color:#2D1A30;flex:none}
 .un-t{flex:1;min-width:0}.un-t p{margin:0}
-.un-k{font:500 13px var(--f-ui);color:rgba(247,238,220,.6)}
-.un-m{font:600 17px/1.3 var(--f-display);color:#F7EEDC;margin-top:2px!important}
-.un-btn{display:inline-flex;align-items:center;height:44px;padding:0 22px;border-radius:999px;background:#F7EEDC;color:#2D1A30!important;font:600 15px var(--f-display);text-decoration:none;flex:none}
-.un-btn:hover{background:#FFFAF0}
-@media (max-width:600px){.un-in{flex-wrap:wrap}.un-btn{width:100%;justify-content:center}}
+.un-k{font:500 13px var(--f-ui);color:#6B5270}
+.un-m{font:600 20px/1.25 var(--f-display);margin-top:2px!important}
+.un-d{display:flex;align-items:center;gap:6px;font:500 14px var(--f-ui);color:#6B5270;margin-top:4px!important}
+.un-btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;background:#2D1A30;color:#F7EEDC!important;font:600 15px var(--f-display);text-decoration:none;flex:none;border:1px solid #2D1A30}
+.un-btn.ghost{background:transparent;color:#2D1A30!important;border-color:rgba(45,26,48,.25)}
+.un-btn [class*="hgi-"]{font-size:18px}
+@media (max-width:700px){.un-in{flex-wrap:wrap}.un-btn{flex:1;justify-content:center}}
 </style>
-</head><body><title>My record · AI Job Mixer</title><link rel="stylesheet" href="assets/tokens.css"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head><body><title>My record · AI Job Mixer</title><link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="https://cdn.hugeicons.com/font/hgi-stroke-rounded.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1157,9 +1160,10 @@ body.signed .authbar{--sgn:1}
   <!-- Up next (signed in only) -->
   <section class="si upnext" aria-label="Up next">
     <div class="un-in">
-      <span class="un-ic" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="5" y="8" width="30" height="26" rx="4" fill="#F7EEDC"/><rect x="5" y="8" width="30" height="7" rx="3" fill="#8D7291"/><rect x="11" y="4" width="3" height="8" rx="1.5" fill="#2D1A30"/><rect x="26" y="4" width="3" height="8" rx="1.5" fill="#2D1A30"/><circle cx="20" cy="25" r="5" fill="#E1E58A"/></svg></span>
-      <div class="un-t"><p class="un-k">Welcome back, Mira</p><p class="un-m">Track 01 has an interview on Thursday.</p></div>
-      <a class="un-btn" href="#tailor" data-go="tailor">Tailor my CV</a>
+      <span class="un-ic" aria-hidden="true"><span class="hgi-stroke hgi-calendar-03"></span></span>
+      <div class="un-t"><p class="un-k">Up next · Track 01</p><p class="un-m">Interview with North Studio</p><p class="un-d"><span class="hgi-stroke hgi-clock-01" aria-hidden="true"></span>Thursday, 10:00 · Product Strategist</p></div>
+      <a class="un-btn ghost" href="#interview" data-go="interview"><span class="hgi-stroke hgi-mic-01" aria-hidden="true"></span>Practise</a>
+      <a class="un-btn" href="#tailor" data-go="tailor"><span class="hgi-stroke hgi-file-edit" aria-hidden="true"></span>Tailor my CV</a>
     </div>
   </section>
 
@@ -1274,7 +1278,7 @@ body.signed .authbar{--sgn:1}
       <div class="tools-head"><div><h2 id="hToolsT">All tools</h2><p>Skip the story. Scroll through and open any tool directly.</p></div>
         <div class="pills" role="group" aria-label="Filter tools">
           <button class="pill" type="button" aria-pressed="true" data-hf="all">All</button><button class="pill" type="button" aria-pressed="false" data-hf="a">Side A</button><button class="pill" type="button" aria-pressed="false" data-hf="b">Side B</button><button class="pill" type="button" aria-pressed="false" data-hf="l">Learning</button>
-          <button class="pill pi" type="button" id="hRailPrev" aria-label="Scroll tools left">←</button><button class="pill pi" type="button" id="hRailNext" aria-label="Scroll tools right">→</button>
+          <button class="pill pi" type="button" id="hRailPrev" aria-label="Scroll tools left"><span class="hgi-stroke hgi-arrow-left-01" aria-hidden="true"></span></button><button class="pill pi" type="button" id="hRailNext" aria-label="Scroll tools right"><span class="hgi-stroke hgi-arrow-right-01" aria-hidden="true"></span></button>
         </div></div>
       <ul class="rail" id="hRail" tabindex="0" aria-label="All tools, scrollable">
         <li data-g="a"><a class="tc" href="#find" data-go="find"><small>Side A</small><strong>Find jobs</strong><span>Describe the job you want and see why each role fits</span><i>Open →</i></a></li>
@@ -2070,6 +2074,9 @@ body.signed .authbar{--sgn:1}
     const step = () => (hRail.querySelector('li:not([hidden])')?.offsetWidth || 260) + 16;
     $('#hRailPrev').addEventListener('click', () => hRail.scrollBy({ left: -step() * 2 }));
     $('#hRailNext').addEventListener('click', () => hRail.scrollBy({ left: step() * 2 }));
+    /* auto carousel: one card at a time, loops, pauses on hover/focus */
+    let hold = false; ['mouseenter','focusin','touchstart'].forEach(ev => hRail.addEventListener(ev, () => hold = true, { passive: true })); ['mouseleave','focusout'].forEach(ev => hRail.addEventListener(ev, () => hold = false));
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (hold || document.hidden || !hRail.offsetParent) return; const end = hRail.scrollLeft + hRail.clientWidth >= hRail.scrollWidth - 8; hRail.scrollTo({ left: end ? 0 : hRail.scrollLeft + step(), behavior: 'smooth' }); }, 3200);
     $$('[data-hf]').forEach(b => b.addEventListener('click', () => { $$('[data-hf]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); $$('li', hRail).forEach(li => li.hidden = b.dataset.hf !== 'all' && li.dataset.g !== b.dataset.hf); hRail.scrollTo({ left: 0 }); }));
   }
   const hsRots = $$('.hs-rec .rot');
@@ -2748,6 +2755,14 @@ body.signed .authbar{--sgn:1}
   setSigned(true);
 })();
 
+</script>
+<script>
+/* Real navigation for routes that have a page */
+(function(){
+  var MAP={'/dashboard':'pages/dashboard.html','/dashboard/course':'pages/courses.html','/dashboard/linkedin':'pages/linkedin.html','/dashboard/news':'pages/career-news.html','/dashboard/portfolio':'pages/studio.html','/dashboard/profile':'pages/profile.html','/portfolio/snealam':'pages/portfolio-public.html','/portfolios':'pages/portfolios.html','/quiz':'pages/quiz.html','Find my next step (quiz)':'pages/quiz.html','/sign-in':'pages/sign-in.html','all tools':'pages/all-tools.html','pricing':'pages/pricing.html','privacy':'pages/privacy.html','terms':'pages/terms.html','support':'pages/support.html','profile onboarding':'pages/onboarding.html'};
+  document.querySelectorAll('a.route[data-route]').forEach(function(a){var to=MAP[a.dataset.route];if(to){a.setAttribute('href',to);a.classList.remove('route');}});
+  document.addEventListener('click',function(e){var a=e.target.closest('[data-route]');if(!a)return;var to=MAP[a.dataset.route];if(to){e.preventDefault();e.stopImmediatePropagation();location.href=to;}},true);
+})();
 </script>
 </body></html>
 <link rel="stylesheet" href="assets/brand.css">
