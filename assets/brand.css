@@ -161,16 +161,21 @@ main button:not(.pill):not([role="tab"]):not([role="switch"]):not(.swatch):not(.
 /* no flash of the old, uncleaned UI: reveal once auth.js has cleaned (fallback after 1.2s) */
 /* smooth arrival: hide until cleaned, then fade in; cross-page view transitions */
 @keyframes aijmShow{to{opacity:1}}
-html.aijm-ready body{animation:aijmFade .28s ease-out both}
+
 @keyframes aijmFade{from{opacity:0}to{opacity:1}}
-@view-transition{navigation:auto}
-::view-transition-old(root){animation:.18s ease-in both aijmOut}
-::view-transition-new(root){animation:.26s ease-out both aijmFade}
-@keyframes aijmOut{to{opacity:0}}
-@media (prefers-reduced-motion:reduce){html.aijm-ready body{animation:none}::view-transition-old(root),::view-transition-new(root){animation:none}}
-/* sidebar stays put while the page content changes */
+/* page changes: browser holds the old page until the new one paints; the boot script then
+   lifts only the content in, so the sidebar never blinks. In-page section switches (hash routes)
+   use a view transition on the content area only. */
+.content{view-transition-name:aijm-main}
 #sidebar{view-transition-name:aijm-side}
+::view-transition-old(root),::view-transition-new(root),
 ::view-transition-group(aijm-side),::view-transition-old(aijm-side),::view-transition-new(aijm-side){animation:none}
+::view-transition-old(aijm-main){animation:.14s ease-in both aijmOut}
+::view-transition-new(aijm-main){animation:.3s cubic-bezier(.2,.7,.2,1) both aijmRiseVT}
+::view-transition-group(aijm-main){animation-duration:.3s}
+@keyframes aijmOut{to{opacity:0}}
+@keyframes aijmRiseVT{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){::view-transition-old(aijm-main),::view-transition-new(aijm-main){animation:none}}
 /* ===== Round 14: one clean focus stroke, calm section motion ===== */
 /* Text fields: a single stroke on focus. The border darkens; no extra outline or halo ring outside it. */
 input:not([type=checkbox]):not([type=radio]):not([type=range]):focus,input:not([type=checkbox]):not([type=radio]):not([type=range]):focus-visible,
@@ -247,3 +252,35 @@ html .ws .vinyl .lb::after,html .ws .platter .lb::after{content:""!important;pos
 .ws .fgrid{gap:24px!important;align-items:start}
 .ws .fdetail{border-radius:16px!important;padding:28px!important}
 .ws .fdetail>*+*{margin-top:16px}
+/* ===== Round 17: one type & spacing system for every app page (modelled on Profile) =====
+   Scale: page title 40 · section 22 · card title 16/600 · body 15 · secondary 14 · meta 13
+   Space: 8 · 12 · 16 · 24 · 32 · 40      Radius: card 16 · inner 12 · pill 999 */
+.ws .page{--t-card:600 16px/1.3 var(--f-display);--t-body:400 15px/1.55 var(--f-ui);--t-meta:500 13px/1.35 var(--f-ui)}
+/* card titles: the small spaced eyebrow becomes a clear dark title */
+.ws .page .card .eyb,.ws .page .ui-card .eyb,.ws .page aside .eyb,.ws .page .panel .eyb,.ws .page .rail-head,.ws .page .card>.lbl:first-child{
+  font:var(--t-card)!important;letter-spacing:-.005em!important;text-transform:none!important;color:var(--ink)!important;margin:0 0 14px!important}
+.ws .page .rail-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.ws .page .rail-head :is(small,span,em){font:var(--t-meta)!important;color:var(--ink-2)!important}
+/* eyebrow outside cards (breadcrumb above a page title) stays small but readable */
+.ws .page>.eyb,.ws .page .tool-head .eyb,.ws .page .cx-head .eyb{font:var(--t-meta)!important;letter-spacing:0!important;color:var(--ink-2)!important;margin-bottom:10px!important}
+/* headings inside cards */
+.ws .page .card h2,.ws .page .fdetail h2{font:600 22px/1.25 var(--f-display)!important;letter-spacing:-.015em!important}
+.ws .page .card h3,.ws .page .fdetail h3{font:var(--t-card)!important;margin:28px 0 12px!important;color:var(--ink)!important}
+.ws .page .card h3:first-child{margin-top:0!important}
+/* body & meta sizes: nothing tiny */
+.ws .page .card p,.ws .page .card li{font:var(--t-body);color:var(--ink)}
+.ws .page .note,.ws .page .meta,.ws .page .src-line,.ws .page small{font-size:13px!important;line-height:1.45!important;color:var(--ink-2)!important}
+/* lists inside cards: each item gets its own room */
+.ws .page :is(.reasons,.gaps,.lev,.reqs,.checks2){display:flex;flex-direction:column;gap:10px;padding-left:0}
+.ws .page .reasons li,.ws .page .gaps li{padding:12px 14px!important;border-radius:12px!important;background:var(--cream,#F7EEDC)!important;list-style:none;margin:0!important}
+.ws .page .lev li,.ws .page .reqs li{padding:14px 0!important;margin:0!important}
+.ws .page .checks2{gap:14px!important}
+.ws .page .job .reason{margin-top:12px!important;padding:12px 14px!important;border-radius:12px!important}
+/* cards inside a column stack with the same gap */
+.ws .page aside>.card+.card,.ws .page .col>.card+.card,.ws .page .rail>.card+.card{margin-top:24px}
+/* buttons: one size, one look */
+.ws .page .btn:not(.btn-sm),.ws .page .ui-btn:not(.ui-btn--sm){min-height:44px}
+.ws .page .btn-sm,.ws .page .ui-btn--sm{min-height:36px}
+/* segmented "pills" that pick an option read as a control, not a heading */
+.ws .page .pills{gap:8px}
+.ws .page .pills .pill{height:36px;padding:0 16px;font:500 14px/1 var(--f-ui)!important}
