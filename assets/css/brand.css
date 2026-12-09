@@ -50,7 +50,7 @@ a.pthumb{color:var(--th-ink,var(--cream))!important}
 .acct-menu hr{border:0;border-top:1px solid var(--line);margin:4px 6px}
 
 /* My record room: no blurry gradients, real artwork, calm motion, readable labels */
-.ws .canvas{background:url("room-art2.svg") center/cover no-repeat,#EEE3CE!important}
+.ws .canvas{background:url("../img/room-art2.svg") center/cover no-repeat,#EEE3CE!important}
 .ws .canvas::before,.ws .canvas::after{display:none!important}
 .ws .painting{transition:transform .4s var(--ease-out)!important}
 .ws .painting:hover{transform:translateY(-4px)!important}
@@ -92,7 +92,7 @@ h1 em,h2 em,h3 em{word-spacing:.02em!important;letter-spacing:-.01em!important}
 .ws .poster{width:12%!important;aspect-ratio:auto!important;transform:none!important;gap:.8cqw!important;padding:1.3cqw!important}
 .ws .poster strong{font-size:2cqw!important;line-height:1!important}
 .ws .painting{background:#F7EEDC!important}
-.ws .canvas{background:url("room-art2.svg") center/cover no-repeat,#F7EEDC!important}
+.ws .canvas{background:url("../img/room-art2.svg") center/cover no-repeat,#F7EEDC!important}
 .ws .player{background:#3a2a3d!important;border-radius:1.2cqw!important;border:1px solid rgba(247,238,220,.08)}
 .ws .platter{background:#1d141f!important}
 .ws .arm svg *{stroke:#CEB6D6!important}
