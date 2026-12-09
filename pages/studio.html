@@ -457,10 +457,10 @@ body.visitor .toast{bottom:76px}
 .encore .loc{margin-top:12px;font:italic 400 20px var(--fq);opacity:.85}
 .encore .pfb.solid{background:var(--bg);color:var(--ink)}
 .encore .pfb.line{color:var(--bg)}
-.shareto{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;align-items:center;font-size:13px}
-.shareto span{opacity:.7;margin-right:4px}
-.shareto button{min-height:34px;padding:0 12px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--bg) 30%,transparent);background:none;color:var(--bg);font:600 12.5px var(--fb)}
-.shareto button:hover{background:color-mix(in srgb,var(--bg) 12%,transparent)}
+.shareto{margin-top:24px}
+
+
+
 .card-mini{justify-self:end;width:100%;max-width:320px;padding:20px;border-radius:24px;background:var(--bg);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.35);transform:rotate(2deg)}
 .card-mini .top{display:flex;justify-content:space-between;align-items:center;font:600 10.5px var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .card-mini .q{margin:14px auto 0;width:150px;height:150px;background:#fff;border-radius:12px;padding:8px;display:grid;place-items:center}
@@ -741,7 +741,7 @@ body.visitor .toast{bottom:76px}
         <div class="qrbox"><div class="qr" id="qrStudio"></div><div><p style="font:700 15px var(--f-display)">Scan, save, done.</p><p class="note">The QR opens your portfolio. The card saves your name, title and link to someone’s phone.</p></div></div>
         <div class="wact" style="margin-top:10px"><button class="wbtn" type="button" data-act="apple">Apple Wallet</button><button class="wbtn g" type="button" data-act="google">Google Wallet</button><button class="ui-btn ui-btn--secondary" type="button" data-act="vcf">Download contact</button><button class="ui-btn ui-btn--secondary" type="button" data-act="copy">Copy link</button></div>
         <button class="ui-btn ui-btn--primary" type="button" data-act="wallet" style="width:100%;margin-top:8px">Preview the card</button></div>
-      <div class="grp"><div class="gl"><h3>Share to</h3></div><div class="sharegrid"><button class="sharebtn" type="button" data-act="share" data-to="LinkedIn"><span class="hgi-stroke hgi-linkedin-01" aria-hidden="true"></span>LinkedIn</button><button class="sharebtn" type="button" data-act="share" data-to="WhatsApp"><span class="hgi-stroke hgi-whatsapp" aria-hidden="true"></span>WhatsApp</button><button class="sharebtn" type="button" data-act="share" data-to="X"><span class="hgi-stroke hgi-new-twitter" aria-hidden="true"></span>X</button><button class="sharebtn" type="button" data-act="share" data-to="Facebook"><span class="hgi-stroke hgi-facebook-01" aria-hidden="true"></span>Facebook</button><button class="sharebtn" type="button" data-act="share" data-to="email"><span class="hgi-stroke hgi-mail-01" aria-hidden="true"></span>Email</button></div></div>
+      <div class="grp"><div class="gl"><h3>Share to</h3></div><div class="ui-share"><button class="ui-share__btn" type="button" data-act="share" data-to="LinkedIn"><span class="hgi-stroke hgi-linkedin-01" aria-hidden="true"></span>LinkedIn</button><button class="ui-share__btn" type="button" data-act="share" data-to="WhatsApp"><span class="hgi-stroke hgi-whatsapp" aria-hidden="true"></span>WhatsApp</button><button class="ui-share__btn" type="button" data-act="share" data-to="X"><span class="hgi-stroke hgi-new-twitter" aria-hidden="true"></span>X</button><button class="ui-share__btn" type="button" data-act="share" data-to="Facebook"><span class="hgi-stroke hgi-facebook-01" aria-hidden="true"></span>Facebook</button><button class="ui-share__btn" type="button" data-act="share" data-to="email"><span class="hgi-stroke hgi-mail-01" aria-hidden="true"></span>Email</button></div></div>
       <div class="grp"><div class="gl"><h3>Link preview</h3><small>How it looks when shared</small></div>
         <div style="border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)"><div id="ogArt" style="height:92px"></div><div style="padding:10px 12px"><p style="font:700 14px var(--f-display)" id="ogT"></p><p class="note" style="margin:2px 0 0">aijobmixer.com</p></div></div></div>
     </div>
@@ -955,7 +955,7 @@ function renderPF() {
   </div>
   <section class="encore" id="s-contact"><div class="wrap"><div><span class="sec-e"><i></i>Encore</span><h2>Let’s talk.</h2><p class="loc">${esc(D.loc)}</p>
       <div class="pf-ctas"><a class="pfb solid" href="#" data-act="toast" data-m="Opens your email app">Get in touch</a><button class="pfb line" type="button" data-act="vcf">Download contact</button></div>
-      <div class="shareto"><span>Share this record</span>${['LinkedIn', 'WhatsApp', 'X', 'Facebook'].map(x => `<button type="button" data-act="share" data-to="${x}">${x}</button>`).join('')}<button type="button" data-act="copy">Copy link</button></div></div>
+      <div class="ui-share ui-share--inherit shareto"><p class="ui-share__title">Share this record</p>${['LinkedIn', 'WhatsApp', 'X', 'Facebook'].map(x => `<button class="ui-share__btn" type="button" data-act="share" data-to="${x}"><span class="hgi-stroke ${{LinkedIn:'hgi-linkedin-01',WhatsApp:'hgi-whatsapp',X:'hgi-new-twitter',Facebook:'hgi-facebook-01'}[x]}" aria-hidden="true"></span>${x}</button>`).join('')}<button class="ui-share__btn" type="button" data-act="copy"><span class="hgi-stroke hgi-link-01" aria-hidden="true"></span>Copy link</button></div></div>
     <div class="card-mini"><div class="top"><span>Digital card</span><span>Scan me</span></div><div class="q">${qrSvg('https://' + url())}</div><b>${esc(D.name)}</b><small>${url()}</small>
       <div class="wl"><button class="wbtn" type="button" data-act="apple">Add to Apple Wallet</button><button class="wbtn g" type="button" data-act="google">Save to Google Wallet</button></div></div></div></section>
   <footer class="pf-foot"><span>© 2026 ${esc(D.name)}</span><span>Pressed with <a href="#" data-act="toast" data-m="Opens AI Job Mixer">AI Job Mixer</a> · <a href="#" data-act="toast" data-m="Sign-up: start your own portfolio from a template">Create yours</a></span></footer>`;
@@ -1243,11 +1243,11 @@ if (location.hash === '#visitor') visitor(true);
 .tpls{gap:16px!important}
 .tpl{border-radius:16px!important}
 
-.sharegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.sharebtn{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font:500 14.5px/1 var(--f-ui);cursor:pointer;transition:border-color .15s}
-.sharebtn:hover{border-color:var(--plum)}
-.sharebtn [class*="hgi-"]{font-size:20px;color:var(--plum)}
 
 @media (max-width:1366px){.st>.panel>.pbody{padding:24px 22px 56px!important}.cats{gap:10px!important}.cat{min-height:72px!important;padding:14px!important}}
+
+.panel .wact{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important}
+.panel .wact>*{width:100%!important;min-width:0;height:44px!important;justify-content:center;padding:0 10px!important;font-size:13.5px!important;white-space:nowrap}
+.panel .wact>*:last-child:nth-child(odd){grid-column:1/-1}
 </style>
 <script src="../assets/auth.js"></script>

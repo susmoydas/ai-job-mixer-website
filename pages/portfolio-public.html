@@ -233,10 +233,10 @@
 .encore .loc{margin-top:12px;font:italic 400 20px var(--fq);opacity:.85}
 .encore .pfb.solid{background:var(--bg);color:var(--ink)}
 .encore .pfb.line{color:var(--bg)}
-.shareto{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;align-items:center;font-size:13px}
-.shareto span{opacity:.7;margin-right:4px}
-.shareto button{min-height:34px;padding:0 12px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--bg) 30%,transparent);background:none;color:var(--bg);font:600 12.5px var(--fb)}
-.shareto button:hover{background:color-mix(in srgb,var(--bg) 12%,transparent)}
+.shareto{margin-top:24px}
+
+
+
 .card-mini{justify-self:end;width:100%;max-width:320px;padding:20px;border-radius:24px;background:var(--bg);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.35);transform:rotate(2deg)}
 .card-mini .top{display:flex;justify-content:space-between;align-items:center;font:600 10.5px var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .card-mini .q{margin:14px auto 0;width:150px;height:150px;background:#fff;border-radius:12px;padding:8px;display:grid;place-items:center}
@@ -509,7 +509,7 @@ function renderPF() {
   <section class="encore" id="s-contact"><div class="wrap"><div><span class="sec-e"><i></i>Encore</span><h2>Let’s talk.</h2><p class="loc">${esc(D.loc)}</p>
       <div class="pf-ctas"><a class="pfb solid" href="mailto:sne@example.com">Get in touch</a><button class="pfb line" type="button" data-act="vcf">Download contact</button></div>
       <p class="note">Example address</p>
-      <div class="shareto"><span>Share this record</span>${['LinkedIn', 'WhatsApp', 'X', 'Facebook'].map(x => `<button type="button" data-act="share" data-to="${x}">${x}</button>`).join('')}<button type="button" data-act="copy">Copy link</button></div></div>
+      <div class="ui-share ui-share--inherit shareto"><p class="ui-share__title">Share this record</p>${['LinkedIn', 'WhatsApp', 'X', 'Facebook'].map(x => `<button class="ui-share__btn" type="button" data-act="share" data-to="${x}"><span class="hgi-stroke ${{LinkedIn:'hgi-linkedin-01',WhatsApp:'hgi-whatsapp',X:'hgi-new-twitter',Facebook:'hgi-facebook-01'}[x]}" aria-hidden="true"></span>${x}</button>`).join('')}<button class="ui-share__btn" type="button" data-act="copy"><span class="hgi-stroke hgi-link-01" aria-hidden="true"></span>Copy link</button></div></div>
     <div class="card-mini"><div class="top"><span>Digital card</span><span>Scan me</span></div><div class="q">${qrSvg('https://' + url())}</div><b>${esc(D.name)}</b><small>${url()}</small>
       <div class="wl"><button class="wbtn" type="button" data-act="apple">Add to Apple Wallet</button><button class="wbtn g" type="button" data-act="google">Save to Google Wallet</button></div></div></div></section>
   <footer class="pf-foot"><span>© 2026 ${esc(D.name)} · Example portfolio · <a href="portfolios.html"><span class="hgi-stroke hgi-arrow-left-02" aria-hidden="true"></span> All portfolios</a></span><span>Made with <a href="../aijm-combined.html">AI Job Mixer</a> · <a href="#" data-act="build">Build yours</a></span></footer>`;
