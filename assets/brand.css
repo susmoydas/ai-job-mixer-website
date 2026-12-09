@@ -294,3 +294,22 @@ html .ws .vinyl .lb::after,html .ws .platter .lb::after{content:""!important;pos
 /* One logo per screen: when the workspace sidebar shows the mark, the top nav does not repeat it */
 body:has(.sidebar:not([hidden])) .nav .wm{visibility:hidden}
 @media (max-width:900px){body:has(.sidebar) .nav .wm{visibility:visible}}
+
+/* Collapsed sidebar: compact rhythm so every item fits, account group sits at the bottom */
+.sidebar nav[aria-label="Account and support"]{margin-top:auto}
+.rail .sidebar .navgroup p:not(:has(i)){display:none!important}
+.rail .sidebar .navgroup{margin:0!important;padding:4px 0!important}
+.rail .sidebar .navgroup>p{margin:6px auto!important}
+.rail .sidebar .navgroup li a{min-height:36px!important;height:36px!important;padding:0!important;justify-content:center}
+.rail .sidebar .navgroup ul{gap:2px!important}
+.rail .sidebar nav[aria-label="Account and support"]{border-top:1px solid rgba(247,238,220,.12);padding-top:8px!important}
+.rail .sidebar .my-record{margin:4px auto 6px!important}
+
+.rail .sidebar{gap:4px!important;padding:12px 10px!important;scrollbar-width:none}
+.rail .sidebar::-webkit-scrollbar{display:none}
+.rail .sidebar .navgroup li,.rail .sidebar .navgroup ul{margin:0!important}
+.rail .sidebar .navgroup li a{min-height:32px!important;height:32px!important}
+.rail .sidebar .navgroup>p{margin:4px auto 2px!important;min-height:0!important}
+.rail .sidebar .navgroup+.navgroup{margin-top:0!important}
+.rail .sidebar .navgroup li a{min-height:30px!important;height:30px!important}
+.rail .sidebar .navgroup>p{margin:2px auto 0!important}

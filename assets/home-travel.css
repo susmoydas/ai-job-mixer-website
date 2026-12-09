@@ -1,0 +1,31 @@
+/* Travelling record on Home, ported from the original landing page */
+body.h-host{--label:#CEB6D6;--label-ink:#2D1A30;--f-proto-display:"Inter Tight",Arial,sans-serif}
+body.h-host .proto-stage{position:fixed;inset:0;z-index:5;pointer-events:none;perspective:1700px;overflow:hidden}
+body.h-host .proto-stage .record{position:absolute;left:0;top:0;width:600px;height:600px;transform-origin:50% 50%;transform-style:preserve-3d;will-change:transform}
+body.h-host .record{border-radius:50%}
+body.h-host .record .face{position:absolute;inset:0;border-radius:50%;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+body.h-host .record .face-b{transform:rotateY(180deg)}
+body.h-host .record .disc{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle closest-side,#131114 0,#131114 1.1px,#211e22 1.7px,#0e0d0f 2.5px);box-shadow:inset 0 0 0 1px #050405,inset 0 0 0 5px #17151a,inset 0 0 0 6px #070607,0 44px 80px -24px rgba(0,0,0,.6)}
+body.h-host .record .disc>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+body.h-host .record .band{fill:none;stroke:rgba(0,0,0,.75);stroke-width:.7}
+body.h-host .record .band-hl{fill:none;stroke:rgba(255,255,255,.05);stroke-width:.35}
+body.h-host .record .groove{fill:none;stroke-width:.7;stroke-dasharray:1 1;stroke-dashoffset:0;stroke-linecap:round}
+body.h-host .record .groove.g0{stroke:var(--lavender)}
+body.h-host .record .groove.g1{stroke:var(--cream)}
+body.h-host .record .groove.g2{stroke:#b89cbf}
+body.h-host .record .groove.g3{stroke:var(--yellow)}
+body.h-host .record .groove.g4{stroke:var(--lavender)}
+body.h-host .record .groove.g5{stroke:var(--cream)}
+body.h-host .record .label{position:absolute;inset:33%;border-radius:50%;background:radial-gradient(circle at 40% 34%,color-mix(in srgb,var(--label) 72%,#fff) 0,var(--label) 52%,color-mix(in srgb,var(--label) 78%,#000) 100%)!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25);transition:background .3s ease}
+body.h-host .record .label svg{position:absolute;inset:0;width:100%;height:100%}
+body.h-host .record .label text{fill:var(--label-ink)!important;font-family:var(--f-ui)}
+body.h-host .record .label .lt{font-size:8.6px;letter-spacing:3.4px;font-weight:500}
+body.h-host .record .label .lb{font-size:5.4px;letter-spacing:1.9px;font-weight:500;fill-opacity:.85}
+body.h-host .record .label .side{font:800 15px var(--f-proto-display);text-anchor:middle}
+body.h-host .record .spindle{position:absolute;left:50%;top:50%;width:7%;height:7%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 34% 30%,#f2eef3 0,#8a848d 38%,#2a272c 70%,#0b0a0c 100%);box-shadow:0 1px 2px rgba(0,0,0,.6)}
+body.h-host .record .sheen{position:absolute;inset:0;border-radius:50%;pointer-events:none;mix-blend-mode:screen;background:conic-gradient(from 200deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.17) 24deg,rgba(255,255,255,0) 52deg,rgba(255,255,255,0) 178deg,rgba(255,255,255,.11) 206deg,rgba(255,255,255,0) 236deg);-webkit-mask:radial-gradient(circle closest-side,transparent 0 34.5%,#000 35.5% 97.5%,transparent 98.5%);mask:radial-gradient(circle closest-side,transparent 0 34.5%,#000 35.5% 97.5%,transparent 98.5%)}
+body.h-host .record-slot{position:relative;aspect-ratio:1/1;max-width:100%}
+body.h-host .record-slot.h-slot{position:absolute;pointer-events:none}
+body.h-host .hs-rec .vinyl,body.h-host .s-close .vinyl[data-vinyl]{visibility:hidden}
+body.h-host .proto-stage{opacity:0;transition:none}
+@media (prefers-reduced-motion:reduce){body.h-host .proto-stage{display:none}}
