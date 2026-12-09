@@ -1073,7 +1073,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
         <li><a href="pages/career-news.html" title="Career news"><span class="ic hgi-stroke hgi-news" aria-hidden="true"></span><span class="lbl">Career news</span></a></li>
       </ul>
     </nav>
-    <nav class="navgroup" aria-label="Account and support"><p><span>Account and support</span></p><ul><li><a href="pages/pricing.html" title="Pricing"><span class="ic hgi-stroke hgi-credit-card" aria-hidden="true"></span><span class="lbl">Pricing</span></a></li><li><a href="pages/purchases.html" title="Purchase history"><span class="ic hgi-stroke hgi-invoice-01" aria-hidden="true"></span><span class="lbl">Purchase history</span></a></li><li><a href="pages/settings.html" title="Settings"><span class="ic hgi-stroke hgi-settings-02" aria-hidden="true"></span><span class="lbl">Settings</span></a></li><li><a href="pages/support.html" title="Contact us"><span class="ic hgi-stroke hgi-mail-01" aria-hidden="true"></span><span class="lbl">Contact us</span></a></li><li><a href="pages/faq.html" title="FAQ"><span class="ic hgi-stroke hgi-help-square" aria-hidden="true"></span><span class="lbl">FAQ</span></a></li></ul></nav> <div class="side-foot navgroup">
+    <nav class="navgroup" aria-label="Account and support"><p><span>Account and support</span></p><ul><li><a href="pages/pricing.html" title="Pricing"><span class="ic hgi-stroke hgi-credit-card" aria-hidden="true"></span><span class="lbl">Pricing</span></a></li><li><a href="pages/purchases.html" title="Purchase history"><span class="ic hgi-stroke hgi-invoice-01" aria-hidden="true"></span><span class="lbl">Purchase history</span></a></li><li><a href="pages/settings.html" title="Settings"><span class="ic hgi-stroke hgi-settings-02" aria-hidden="true"></span><span class="lbl">Settings</span></a></li><li><a href="pages/contact.html" title="Contact us"><span class="ic hgi-stroke hgi-mail-01" aria-hidden="true"></span><span class="lbl">Contact us</span></a></li><li><a href="pages/faq.html" title="FAQ"><span class="ic hgi-stroke hgi-help-square" aria-hidden="true"></span><span class="lbl">FAQ</span></a></li></ul></nav> <div class="side-foot navgroup">
       <ul><li><a href="pages/quiz.html" title="Find my next step"><span class="ic hgi-stroke hgi-help-circle" aria-hidden="true"></span><span class="lbl">Find my next step</span></a></li></ul>
     </div>
   </aside>
@@ -1310,12 +1310,14 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
         <div class="src-row">
           <p class="eyb">Build from</p>
           <div class="pills" role="radiogroup" aria-label="Build from">
-            <button class="pill" type="button" role="radio" aria-checked="true" data-src="profile">My whole profile</button>
-            <button class="pill" type="button" role="radio" aria-checked="false" data-src="one" tabindex="-1">One CV</button>
+            <button class="pill" type="button" role="radio" aria-checked="true" data-src="profile">Saved CVs</button>
+            <button class="pill" type="button" role="radio" aria-checked="false" data-src="one" tabindex="-1">One CV</button><button class="pill" type="button" role="radio" aria-checked="false" data-paste tabindex="-1">Paste text</button>
           </div>
           <label class="onecv" id="oneCvWrap" hidden>CV <select id="oneCv"><option value="cv2026">CV_2026.pdf · v3</option><option value="cv2023">CV_2023_design.pdf</option></select></label>
-          <button class="textbtn" type="button" id="srcToggle" aria-expanded="false" aria-controls="srcList">Your sources (4)</button>
-        </div>
+          <span class="src-right"><label class="btn btn-ghost btn-sm src-up"><input type="file" accept=".pdf,.doc,.docx,.txt" hidden><span class="hgi-stroke hgi-upload-04" aria-hidden="true"></span>Upload CV</label><button class="src-cvs" type="button" id="srcToggle" aria-expanded="false" aria-controls="srcList">Your CVs (4)<span class="hgi-stroke hgi-arrow-down-01" aria-hidden="true"></span></button></span>
+          </div>
+          <label class="src-drop"><input type="file" accept=".pdf,.doc,.docx,.txt" hidden><span class="src-drop-ic hgi-stroke hgi-file-upload" aria-hidden="true"></span><span><b>Drop a CV here or browse</b><small>PDF, DOCX or TXT up to 5 MB. One upload works across all three tools.</small></span></label>
+          <textarea class="src-paste" id="srcPaste" rows="6" placeholder="Paste your CV text here" hidden></textarea>
         <p class="src-note" id="srcNote"></p>
         <ul class="src-list" id="srcList" hidden>
           <li data-file="cv2026"><b>CV_2026.pdf</b><span class="t">CV · uploaded 2 Oct 2026 · 3 roles, 12 skills</span><span class="status"></span></li>
@@ -2791,7 +2793,7 @@ body.studio-open{overflow:hidden}
 })();
 </script>
 <script>(function(){['p-cover','p-tailor'].forEach(function(id){var p=document.getElementById(id);if(!p)return;function go(n){p.querySelectorAll('.cl-step').forEach(function(e){e.hidden=e.dataset.step!=n});p.querySelectorAll('[data-side]').forEach(function(e){e.hidden=e.dataset.side!=n});p.querySelectorAll('.cl-steps li').forEach(function(e){e.classList.toggle('on',+e.dataset.s<=+n)});}
-p.addEventListener('click',function(e){var b=e.target.closest('[data-next]');if(b){go(b.dataset.next);return}var r=e.target.closest('[role=radio]');if(r&&!r.hasAttribute('data-tone')){r.parentNode.querySelectorAll('[role=radio]').forEach(function(x){x.setAttribute('aria-checked',x===r)})}});p.querySelectorAll('.cl-steps li').forEach(function(li){li.addEventListener('click',function(){go(li.dataset.s)})});});})();</script></body></html>
+p.addEventListener('click',function(e){var b=e.target.closest('[data-next]');if(b){go(b.dataset.next);return}var r=e.target.closest('[role=radio]');if(r&&!r.hasAttribute('data-tone')){r.parentNode.querySelectorAll('[role=radio]').forEach(function(x){x.setAttribute('aria-checked',x===r)})}});p.querySelectorAll('.cl-steps li').forEach(function(li){li.addEventListener('click',function(){go(li.dataset.s)})});});})();</script><script>(function(){var b=document.querySelector('[data-paste]'),t=document.getElementById('srcPaste'),d=document.querySelector('.src-drop');if(!b)return;b.addEventListener('click',function(){b.parentNode.querySelectorAll('[role=radio]').forEach(function(x){x.setAttribute('aria-checked',x===b)});t.hidden=false;d.hidden=true;t.focus()});document.querySelectorAll('[data-src]').forEach(function(x){x.addEventListener('click',function(){b.setAttribute('aria-checked','false');t.hidden=true;d.hidden=false})});document.querySelectorAll('.src-up input,.src-drop input').forEach(function(i){i.addEventListener('change',function(){if(i.files[0]){d.querySelector('b').textContent=i.files[0].name+' added';}})});})();</script></body></html>
 <link rel="stylesheet" href="assets/brand.css">
 <link rel="stylesheet" href="assets/ui.css">
 <script src="assets/auth.js"></script>

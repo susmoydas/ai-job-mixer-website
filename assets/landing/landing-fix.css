@@ -46,3 +46,7 @@
 /* No tracked-out labels */
 .aijm-home .nav-dropdown-label,.aijm-home .results-head,.aijm-home .co,.aijm-home .mity-label,.aijm-home label,.aijm-home .field span{letter-spacing:0!important}
 .aijm-home svg text{letter-spacing:.08em!important}
+/* Inputs match the app: white, 12px radius, 48px */
+.aijm-home input[type=text],.aijm-home input[type=email],.aijm-home input[type=search],.aijm-home select,.aijm-home textarea{background:#fff!important;border:1px solid rgba(45,26,48,.28)!important;border-radius:12px!important;min-height:48px;padding:0 16px!important}
+.aijm-home textarea{padding:14px 16px!important}
+.aijm-home input:focus,.aijm-home select:focus,.aijm-home textarea:focus{border-color:#8D7291!important;outline:0}
