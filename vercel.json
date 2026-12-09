@@ -2,5 +2,9 @@
   "cleanUrls": false,
   "rewrites": [
     { "source": "/", "destination": "/aijm-combined.html" }
+  ],
+  "headers": [
+    { "source": "/(.*)\\.(html|css|js|svg)", "headers": [ { "key": "Cache-Control", "value": "no-cache, must-revalidate" } ] },
+    { "source": "/", "headers": [ { "key": "Cache-Control", "value": "no-cache, must-revalidate" } ] }
   ]
 }

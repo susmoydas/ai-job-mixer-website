@@ -60,3 +60,35 @@
 .on-dark .ui-btn--primary,.on-dark .ui-btn--primary:hover{color:var(--plum)!important}
 .on-dark .ui-btn--secondary{color:var(--cream)!important}
 .ui-seg [aria-pressed="true"]{color:var(--cream)!important}
+
+/* ===== App-page cleanup (html.app = every page except the landing) ===== */
+html.app{--n-bg:#F5F2EC;--n-surface:#FFFFFF;--n-sunk:#F8F5F0;--n-line:#E5DFD5;--n-text:#3B3340;--n-text-2:#6F6772}
+html.app body{background:var(--n-bg)!important;color:var(--n-text)}
+html.app :is(main,.main,.wrap){line-height:1.55}
+html.app :is(main,.wrap) :is(h1,h2,h3,h4){line-height:1.2!important;margin-top:0;margin-bottom:8px}
+html.app :is(main,.wrap) :is(h1,h2,h3,h4)+p{margin-top:0}
+html.app :is(main,.wrap) p{line-height:1.55;margin:0 0 12px}
+html.app :is(main,.wrap) p:last-child{margin-bottom:0}
+html.app :is(main,.wrap) :is(small,.ui-meta,.meta){line-height:1.4}
+html.app :is(main,.wrap) li{line-height:1.5}
+html.app :is(main,.wrap) li+li{margin-top:4px}
+/* neutral surfaces, one stroke weight */
+html.app :is(.ui-card,.card){background:var(--n-surface)!important;border:1px solid var(--n-line)!important;border-radius:16px!important;box-shadow:none!important}
+html.app .ui-card--cream{background:var(--n-sunk)!important}
+html.app :is(.ui-card,.card) :is(.ui-card,.card){border-color:transparent!important;background:var(--n-sunk)!important}
+html.app :is(.ui-card,.card) :is(.ui-card,.card) :is(.ui-card,.card){background:var(--n-surface)!important}
+html.app hr{border:0;border-top:1px solid var(--n-line);margin:20px 0}
+/* no double rings on selected things; focus ring only for keyboard */
+html.app [aria-checked="true"],html.app [aria-pressed="true"],html.app [aria-selected="true"]{outline:none!important}
+html.app :focus-visible{outline:2px solid var(--lavender)!important;outline-offset:2px}
+html.app .tpl[aria-checked="true"]{border:2px solid var(--plum)!important}
+/* breathing room between neighbours */
+html.app :is(main,.wrap) :is(div,p,footer,header):has(> :is(.ui-btn,button,a.ui-btn) + :is(.ui-btn,button,a.ui-btn)){gap:8px;flex-wrap:wrap}
+html.app :is(main,.wrap) :is(.ui-card,.card)>*+*{margin-top:12px}
+html.app :is(main,.wrap) :is(.ui-card,.card)>:is(.ui-card__head,header)+*{margin-top:16px}
+html.app :is(main,.wrap) p+:is(.ui-btn,a.ui-btn,button){margin-top:4px}
+html.app .ui-btn+.ui-btn{margin-left:0}
+html.app :is(main,.wrap) :is(.ui-chip,.chip)+:is(.ui-chip,.chip){margin-left:6px}
+/* converted link-buttons */
+html.app a.ui-btn[data-btnd]{text-decoration:none!important;width:max-content;max-width:100%}
+html.app .ui-btn .bic{font-size:16px}
