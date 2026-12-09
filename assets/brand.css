@@ -144,3 +144,17 @@ main button:not(.pill):not([role="tab"]):not([role="switch"]):not(.swatch):not(.
 .home-view .hs .pills .pill{height:36px;border-radius:999px!important}
 .home-view .hsearch input{height:44px;border-radius:12px!important;border:1px solid var(--line-strong)!important;background:#fff!important;padding:0 14px}
 .home-view .hjob .ft a{display:inline-flex!important;align-items:center;gap:6px;height:32px;padding:0 12px!important;border-radius:999px!important;border:1px solid var(--line-strong)!important;text-decoration:none!important;font:600 13.5px var(--f-display)!important;color:var(--plum)!important;background:transparent!important}
+/* mobile tap targets */
+@media (max-width:760px){
+  a.link,.link,button.textbtn,.textbtn{min-height:40px;display:inline-flex;align-items:center}
+  .ui-btn--sm{height:40px}
+  main .ui-card{padding:18px}
+  .ui-h1{font-size:34px!important}
+}
+@media (max-width:900px){
+  .ws .player,.ws .player *{color:#2D1A30!important}
+  .ws .player .tag{background:#2D1A30!important;color:#F7EEDC!important}
+}
+@media (max-width:760px){body:not(.signed) .nav a.n.so[href*="sign-in"]{display:inline-flex!important;align-items:center;min-height:40px;padding:0 10px;color:var(--cream);font:600 14px var(--f-display);text-decoration:none}}
+@media (max-width:760px){.nav a.n,.nav .cta{white-space:nowrap!important}.nav .cta.so{padding:0 14px!important;font-size:14px!important}}
+@media (max-width:400px){.nav .wm-t{font-size:15px!important}.nav .wm-mark{width:26px!important;height:26px!important}}
