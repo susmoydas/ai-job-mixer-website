@@ -184,3 +184,14 @@ a.xp-card:hover .xp-foot .hgi-stroke{transform:translateX(3px)}
 /* Nothing stretches: media keep their shape */
 .page img,.page svg{max-width:100%;height:auto}
 .page img{object-fit:cover}
+
+/* Pill actions: always cream text on plum, darker on hover (never turns white) */
+.page a.pg-act,.page a.pg-act.ui-btn,.page .xp-foot{color:#F7EEDC!important;-webkit-text-fill-color:#F7EEDC!important;background:#2D1A30!important;border-color:#2D1A30!important}
+.page a.pg-act *,.page .xp-foot *{color:inherit!important;-webkit-text-fill-color:inherit!important}
+.page a.pg-act:hover,.page a.pg-act.ui-btn:hover,.page .xp-card:hover .xp-foot{background:#120a14!important;border-color:#120a14!important;color:#F7EEDC!important}
+.page .pg-sum .hi a.pg-act{color:#E1E58A!important;-webkit-text-fill-color:#E1E58A!important}
+.page .pg-col,.page .pg-job,.page .pg-sum>div{transition:none}
+.page .pg-job:hover,.page .pg-col:hover{background-color:inherit}
+.page .pg-job:hover{background:#FFFAF0!important}
+.page .pg-sum>div:hover{background:transparent!important}
+.page .pg-sum>div.hi:hover{background:#E1E58A!important}

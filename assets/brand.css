@@ -332,3 +332,11 @@ body:has(.sidebar:not([hidden])) .nav .wm{visibility:hidden}
 
 /* One background for every app page (Find jobs, Progress, Overview…): brand cream, cards on paper */
 html.app body,html.app .content{background:#F7EEDC!important}
+
+/* Arrow buttons: solid and easy to see everywhere */
+.pill.pi,button[aria-label^="Scroll"],button[aria-label*="previous" i],button[aria-label*="next" i]{background:#F7EEDC!important;color:#2D1A30!important;border:1px solid #F7EEDC!important;width:40px!important;height:40px!important;min-width:40px;display:inline-grid!important;place-items:center;border-radius:999px!important;opacity:1!important}
+.pill.pi .hgi-stroke,button[aria-label^="Scroll"] .hgi-stroke{font-size:18px!important;color:#2D1A30!important}
+.pill.pi:hover,button[aria-label^="Scroll"]:hover{background:#E1E58A!important;border-color:#E1E58A!important}
+.pill.pi:disabled{opacity:.45!important}
+html.app .page button[aria-label^="Scroll"]{background:#2D1A30!important;color:#F7EEDC!important;border-color:#2D1A30!important}
+html.app .page button[aria-label^="Scroll"] .hgi-stroke{color:#F7EEDC!important}
