@@ -14,7 +14,7 @@
     document.querySelectorAll('.av, .topbar .avatar').forEach(function(av){
       av.setAttribute('role','button');av.tabIndex=0;av.setAttribute('aria-haspopup','menu');av.setAttribute('aria-expanded','false');
       var m=document.createElement('div');m.className='acct-menu';m.setAttribute('role','menu');m.hidden=true;
-      m.innerHTML='<a role="menuitem" href="'+root+'home.html#my-record">My record</a><a role="menuitem" href="'+root+'pages/profile.html">Profile</a><a role="menuitem" href="'+root+'pages/faq.html">Help</a><hr><button role="menuitem" type="button" data-signout>Sign out</button>';
+      m.innerHTML='<a role="menuitem" href="'+root+'home.html#my-record">My record</a><a role="menuitem" href="'+root+'pages/profile.html">Profile</a><a role="menuitem" href="'+root+'pages/faq.html">FAQ</a><hr><button role="menuitem" type="button" data-signout>Sign out</button>';
       av.parentNode.insertBefore(m,av.nextSibling);
       function toggle(open){m.hidden=!open;av.setAttribute('aria-expanded',open?'true':'false')}
       av.addEventListener('click',function(e){e.stopPropagation();toggle(m.hidden)});

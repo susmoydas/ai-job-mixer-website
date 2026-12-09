@@ -169,8 +169,8 @@ main button:not(.pill):not([role="tab"]):not([role="switch"]):not(.swatch):not(.
 /* page changes: browser holds the old page until the new one paints; the boot script then
    lifts only the content in, so the sidebar never blinks. In-page section switches (hash routes)
    use a view transition on the content area only. */
-.content{view-transition-name:aijm-main}
-#sidebar{view-transition-name:aijm-side}
+/* (no view-transition-name: it put the nav under the travelling vinyl) */
+
 ::view-transition-old(root),::view-transition-new(root),
 ::view-transition-group(aijm-side),::view-transition-old(aijm-side),::view-transition-new(aijm-side){animation:none}
 ::view-transition-old(aijm-main){animation:.14s ease-in both aijmOut}
@@ -354,7 +354,6 @@ html,body{overflow-x:clip!important;max-width:100%}
 .st .cat .hgi-stroke,.st .cat svg{font-size:20px!important;width:20px;height:20px;flex:none;margin:0!important}
 .st .seg{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;padding:4px!important;border-radius:999px!important;width:100%;box-sizing:border-box}
 .st .seg>*{white-space:nowrap!important;font-size:13px!important;padding:8px 6px!important;text-align:center;justify-content:center;border-radius:999px!important;min-width:0}
-.st .panel .btn,.st .panel .ui-btn,.st .panel button:not(.swatch):not(.cat):not(.pal):not(.opt):not([role=radio]){white-space:normal!important;height:auto!important;min-height:40px;line-height:1.25!important;text-align:center}
 .st .swatch{border-radius:50%!important}
 /* Tools arrows: the disabled one stays visible as an outline */
 .pill.pi:disabled{opacity:1!important;background:transparent!important;color:#F7EEDC!important;border-color:rgba(247,238,220,.5)!important}
@@ -424,3 +423,13 @@ html body .st .mgrid .m{font:600 11px/1.2 Inter,sans-serif!important;padding:6px
 html body .st .vlist .rowbtn{width:32px!important;height:32px!important;min-height:0!important;padding:0!important;border-radius:50%!important;display:inline-grid!important;place-items:center;flex:none}
 html body .st .vlist .rowbtn .hgi-stroke{font-size:16px!important}
 html body .st .vlist > *{padding:8px 8px 8px 10px!important;gap:8px!important;min-height:0!important}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:.12s ease-in both aijmOut}
+::view-transition-new(root){animation:.18s ease-out both aijmIn2}
+@keyframes aijmIn2{from{opacity:0}to{opacity:1}}
+html body .st .sw-t{min-height:0!important;height:24px!important;max-height:24px}
+html body .st .vlist .rowbtn{min-height:0!important;max-height:32px}
+/* Photos: three per row, calm one-line caption at the bottom */
+html body .st .mgrid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+html body .st .mgrid .m{aspect-ratio:4/3!important;height:auto!important;display:flex!important;align-items:flex-end!important;padding:0!important;-webkit-line-clamp:unset!important;border-radius:12px!important;position:relative;overflow:hidden!important}
+html body .st .mgrid .m > span{display:block;width:100%;padding:6px 8px!important;font:500 12px/1.3 Inter,sans-serif!important;color:#FFFAF0!important;background:rgba(18,10,20,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}
