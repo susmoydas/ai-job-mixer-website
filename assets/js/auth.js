@@ -1,7 +1,7 @@
 /* Signed-out by default: app pages need a sign-in first */
 (function(){
   var root=document.currentScript.src.replace(/assets\/js\/auth\.js.*$/,'');
-  var path=location.pathname, pub=/(landing|sign-in|onboarding|style-guide|pricing|privacy|terms|support|portfolio-public)\.html$|\/$/.test(path);
+  var path=location.pathname, pub=/(home|landing|sign-in|onboarding|style-guide|pricing|privacy|terms|support|portfolio-public)\.html$|\/$/.test(path);
   var signed=false;try{signed=localStorage.getItem('aijm_signed')==='1'}catch(e){}
   if(!signed&&!pub&&window.top===window)location.replace(root+'pages/sign-in.html');
 })();
@@ -23,7 +23,7 @@
       document.addEventListener('keydown',function(e){if(e.key==='Escape')toggle(false)});
       m.querySelector('[data-signout]').addEventListener('click',function(){
         try{localStorage.setItem('aijm_signed','0')}catch(e){}
-        location.href=root+"landing.html";
+        location.href=root+"home.html";
       });
     });
   });
@@ -135,7 +135,7 @@
 
 /* Minimum readable size: text under 13px is lifted to 14px (record art keeps its own sizes) */
 (function(){
-  var SKIP='.vinyl,.lb,.label,.disc,.rec,.platter,.room,.proto-stage,.lvinyl,svg,.tcard-art,.pf-photo,.sleeve,.mini,.qr,[data-keep-size]';
+  var SKIP='.vinyl,.lb,.label,.disc,.rec,.platter,.room,.proto-stage,.lvinyl,svg,.tcard-art,.pf-photo,.sleeve,.mini,.qr,.st .mgrid,.st .tpl,[data-keep-size]';
   function lift(){document.querySelectorAll('body *').forEach(function(e){
     if(!e.firstChild||e.children.length>3||e.closest(SKIP))return;
     var has=false;e.childNodes.forEach(function(n){if(n.nodeType===3&&n.textContent.trim())has=true});if(!has)return;
