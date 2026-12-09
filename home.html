@@ -2175,7 +2175,7 @@ body.signed .authbar{--sgn:1}
     scrollTo(0, 0);
     dispatchEvent(new Event('scroll'));
   }
-  function route() { document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches ? document.startViewTransition(applyRoute) : applyRoute(); }
+  function route() { applyRoute(); }
   addEventListener('hashchange', route);
   document.addEventListener('click', e => {
     const g = e.target.closest('[data-go]'); if (!g) return;

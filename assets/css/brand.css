@@ -377,3 +377,7 @@ html body .st .pbody{padding:24px 20px 48px!important}
 html body .st .tcards,html body .st .tgrid{gap:12px!important}
 html body .st .ptabs{width:88px!important;padding:12px 8px!important;gap:6px!important;box-sizing:border-box}
 html body .st .ptabs button{width:72px!important;min-width:0!important;padding:8px 4px!important;font-size:13px!important;border-radius:14px!important;white-space:nowrap}
+html body .st .pbody{padding:24px 16px 48px 16px!important}
+html body .st-top .back,html body a.back{width:40px!important;height:40px!important;border-radius:999px!important;display:inline-grid!important;place-items:center;border:1px solid rgba(45,26,48,.2)!important;background:#FFFAF0!important;color:#2D1A30!important;text-decoration:none!important;transition:background .15s,color .15s;transform:none!important;box-shadow:none!important}
+html body a.back:hover{background:#2D1A30!important;color:#F7EEDC!important;border-color:#2D1A30!important}
+html body a.back .hgi-stroke{font-size:18px;color:inherit!important}
