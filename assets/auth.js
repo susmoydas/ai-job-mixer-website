@@ -100,3 +100,14 @@
   function go(){conv();var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(conv,160)}).observe(document.body,{childList:true,subtree:true})}
   document.readyState!=='loading'?go():document.addEventListener('DOMContentLoaded',go);
 })();
+
+/* Section reveal: each top-level section eases in once when it scrolls into view */
+(function(){
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  function go(){
+    var els=document.querySelectorAll('main > section, .home-view > section, .wrap > section, footer');
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.06});
+    els.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight)return;el.classList.add('aijm-rv');io.observe(el)});
+  }
+  document.readyState!=='loading'?go():document.addEventListener('DOMContentLoaded',go);
+})();

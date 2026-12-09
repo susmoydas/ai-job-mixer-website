@@ -172,3 +172,24 @@ html.aijm-ready body{animation:aijmFade .28s ease-out both}
 /* sidebar stays put while the page content changes */
 #sidebar{view-transition-name:aijm-side}
 ::view-transition-group(aijm-side),::view-transition-old(aijm-side),::view-transition-new(aijm-side){animation:none}
+/* ===== Round 14: one clean focus stroke, calm section motion ===== */
+/* Text fields: a single stroke on focus. The border darkens; no extra outline or halo ring outside it. */
+input:not([type=checkbox]):not([type=radio]):not([type=range]):focus,input:not([type=checkbox]):not([type=radio]):not([type=range]):focus-visible,
+select:focus,select:focus-visible,textarea:focus,textarea:focus-visible,[contenteditable]:focus,[contenteditable]:focus-visible{
+  outline:none!important;outline-offset:0!important;box-shadow:none!important;border-color:var(--plum,#2D1A30)!important}
+.on-dark input:focus,.on-dark textarea:focus,.on-dark select:focus,.home-view .hero input:focus{border-color:var(--lavender,#CEB6D6)!important}
+/* wrappers that also drew a ring around the field */
+:where(.fsearch,.hsearch,.sp-fld,.ivfield,.fld,.ui-field,.ask):focus-within{outline:none!important;box-shadow:none!important}
+/* field hover is subtle, never a second colour change on top of focus */
+input,select,textarea{transition:border-color var(--dur) var(--ease-out)!important}
+/* Section-to-section: smooth scrolling, anchors clear the sticky nav */
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+/* tab panels and panes ease in instead of snapping */
+[role=tabpanel]:not([hidden]),.pane.on,.tab-pane.on,.pbody.on{animation:aijmPanel .32s var(--ease-out) both}
+@keyframes aijmPanel{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* sections rise in once as they enter the viewport (class added by auth.js) */
+.aijm-rv{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease-out),transform .6s var(--ease-out)!important}
+.aijm-rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.aijm-rv{opacity:1;transform:none}[role=tabpanel],.pane.on{animation:none}}
+/* records: matte vinyl, no glossy sheen highlight */
+.sheen{display:none!important}
