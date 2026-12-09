@@ -193,3 +193,11 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.aijm-rv{opacity:1;transform:none}[role=tabpanel],.pane.on{animation:none}}
 /* records: matte vinyl, no glossy sheen highlight */
 .sheen{display:none!important}
+/* Secondary CTAs on the dark hero / closing section: always readable */
+html .hero-ctas a.link,html .close-ctas a.link,html .hero-ctas a.link.ui-btn,html .close-ctas a.link.ui-btn{
+  color:var(--cream,#F7EEDC)!important;-webkit-text-fill-color:var(--cream,#F7EEDC)!important;opacity:1!important;
+  background:transparent!important;border:1.5px solid rgba(247,238,220,.55)!important;
+  min-height:56px!important;padding:0 28px!important;font:600 17px/1 var(--f-display)!important}
+html .hero-ctas a.link:hover,html .close-ctas a.link:hover{background:rgba(247,238,220,.1)!important;border-color:var(--cream,#F7EEDC)!important}
+html .hero-ctas a.link *,html .close-ctas a.link *{color:inherit!important}
+.on-dark .ui-btn--secondary,.on-dark .ui-btn--quiet,.home-view .hero .ui-btn--secondary,.home-view .close .ui-btn--secondary{color:var(--cream)!important;border-color:rgba(247,238,220,.55)!important}
