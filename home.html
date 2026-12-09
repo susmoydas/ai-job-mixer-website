@@ -1071,7 +1071,7 @@ body.signed .authbar{--sgn:1}
       <span class="txt"><b>My record</b><small>7 tracks · 1 playing</small></span>
     </button>
     <nav class="navgroup" aria-label="Home">
-      <ul><li><a href="#home" data-go="home" data-nav="home" title="Home"><span class="ic hgi-stroke hgi-home-01" aria-hidden="true"></span><span class="lbl">Home</span></a></li><li><a href="pages/overview.html" title="Quick overview"><span class="ic hgi-stroke hgi-dashboard-square-02" aria-hidden="true"></span><span class="lbl">Quick overview</span></a></li><li><a href="pages/progress.html" title="Progress"><span class="ic hgi-stroke hgi-chart-increase" aria-hidden="true"></span><span class="lbl">Progress</span></a></li></ul>
+      <ul><li><a href="#home" data-go="home" data-nav="home" title="Home"><span class="ic hgi-stroke hgi-home-01" aria-hidden="true"></span><span class="lbl">Home</span></a></li></ul>
     </nav>
     <nav class="navgroup" aria-label="Side A, Get hired">
       <p><i>A</i><span>Get hired</span></p>
@@ -1081,7 +1081,7 @@ body.signed .authbar{--sgn:1}
         <li><a href="#my-record" data-go="my-record" data-nav="record" title="Applications"><span class="ic hgi-stroke hgi-check-list" aria-hidden="true"></span><span class="lbl">Applications</span><small>7</small></a></li>
         <li><a href="#interview" data-go="interview" data-nav="interview" title="Interview prep"><span class="ic hgi-stroke hgi-bubble-chat" aria-hidden="true"></span><span class="lbl">Interview prep</span></a></li>
         <li><a href="#salary" data-go="salary" data-nav="salary" title="Offer &amp; salary"><span class="ic hgi-stroke hgi-dollar-circle" aria-hidden="true"></span><span class="lbl">Offer &amp; salary</span></a></li>
-      <li><a href="pages/remote-jobs.html" title="Remote jobs"><span class="ic hgi-stroke hgi-globe-02" aria-hidden="true"></span><span class="lbl">Remote jobs</span></a></li><li><a href="pages/marketplace.html" title="Talent marketplace"><span class="ic hgi-stroke hgi-store-01" aria-hidden="true"></span><span class="lbl">Talent marketplace</span></a></li></ul>
+      </ul>
     </nav>
     <nav class="navgroup" aria-label="Side B, Build identity">
       <p><i>B</i><span>Build identity</span></p>
@@ -1098,7 +1098,7 @@ body.signed .authbar{--sgn:1}
         <li><a href="#" class="route" data-route="/dashboard/news" title="Career news"><span class="ic hgi-stroke hgi-news" aria-hidden="true"></span><span class="lbl">Career news</span></a></li>
       </ul>
     </nav>
-    <nav class="navgroup" aria-label="Account and support"><p><span>Account and support</span></p><ul><li><a href="pages/pricing.html" title="Pricing"><span class="ic hgi-stroke hgi-credit-card" aria-hidden="true"></span><span class="lbl">Pricing</span></a></li><li><a href="pages/purchases.html" title="Purchase history"><span class="ic hgi-stroke hgi-invoice-01" aria-hidden="true"></span><span class="lbl">Purchase history</span></a></li><li><a href="pages/settings.html" title="Settings"><span class="ic hgi-stroke hgi-settings-02" aria-hidden="true"></span><span class="lbl">Settings</span></a></li><li><a href="pages/contact.html" title="Contact us"><span class="ic hgi-stroke hgi-mail-01" aria-hidden="true"></span><span class="lbl">Contact us</span></a></li><li><a href="pages/faq.html" title="FAQ"><span class="ic hgi-stroke hgi-help-square" aria-hidden="true"></span><span class="lbl">FAQ</span></a></li></ul></nav> <div class="side-foot navgroup">
+    <div class="side-foot navgroup">
       <ul><li><a href="#" class="route" data-route="/quiz" title="Find my next step"><span class="ic hgi-stroke hgi-help-circle" aria-hidden="true"></span><span class="lbl">Find my next step</span></a></li></ul>
     </div>
   </aside>
@@ -1345,14 +1345,12 @@ body.signed .authbar{--sgn:1}
         <div class="src-row">
           <p class="eyb">Build from</p>
           <div class="pills" role="radiogroup" aria-label="Build from">
-            <button class="pill" type="button" role="radio" aria-checked="true" data-src="profile">Saved CVs</button>
-            <button class="pill" type="button" role="radio" aria-checked="false" data-src="one" tabindex="-1">One CV</button><button class="pill" type="button" role="radio" aria-checked="false" data-paste tabindex="-1">Paste text</button>
+            <button class="pill" type="button" role="radio" aria-checked="true" data-src="profile">My whole profile</button>
+            <button class="pill" type="button" role="radio" aria-checked="false" data-src="one" tabindex="-1">One CV</button>
           </div>
           <label class="onecv" id="oneCvWrap" hidden>CV <select id="oneCv"><option value="cv2026">CV_2026.pdf · v3</option><option value="cv2023">CV_2023_design.pdf</option></select></label>
-          <span class="src-right"><label class="btn btn-ghost btn-sm src-up"><input type="file" accept=".pdf,.doc,.docx,.txt" hidden><span class="hgi-stroke hgi-upload-04" aria-hidden="true"></span>Upload CV</label><button class="src-cvs" type="button" id="srcToggle" aria-expanded="false" aria-controls="srcList">Your CVs (4)<span class="hgi-stroke hgi-arrow-down-01" aria-hidden="true"></span></button></span>
-          </div>
-          <label class="src-drop"><input type="file" accept=".pdf,.doc,.docx,.txt" hidden><span class="src-drop-ic hgi-stroke hgi-file-upload" aria-hidden="true"></span><span><b>Drop a CV here or browse</b><small>PDF, DOCX or TXT up to 5 MB. One upload works across all three tools.</small></span></label>
-          <textarea class="src-paste" id="srcPaste" rows="6" placeholder="Paste your CV text here" hidden></textarea>
+          <button class="textbtn" type="button" id="srcToggle" aria-expanded="false" aria-controls="srcList">Your sources (4)</button>
+        </div>
         <p class="src-note" id="srcNote"></p>
         <ul class="src-list" id="srcList" hidden>
           <li data-file="cv2026"><b>CV_2026.pdf</b><span class="t">CV · uploaded 2 Oct 2026 · 3 roles, 12 skills</span><span class="status"></span></li>
@@ -1453,71 +1451,50 @@ body.signed .authbar{--sgn:1}
 
       <!-- Tailor -->
       <section role="tabpanel" id="p-tailor" aria-labelledby="t-tailor" data-panel hidden>
-<ol class="cl-steps" aria-label="Steps"><li class="on" data-s="1"><b>1</b>Role and CV</li><li data-s="2"><b>2</b>Match check</li><li data-s="3"><b>3</b>Tailored CV</li></ol>
-<div class="cl-grid">
- <div class="cl-main">
-  <div class="cl-step" data-step="1">
-   <div class="card cl-card"><p class="eyb">Step 1 of 3</p><h3 class="cl-h">Paste the job post</h3>
-    <label class="cl-f"><span class="cl-l">Company name <em>optional</em></span><input type="text" value="North Studio"></label>
-    <label class="cl-f"><span class="cl-l">Job description</span><textarea rows="7">Product Strategist, North Studio. Lead product discovery with client teams, turn research into roadmaps and run stakeholder workshops. Experience with B2B pricing is a plus.</textarea></label>
-    <div class="cl-acts"><button class="btn btn-ink" type="button" data-next="2">Check my match · free<span class="hgi-stroke hgi-arrow-right-01" aria-hidden="true"></span></button></div>
-   </div>
-  </div>
-  <div class="cl-step" data-step="2" hidden>
-   <div class="cl-stack"><div class="card ctx"> <div><p class="eyb" id="tEyb">Tailoring for · from track 01</p><h3 id="tTitle">Product Strategist, North Studio</h3><p id="tMeta">Amsterdam · Hybrid · saved 10 Oct · company site</p></div> <button class="btn btn-ghost btn-sm route" type="button" data-route="tailor: change role / reset context">Change role</button> </div><div class="card"> <p class="eyb" style="padding:16px 18px 0">What the role asks for</p> <ul class="reqs" id="tReqs"> <li><span class="ic"><span class="hgi-stroke hgi-tick-02" aria-hidden="true"></span></span><span>Product discovery<small>In your record: Project Lead, Fieldnote Labs</small></span></li> <li><span class="ic"><span class="hgi-stroke hgi-tick-02" aria-hidden="true"></span></span><span>Roadmaps<small>In your record: 2 projects</small></span></li> <li><span class="ic"><span class="hgi-stroke hgi-tick-02" aria-hidden="true"></span></span><span>Stakeholder workshops<small>In your record: fortnightly workshops</small></span></li> <li class="no"><span class="ic">–</span><span>B2B pricing<small>Not in your record. We won’t add it. Mention it in your letter if you have experience.</small></span></li> </ul> </div>
-    <div class="cl-acts"><button class="btn btn-ghost" type="button" data-next="1"><span class="hgi-stroke hgi-arrow-left-01" aria-hidden="true"></span>Back</button><button class="btn btn-ink" type="button" data-next="3">Tailor my CV · 2 credits</button></div>
-   </div>
-  </div>
-  <div class="cl-step" data-step="3" hidden><aside class="rail"> <div class="rail-head"><h2>For this role</h2><span>2 edits</span></div> <article class="card sugg"><p class="eyb">Order</p><div class="diff"><ins>Move “Ran fortnightly workshops…” to the first bullet under Project Lead.</ins></div><span class="src">Matches: stakeholder workshops</span><div class="acts"><button class="btn btn-ink btn-sm" type="button" data-simple>Accept</button><button class="textbtn" type="button" data-reject>Keep original</button></div></article> <article class="card sugg"><p class="eyb">Summary</p><div class="diff"><del>…roadmaps teams can ship.</del><ins>…roadmaps teams can ship, with a focus on discovery for B2C and internal products.</ins></div><span class="src">From your record: Projects</span><div class="acts"><button class="btn btn-ink btn-sm" type="button" data-simple>Accept</button><button class="textbtn" type="button" data-reject>Keep original</button></div></article> <button class="btn btn-ink" type="button" id="saveVersion">Save as CV for North Studio</button> <p class="note">Creates v4 and links it to track 01. Your main CV stays as it is.</p> </aside></div>
- </div>
- <aside class="cl-side card" aria-live="polite">
-  <div data-side="1"><p class="eyb">What happens</p><h3 class="cl-h">The check is free</h3><p>We compare the post with your record first. You only spend credits when you choose to tailor.</p><ul class="cl-check"><li><span class="hgi-stroke hgi-tick-02" aria-hidden="true"></span>CV v3 ready</li><li><span class="hgi-stroke hgi-tick-02" aria-hidden="true"></span>Job description added</li></ul></div>
-  <div data-side="2" hidden><p class="eyb">Your match</p><h3 class="cl-h">3 of 4 requirements</h3><div class="cl-meter"><i style="width:75%"></i></div><p>B2B pricing is not in your record, so we leave it out. Mention it in your letter if you have done it.</p></div>
-  <div data-side="3" hidden><p class="eyb">Only what is true</p><h3 class="cl-h">2 edits, nothing invented</h3><p>Every change uses something already in your record. Accept the ones you agree with, then save a copy for this job.</p></div>
- </aside>
-</div>
-</section>
+        <div class="work" style="grid-template-columns:minmax(0,1fr) minmax(320px,1fr)">
+          <div class="doc-col" style="display:flex;flex-direction:column;gap:16px">
+            <div class="card ctx">
+              <div><p class="eyb" id="tEyb">Tailoring for · from track 01</p><h3 id="tTitle">Product Strategist, North Studio</h3><p id="tMeta">Amsterdam · Hybrid · saved 10 Oct · company site</p></div>
+              <button class="btn btn-ghost btn-sm route" type="button" data-route="tailor: change role / reset context">Change role</button>
+            </div>
+            <div class="card">
+              <p class="eyb" style="padding:16px 18px 0">What the role asks for</p>
+              <ul class="reqs" id="tReqs">
+                <li><span class="ic"><span class="hgi-stroke hgi-tick-02" aria-hidden="true"></span></span><span>Product discovery<small>In your record: Project Lead, Fieldnote Labs</small></span></li>
+                <li><span class="ic"><span class="hgi-stroke hgi-tick-02" aria-hidden="true"></span></span><span>Roadmaps<small>In your record: 2 projects</small></span></li>
+                <li><span class="ic"><span class="hgi-stroke hgi-tick-02" aria-hidden="true"></span></span><span>Stakeholder workshops<small>In your record: fortnightly workshops</small></span></li>
+                <li class="no"><span class="ic">–</span><span>B2B pricing<small>Not in your record. We won’t add it. Mention it in your letter if you have experience.</small></span></li>
+              </ul>
+            </div>
+          </div>
+          <aside class="rail">
+            <div class="rail-head"><h2>For this role</h2><span>2 edits</span></div>
+            <article class="card sugg"><p class="eyb">Order</p><div class="diff"><ins>Move “Ran fortnightly workshops…” to the first bullet under Project Lead.</ins></div><span class="src">Matches: stakeholder workshops</span><div class="acts"><button class="btn btn-ink btn-sm" type="button" data-simple>Accept</button><button class="textbtn" type="button" data-reject>Keep original</button></div></article>
+            <article class="card sugg"><p class="eyb">Summary</p><div class="diff"><del>…roadmaps teams can ship.</del><ins>…roadmaps teams can ship, with a focus on discovery for B2C and internal products.</ins></div><span class="src">From your record: Projects</span><div class="acts"><button class="btn btn-ink btn-sm" type="button" data-simple>Accept</button><button class="textbtn" type="button" data-reject>Keep original</button></div></article>
+            <button class="btn btn-ink" type="button" id="saveVersion">Save as CV for North Studio</button>
+            <p class="note">Creates v4 and links it to track 01. Your main CV stays as it is.</p>
+          </aside>
+        </div>
+      </section>
 
       <!-- Cover letter -->
       <section role="tabpanel" id="p-cover" aria-labelledby="t-cover" data-panel hidden>
-<ol class="cl-steps" aria-label="Steps"><li class="on" data-s="1"><b>1</b>Role and CV</li><li data-s="2"><b>2</b>Tone and length</li><li data-s="3"><b>3</b>Your letter</li></ol>
-<div class="cl-grid">
- <div class="cl-main">
-  <div class="cl-step" data-step="1">
-   <div class="card cl-card"><p class="eyb">Step 1 of 3</p><h3 class="cl-h">What role are you writing for?</h3>
-    <label class="cl-f"><span class="cl-l">Company name <em>optional</em></span><input type="text" placeholder="North Studio" value="North Studio"></label>
-    <label class="cl-f"><span class="cl-l">Job description</span><textarea rows="7" placeholder="Paste the job post so the letter speaks to this team">Product Strategist, North Studio. You will run discovery with client teams, turn research into roadmaps and present to senior stakeholders. 3+ years in product or service strategy. Workshop facilitation is a must.</textarea></label>
-    <div class="cl-acts"><button class="btn btn-ink" type="button" data-next="2">Continue<span class="hgi-stroke hgi-arrow-right-01" aria-hidden="true"></span></button></div>
-   </div>
-  </div>
-  <div class="cl-step" data-step="2" hidden>
-   <div class="card cl-card"><p class="eyb">Step 2 of 3</p><h3 class="cl-h">How should it sound?</h3>
-    <div class="cl-f"><span class="cl-l">Tone</span><div class="pills" role="radiogroup" aria-label="Tone">
+        <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:22px">
+          <div class="pills" role="radiogroup" aria-label="Tone">
             <button class="pill" type="button" role="radio" aria-checked="true" data-tone="warm">Warm</button>
             <button class="pill" type="button" role="radio" aria-checked="false" data-tone="direct" tabindex="-1">Direct</button>
             <button class="pill" type="button" role="radio" aria-checked="false" data-tone="formal" tabindex="-1">Formal</button>
-          </div></div>
-    <div class="cl-f"><span class="cl-l">Length</span><div class="pills" role="radiogroup" aria-label="Length"><button class="pill" type="button" role="radio" aria-checked="false">Short · 250 words</button><button class="pill" type="button" role="radio" aria-checked="true">Medium · 450 words</button><button class="pill" type="button" role="radio" aria-checked="false">Detailed · 650 words</button></div></div>
-    <div class="cl-f"><span class="cl-l">Lead with</span><div class="pills" role="radiogroup" aria-label="Lead with"><button class="pill" type="button" role="radio" aria-checked="true">Research to roadmap</button><button class="pill" type="button" role="radio" aria-checked="false">Workshops</button><button class="pill" type="button" role="radio" aria-checked="false">Civic services</button></div></div>
-    <div class="cl-acts"><button class="btn btn-ghost" type="button" data-next="1"><span class="hgi-stroke hgi-arrow-left-01" aria-hidden="true"></span>Back</button><button class="btn btn-ink" type="button" data-next="3">Write my letter · 1 credit</button></div>
-   </div>
-  </div>
-  <div class="cl-step" data-step="3" hidden>
-   <div class="cl-bar"><label style="display:flex;align-items:center;gap:8px;min-height:44px;font-size:14.5px;cursor:pointer"><input type="checkbox" id="showSrc" style="width:18px;height:18px;accent-color:var(--plum)"> Show where each line comes from</label><button class="btn btn-ghost btn-sm" type="button" data-next="2"><span class="hgi-stroke hgi-settings-02" aria-hidden="true"></span>Change tone</button></div>
-   <article class="card doc" id="letterCard">
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;min-height:44px;font-size:14.5px;cursor:pointer"><input type="checkbox" id="showSrc" style="width:18px;height:18px;accent-color:var(--plum)"> Show where each line comes from</label>
+        </div>
+        <div class="work" style="grid-template-columns:minmax(0,1fr)">
+          <article class="card doc" id="letterCard">
             <div class="doc-bar"><p class="file"><b>Letter · Product Strategist, North Studio</b> · draft</p><button class="btn btn-ghost btn-sm route" type="button" data-route="copy letter / export">Copy</button></div>
             <div class="letter" id="letter" contenteditable="true"></div>
             <div class="legend"><span><i style="background:rgba(206,182,214,.6)"></i>From your record</span><span><i style="background:rgba(225,229,138,.8)"></i>Written for this role, check it</span></div>
           </article>
-  </div>
- </div>
- <aside class="cl-side card" aria-live="polite">
-  <div data-side="1"><p class="eyb">What happens</p><h3 class="cl-h">We read the role first</h3><p>We pick out the level, the must-haves and the words this team uses. Then we look for proof of each one in your record.</p><ul class="cl-check"><li><span class="hgi-stroke hgi-tick-02" aria-hidden="true"></span>Record ready · 7 tracks</li><li><span class="hgi-stroke hgi-tick-02" aria-hidden="true"></span>Job description added</li></ul></div>
-  <div data-side="2" hidden><p class="eyb">Found in the role</p><h3 class="cl-h">3 must-haves, 3 matched</h3><ul class="cl-check"><li><span class="hgi-stroke hgi-tick-02" aria-hidden="true"></span>Discovery with clients</li><li><span class="hgi-stroke hgi-tick-02" aria-hidden="true"></span>Research into roadmaps</li><li><span class="hgi-stroke hgi-tick-02" aria-hidden="true"></span>Workshop facilitation</li></ul><p>Senior stakeholders is mentioned once. Your record has one example, it goes in paragraph two.</p></div>
-  <div data-side="3" hidden><p class="eyb">Before you send</p><h3 class="cl-h">Read it out loud</h3><p>Lines in yellow were written for this role. Check each one is true for you, then copy or download.</p><div class="cl-acts" style="justify-content:flex-start"><button class="btn btn-ink btn-sm" type="button">Download PDF</button><button class="btn btn-ghost btn-sm" type="button">Copy text</button></div></div>
- </aside>
-</div>
-</section>
+        </div>
+      </section>
     </main>
   </div>
 </div>
@@ -2788,8 +2765,7 @@ body.signed .authbar{--sgn:1}
   document.addEventListener('click',function(e){var a=e.target.closest('[data-route]');if(!a)return;var to=MAP[a.dataset.route];if(to){e.preventDefault();e.stopImmediatePropagation();location.href=to;}},true);
 })();
 </script>
-<script>(function(){['p-cover','p-tailor'].forEach(function(id){var p=document.getElementById(id);if(!p)return;function go(n){p.querySelectorAll('.cl-step').forEach(function(e){e.hidden=e.dataset.step!=n});p.querySelectorAll('[data-side]').forEach(function(e){e.hidden=e.dataset.side!=n});p.querySelectorAll('.cl-steps li').forEach(function(e){e.classList.toggle('on',+e.dataset.s<=+n)});}
-p.addEventListener('click',function(e){var b=e.target.closest('[data-next]');if(b){go(b.dataset.next);return}var r=e.target.closest('[role=radio]');if(r&&!r.hasAttribute('data-tone')){r.parentNode.querySelectorAll('[role=radio]').forEach(function(x){x.setAttribute('aria-checked',x===r)})}});p.querySelectorAll('.cl-steps li').forEach(function(li){li.addEventListener('click',function(){go(li.dataset.s)})});});})();</script><script>(function(){var b=document.querySelector('[data-paste]'),t=document.getElementById('srcPaste'),d=document.querySelector('.src-drop');if(!b)return;b.addEventListener('click',function(){b.parentNode.querySelectorAll('[role=radio]').forEach(function(x){x.setAttribute('aria-checked',x===b)});t.hidden=false;d.hidden=true;t.focus()});document.querySelectorAll('[data-src]').forEach(function(x){x.addEventListener('click',function(){b.setAttribute('aria-checked','false');t.hidden=true;d.hidden=false})});document.querySelectorAll('.src-up input,.src-drop input').forEach(function(i){i.addEventListener('change',function(){if(i.files[0]){d.querySelector('b').textContent=i.files[0].name+' added';}})});})();</script></body></html>
+</body></html>
 <link rel="stylesheet" href="assets/brand.css">
 <link rel="stylesheet" href="assets/ui.css">
 <script src="assets/auth.js"></script>
