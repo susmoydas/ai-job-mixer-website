@@ -1,0 +1,25 @@
+/* AI Job Mixer: one button, one card. Loaded last on app pages. */
+:root{--btn-h:44px;--btn-h-sm:38px}
+/* Primary */
+.page :is(.btn-ink,.ui-btn--primary,.cta,.btn-primary,.pg-act.primary),
+.page :is(button,a).btn:not(.btn-ghost):not(.btn-sm):not(.menu-btn){
+  display:inline-flex!important;align-items:center;justify-content:center;gap:8px;height:var(--btn-h)!important;min-height:0!important;padding:0 20px!important;
+  border-radius:999px!important;background:#2D1A30!important;color:#F7EEDC!important;border:1px solid #2D1A30!important;
+  font:600 15px/1 "Inter Tight",Inter,sans-serif!important;text-decoration:none!important;box-shadow:none!important;text-transform:none!important;letter-spacing:0!important;white-space:nowrap;cursor:pointer}
+.page :is(.btn-ink,.ui-btn--primary,.cta,.btn-primary,.btn:not(.btn-ghost):not(.btn-sm):not(.menu-btn)):hover{background:#120a14!important;border-color:#120a14!important;color:#F7EEDC!important}
+/* Secondary */
+.page :is(.btn-ghost,.ui-btn--secondary,.textbtn,.wbtn,.hbtn,.savebtn,.linkbtn,.btn-sm,.pg-act):not(.menu-btn){
+  display:inline-flex!important;align-items:center;justify-content:center;gap:8px;height:var(--btn-h-sm)!important;min-height:0!important;padding:0 16px!important;
+  border-radius:999px!important;background:transparent!important;color:#2D1A30!important;border:1px solid rgba(45,26,48,.28)!important;
+  font:600 14px/1 "Inter Tight",Inter,sans-serif!important;text-decoration:none!important;box-shadow:none!important;text-transform:none!important;letter-spacing:0!important;white-space:nowrap;cursor:pointer}
+.page :is(.btn-ghost,.ui-btn--secondary,.textbtn,.wbtn,.hbtn,.savebtn,.linkbtn,.btn-sm,.pg-act):not(.menu-btn):hover{background:#2D1A30!important;color:#F7EEDC!important;border-color:#2D1A30!important}
+/* Buttons on dark cards flip */
+.page :is(.dark,.xp-card.dark,[class*="-dark"]) :is(.btn-ghost,.ui-btn--secondary,.btn-sm,.pg-act){color:#F7EEDC!important;border-color:rgba(247,238,220,.4)!important}
+.page :is(.dark,.xp-card.dark,[class*="-dark"]) :is(.btn-ink,.ui-btn--primary,.cta){background:#F7EEDC!important;color:#2D1A30!important;border-color:#F7EEDC!important}
+.page :is(button,a)[disabled],.page :is(button,a)[aria-disabled=true]{opacity:.45;cursor:not-allowed}
+.page :is(button,a) .bic,.page :is(button,a) [class*="hgi-"]{font-size:17px}
+/* Card */
+.page :is(.xp-card,.pg-job,.tcard,.hs-card,.card,.pcard,.ui-card):not(.dark):not(.xp-stat){
+  background:#FFFAF0!important;border:1px solid rgba(45,26,48,.12)!important;border-radius:16px!important;box-shadow:none!important;padding:24px!important;box-sizing:border-box}
+.page :is(.xp-card,.card,.ui-card).dark{background:#2D1A30!important;color:#F7EEDC!important;border:0!important;border-radius:16px!important;box-shadow:none!important;padding:24px!important}
+.page :is(.xp-card,.pg-job,.tcard,.hs-card,.card,.pcard,.ui-card) :is(h2,h3){font-family:"Inter Tight",Inter,sans-serif!important;letter-spacing:-.01em}
