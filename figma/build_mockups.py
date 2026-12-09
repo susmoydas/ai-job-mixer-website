@@ -290,13 +290,15 @@ def img64(f):
     return "data:image/jpeg;base64," + base64.b64encode(open("figma/photos/" + f, "rb").read()).decode()
 PH = {f: img64(f) for f in ("lightbox.jpg", "card-hand.jpg", "cards.jpg", "lobby.jpg", "container.jpg", "phone-hand.jpg")}
 DIM = {"lightbox.jpg": (1600, 2133), "card-hand.jpg": (1600, 1067), "cards.jpg": (1600, 1067), "lobby.jpg": (1600, 900), "container.jpg": (1600, 2400), "phone-hand.jpg": (1600, 1067)}
-def photo_tile(name, x, y, f, cx, cy, cw, overlay="", grade=(PLUM, .85, NIGHT, .25)):
+def photo_tile(name, x, y, f, cx, cy, cw, overlay="", grade=(PLUM, .85, NIGHT, .25), art_blend="normal"):
     k = S / cw; iw, ih = DIM[f]
     gcol, gop, dcol, dop = grade
     body = (f'<image href="{PH[f]}" x="{x - cx*k:.1f}" y="{y - cy*k:.1f}" width="{iw*k:.1f}" height="{ih*k:.1f}" preserveAspectRatio="none"/>'
-            f'<rect id="Grade colour" x="{x}" y="{y}" width="{S}" height="{S}" fill="{gcol}" fill-opacity="{gop}" style="mix-blend-mode:color"/>'
+            f'<rect id="Grade colour" x="{x}" y="{y}" width="{S}" height="{S}" fill="{gcol}" fill-opacity="{gop*.55:.2f}" style="mix-blend-mode:color"/>'
+            f'<rect id="Grade tone" x="{x}" y="{y}" width="{S}" height="{S}" fill="{MAUVE}" fill-opacity=".18" style="mix-blend-mode:soft-light"/>'
             f'<rect id="Grade shade" x="{x}" y="{y}" width="{S}" height="{S}" fill="{dcol}" fill-opacity="{dop}"/>'
-            f'<g id="Artwork" transform="translate({x - cx*k:.2f} {y - cy*k:.2f}) scale({k:.5f})">{overlay}</g>')
+            f'<g id="Artwork" style="mix-blend-mode:{art_blend}" transform="translate({x - cx*k:.2f} {y - cy*k:.2f}) scale({k:.5f})">{overlay}</g>'
+            f'<rect id="Vignette" x="{x}" y="{y}" width="{S}" height="{S}" fill="{rad([(0,NIGHT,0),(.7,NIGHT,0),(1,NIGHT,.28)])}"/>')
     return tile(name, x, y, S, S, body)
 def affine(TL, TR, BL, w, h, inner, name="Print"):
     a = (TR[0]-TL[0])/w; b = (TR[1]-TL[1])/w; c = (BL[0]-TL[0])/h; d = (BL[1]-TL[1])/h
@@ -306,20 +308,21 @@ def affine(TL, TR, BL, w, h, inner, name="Print"):
 x, y = cell(1, 0)
 card_face = (f'<rect width="340" height="200" rx="6" fill="{PLUM}" fill-opacity=".55"/>'
              + mark_flat(30, 34, 70, CREAM, "#24152a") + T(30, 150, "Sne Prasad Alam", 20, CREAM, 700, fam=DISPLAY)
-             + T(30, 172, "Founder &amp; Strategy Director", 11, LAV, 400, fam=SERIF, italic=True) + word(310, 64, 16, CREAM, LAV, "end"))
+             + T(30, 172, "Founder &amp; Strategy Director", 11, LAV, 400, fam=SERIF, italic=True) + word(310, 64, 16, CREAM, LAV, "end")
+             + f'<rect width="340" height="200" rx="6" fill="{lin([(0,"#FFFFFF",.16),(.45,"#FFFFFF",0),(1,"#000000",.18)])}"/>')
 out.append(photo_tile("06 Card in hand · photo", x, y, "card-hand.jpg", 300, 0, 1067,
                       affine((470, 355), (1200, 245), (525, 770), 340, 200, card_face), (PLUM, .8, NIGHT, .15)))
 
 # lobby sign (replaces 08)
 x, y = cell(0, 1)
 lob = (f'<ellipse cx="850" cy="420" rx="230" ry="120" fill="{CREAM}" fill-opacity=".10" filter="{blur(30)}"/>'
-       + f'<g opacity=".92">{mark_flat(790, 300, 120, CREAM, "#5a4a52")}</g>' + word(850, 500, 40, CREAM, LAV))
+       + f'<ellipse cx="850" cy="470" rx="120" ry="14" fill="{NIGHT}" fill-opacity=".35" filter="{blur(10)}"/>' + mark3d(778, 300, 150) + word(850, 520, 38, CREAM, LAV))
 out.append(photo_tile("08 Lobby sign · photo", x, y, "lobby.jpg", 400, 0, 900, lob, (PLUM, .7, NIGHT, .2)))
 
 # container (replaces 11)
 x, y = cell(0, 2)
 con = f'<g opacity=".9">{mark_flat(200, 420, 440, "#EFE5F2", "#2a1830")}</g>'
-out.append(photo_tile("11 Container · photo", x, y, "container.jpg", 0, 330, 830, con, (PLUM, .9, NIGHT, .2)))
+out.append(photo_tile("11 Container · photo", x, y, "container.jpg", 0, 330, 830, con, (PLUM, .9, NIGHT, .2), "screen"))
 
 # phone in hand (replaces 13)
 x, y = cell(2, 2)
