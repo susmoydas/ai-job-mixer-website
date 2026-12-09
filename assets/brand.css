@@ -159,5 +159,16 @@ main button:not(.pill):not([role="tab"]):not([role="switch"]):not(.swatch):not(.
 @media (max-width:760px){.nav a.n,.nav .cta{white-space:nowrap!important}.nav .cta.so{padding:0 14px!important;font-size:14px!important}}
 @media (max-width:400px){.nav .wm-t{font-size:15px!important}.nav .wm-mark{width:26px!important;height:26px!important}}
 /* no flash of the old, uncleaned UI: reveal once auth.js has cleaned (fallback after 1.2s) */
-@keyframes aijmShow{to{visibility:visible}}
-html:not(.aijm-ready) body{visibility:hidden;animation:aijmShow 0s 1.2s forwards}
+/* smooth arrival: hide until cleaned, then fade in; cross-page view transitions */
+@keyframes aijmShow{to{opacity:1}}
+html:not(.aijm-ready) body{opacity:0;animation:aijmShow .2s 1.2s forwards}
+html.aijm-ready body{animation:aijmFade .28s ease-out both}
+@keyframes aijmFade{from{opacity:0}to{opacity:1}}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:.18s ease-in both aijmOut}
+::view-transition-new(root){animation:.26s ease-out both aijmFade}
+@keyframes aijmOut{to{opacity:0}}
+@media (prefers-reduced-motion:reduce){html.aijm-ready body{animation:none}::view-transition-old(root),::view-transition-new(root){animation:none}}
+/* sidebar stays put while the page content changes */
+#sidebar{view-transition-name:aijm-side}
+::view-transition-group(aijm-side),::view-transition-old(aijm-side),::view-transition-new(aijm-side){animation:none}

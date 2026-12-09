@@ -589,8 +589,8 @@ body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.5 var(--f
 .ws .poster ul b{font-weight:700}
 
 /* turntable = active role */
-.ws .cabinet{position:absolute;left:31%;bottom:16%;width:30%;height:22%;background:linear-gradient(180deg,#5a3a2c,#3f271c);border-radius:.6cqw;box-shadow:0 2cqw 3cqw -1cqw rgba(0,0,0,.6)}
-.ws .cabinet::before,.ws .cabinet::after{content:"";position:absolute;top:22%;width:44%;height:60%;border-radius:.4cqw;background:repeating-linear-gradient(90deg,#3a2419 0 .5cqw,#4a2f22 .5cqw 1cqw)}
+.ws .cabinet{position:absolute;left:31%;bottom:16%;width:30%;height:22%;background:linear-gradient(180deg,#6B5270,#4a3550);border-radius:.6cqw;border-top:.4cqw solid #8D7291}
+.ws .cabinet::before,.ws .cabinet::after{content:"";position:absolute;top:22%;width:44%;height:60%;border-radius:.4cqw;background:repeating-linear-gradient(90deg,#3d2a42 0 .5cqw,#56405c .5cqw 1cqw)}
 .ws .cabinet::before{left:4%}.ws .cabinet::after{right:4%}
 .ws .player{left:33%;bottom:37.5%;width:26%;aspect-ratio:16/10}
 .ws .plinth{position:absolute;inset:0;border-radius:.8cqw;background:linear-gradient(180deg,#efe4cf,#d5c5a6);box-shadow:0 1.2cqw 2cqw -1cqw rgba(0,0,0,.7),inset 0 -.4cqw 0 rgba(0,0,0,.12)}
@@ -1011,6 +1011,7 @@ body.rail .ws .collapse svg{transform:rotate(180deg)}
 .ws .navgroup a small{margin-left:auto}
 .ws .navgroup a[aria-current]{background:var(--cream);color:var(--ink);font-weight:600}
 .ws .ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ws .sidebar .ic.hgi-stroke{font-size:19px;line-height:18px;display:inline-grid;place-items:center;width:20px}
 .ws .side-foot{margin-top:auto}
 .ws .side-foot a{border:1px dashed rgba(247,238,220,.3)}
 .ws .my-record .txt{min-width:0;white-space:nowrap}
@@ -1070,35 +1071,35 @@ body.signed .authbar{--sgn:1}
       <span class="txt"><b>My record</b><small>7 tracks · 1 playing</small></span>
     </button>
     <nav class="navgroup" aria-label="Home">
-      <ul><li><a href="#home" data-go="home" data-nav="home" title="Home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="lbl">Home</span></a></li></ul>
+      <ul><li><a href="#home" data-go="home" data-nav="home" title="Home"><span class="ic hgi-stroke hgi-home-01" aria-hidden="true"></span><span class="lbl">Home</span></a></li></ul>
     </nav>
     <nav class="navgroup" aria-label="Side A, Get hired">
       <p><i>A</i><span>Get hired</span></p>
       <ul>
-        <li><a href="#find" data-go="find" data-nav="find" title="Find jobs"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span class="lbl">Find jobs</span></a></li>
-        <li><a href="#improve" data-go="improve" data-nav="cv" title="CV &amp; letters"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg><span class="lbl">CV &amp; letters</span><small>3</small></a></li>
-        <li><a href="#my-record" data-go="my-record" data-nav="record" title="Applications"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg><span class="lbl">Applications</span><small>7</small></a></li>
-        <li><a href="#interview" data-go="interview" data-nav="interview" title="Interview prep"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="lbl">Interview prep</span></a></li>
-        <li><a href="#salary" data-go="salary" data-nav="salary" title="Offer &amp; salary"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.6c-.6-.9-1.5-1.3-2.5-1.3-1.4 0-2.4.8-2.4 1.8 0 2.6 4.9 1.4 4.9 4 0 1.1-1 1.8-2.5 1.8-1.1 0-2-.4-2.6-1.3M12 6.5v11"/></svg><span class="lbl">Offer &amp; salary</span></a></li>
+        <li><a href="#find" data-go="find" data-nav="find" title="Find jobs"><span class="ic hgi-stroke hgi-job-search" aria-hidden="true"></span><span class="lbl">Find jobs</span></a></li>
+        <li><a href="#improve" data-go="improve" data-nav="cv" title="CV &amp; letters"><span class="ic hgi-stroke hgi-file-edit" aria-hidden="true"></span><span class="lbl">CV &amp; letters</span><small>3</small></a></li>
+        <li><a href="#my-record" data-go="my-record" data-nav="record" title="Applications"><span class="ic hgi-stroke hgi-check-list" aria-hidden="true"></span><span class="lbl">Applications</span><small>7</small></a></li>
+        <li><a href="#interview" data-go="interview" data-nav="interview" title="Interview prep"><span class="ic hgi-stroke hgi-bubble-chat" aria-hidden="true"></span><span class="lbl">Interview prep</span></a></li>
+        <li><a href="#salary" data-go="salary" data-nav="salary" title="Offer &amp; salary"><span class="ic hgi-stroke hgi-dollar-circle" aria-hidden="true"></span><span class="lbl">Offer &amp; salary</span></a></li>
       </ul>
     </nav>
     <nav class="navgroup" aria-label="Side B, Build identity">
       <p><i>B</i><span>Build identity</span></p>
       <ul>
-        <li><a href="#" class="route" data-route="/dashboard/profile" title="Profile"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="lbl">Profile</span></a></li>
-        <li><a href="#" class="route" data-route="/dashboard/linkedin" title="LinkedIn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><span class="lbl">LinkedIn</span></a></li>
-        <li><a href="#" class="route" data-route="/dashboard/portfolio" title="Portfolio Studio"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-4 4 3 3-2 6 4"/></svg><span class="lbl">Portfolio Studio</span></a></li>
+        <li><a href="#" class="route" data-route="/dashboard/profile" title="Profile"><span class="ic hgi-stroke hgi-user" aria-hidden="true"></span><span class="lbl">Profile</span></a></li>
+        <li><a href="#" class="route" data-route="/dashboard/linkedin" title="LinkedIn"><span class="ic hgi-stroke hgi-linkedin-01" aria-hidden="true"></span><span class="lbl">LinkedIn</span></a></li>
+        <li><a href="#" class="route" data-route="/dashboard/portfolio" title="Portfolio Studio"><span class="ic hgi-stroke hgi-album-02" aria-hidden="true"></span><span class="lbl">Portfolio Studio</span></a></li>
       </ul>
     </nav>
     <nav class="navgroup" aria-label="Learning">
       <p><i>L</i><span>Learning</span></p>
       <ul>
-        <li><a href="#" class="route" data-route="/dashboard/course" title="Courses"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8l10-4 10 4-10 4z"/><path d="M6 10v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg><span class="lbl">Courses</span></a></li>
-        <li><a href="#" class="route" data-route="/dashboard/news" title="Career news"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span class="lbl">Career news</span></a></li>
+        <li><a href="#" class="route" data-route="/dashboard/course" title="Courses"><span class="ic hgi-stroke hgi-mortarboard-02" aria-hidden="true"></span><span class="lbl">Courses</span></a></li>
+        <li><a href="#" class="route" data-route="/dashboard/news" title="Career news"><span class="ic hgi-stroke hgi-news" aria-hidden="true"></span><span class="lbl">Career news</span></a></li>
       </ul>
     </nav>
     <div class="side-foot navgroup">
-      <ul><li><a href="#" class="route" data-route="/quiz" title="Find my next step"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6M12 17h.01"/></svg><span class="lbl">Find my next step</span></a></li></ul>
+      <ul><li><a href="#" class="route" data-route="/quiz" title="Find my next step"><span class="ic hgi-stroke hgi-help-circle" aria-hidden="true"></span><span class="lbl">Find my next step</span></a></li></ul>
     </div>
   </aside>
 </div>
