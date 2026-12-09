@@ -283,6 +283,66 @@ b += tile("Poster art", x + 240, y + 105, 240, 440, pa + mark3d(x + 305, y + 210
 b += f'<polygon points="{x+495},{y+90} {x+S},{y+40} {x+S},{y+560} {x+495},{y+560}" fill="#FFFFFF" fill-opacity=".35"/>'
 out.append(tile("16 Light · poster", x, y, S, S, b))
 
+
+# ===== PHOTO SCENES (Unsplash, graded to brand) — drawn over the vector versions =====
+import base64
+def img64(f):
+    return "data:image/jpeg;base64," + base64.b64encode(open("figma/photos/" + f, "rb").read()).decode()
+PH = {f: img64(f) for f in ("lightbox.jpg", "card-hand.jpg", "cards.jpg", "lobby.jpg", "container.jpg", "phone-hand.jpg")}
+DIM = {"lightbox.jpg": (1600, 2133), "card-hand.jpg": (1600, 1067), "cards.jpg": (1600, 1067), "lobby.jpg": (1600, 900), "container.jpg": (1600, 2400), "phone-hand.jpg": (1600, 1067)}
+def photo_tile(name, x, y, f, cx, cy, cw, overlay="", grade=(PLUM, .85, NIGHT, .25)):
+    k = S / cw; iw, ih = DIM[f]
+    gcol, gop, dcol, dop = grade
+    body = (f'<image href="{PH[f]}" x="{x - cx*k:.1f}" y="{y - cy*k:.1f}" width="{iw*k:.1f}" height="{ih*k:.1f}" preserveAspectRatio="none"/>'
+            f'<rect id="Grade colour" x="{x}" y="{y}" width="{S}" height="{S}" fill="{gcol}" fill-opacity="{gop}" style="mix-blend-mode:color"/>'
+            f'<rect id="Grade shade" x="{x}" y="{y}" width="{S}" height="{S}" fill="{dcol}" fill-opacity="{dop}"/>'
+            f'<g id="Artwork" transform="translate({x - cx*k:.2f} {y - cy*k:.2f}) scale({k:.5f})">{overlay}</g>')
+    return tile(name, x, y, S, S, body)
+def affine(TL, TR, BL, w, h, inner, name="Print"):
+    a = (TR[0]-TL[0])/w; b = (TR[1]-TL[1])/w; c = (BL[0]-TL[0])/h; d = (BL[1]-TL[1])/h
+    return f'<g id="{name}" transform="matrix({a:.4f} {b:.4f} {c:.4f} {d:.4f} {TL[0]} {TL[1]})">{inner}</g>'
+
+# business card in hand (replaces 06)
+x, y = cell(1, 0)
+card_face = (f'<rect width="340" height="200" rx="6" fill="{PLUM}" fill-opacity=".55"/>'
+             + mark_flat(30, 34, 70, CREAM, "#24152a") + T(30, 150, "Sne Prasad Alam", 20, CREAM, 700, fam=DISPLAY)
+             + T(30, 172, "Founder &amp; Strategy Director", 11, LAV, 400, fam=SERIF, italic=True) + word(310, 64, 16, CREAM, LAV, "end"))
+out.append(photo_tile("06 Card in hand · photo", x, y, "card-hand.jpg", 300, 0, 1067,
+                      affine((470, 355), (1200, 245), (525, 770), 340, 200, card_face), (PLUM, .8, NIGHT, .15)))
+
+# lobby sign (replaces 08)
+x, y = cell(0, 1)
+lob = (f'<ellipse cx="850" cy="420" rx="230" ry="120" fill="{CREAM}" fill-opacity=".10" filter="{blur(30)}"/>'
+       + f'<g opacity=".92">{mark_flat(790, 300, 120, CREAM, "#5a4a52")}</g>' + word(850, 500, 40, CREAM, LAV))
+out.append(photo_tile("08 Lobby sign · photo", x, y, "lobby.jpg", 400, 0, 900, lob, (PLUM, .7, NIGHT, .2)))
+
+# container (replaces 11)
+x, y = cell(0, 2)
+con = f'<g opacity=".9">{mark_flat(200, 420, 440, "#EFE5F2", "#2a1830")}</g>'
+out.append(photo_tile("11 Container · photo", x, y, "container.jpg", 0, 330, 830, con, (PLUM, .9, NIGHT, .2)))
+
+# phone in hand (replaces 13)
+x, y = cell(2, 2)
+scr = (f'<rect width="400" height="130" rx="10" fill="{NIGHT2}"/><ellipse cx="300" cy="40" rx="140" ry="60" fill="{MAUVE}" fill-opacity=".8" filter="{blur(20)}"/>'
+       + mark3d(150, 20, 90) + word(205, 122, 14))
+out.append(photo_tile("13 Phone in hand · photo", x, y, "phone-hand.jpg", 150, 60, 900,
+                      affine((262, 305), (985, 568), (300, 425), 400, 130, scr, "Screen"), (PLUM, .75, NIGHT, .1)))
+
+# light row: lightbox poster, card stack, app icon
+x, y = lt(0)
+pst = (f'<clipPath id="pstc"><rect x="600" y="790" width="400" height="565"/></clipPath><g clip-path="url(#pstc)"><rect x="600" y="790" width="400" height="565" fill="{NIGHT}"/>'
+       + f'<ellipse cx="800" cy="930" rx="250" ry="210" fill="{MAUVE}" fill-opacity=".9" filter="{blur(50)}"/>'
+       + f'<ellipse cx="820" cy="900" rx="110" ry="90" fill="{LAV}" fill-opacity=".85" filter="{blur(30)}"/>'
+       + mark3d(720, 960, 160) + word(800, 1190, 34) + T(800, 1320, "Build your record", 18, LAV, 400, "middle", SERIF, True) + '</g>'
+       + f'<rect x="600" y="790" width="400" height="565" fill="none" stroke="{CREAM}" stroke-opacity=".25"/>')
+out.append(photo_tile("14 Bus-stop poster · photo", x, y, "lightbox.jpg", 260, 540, 1067, pst, (PLUM, .8, NIGHT, .15)))
+x, y = lt(1)
+c1 = f'<rect width="340" height="200" fill="{PLUM}"/>' + mark_flat(135, 40, 70, CREAM, PLUM) + word(170, 150, 22)
+c2 = (f'<rect width="340" height="200" fill="{PAPER}" fill-opacity=".0"/>' + T(26, 50, "Sne Prasad Alam", 22, PLUM, 700, fam=DISPLAY)
+      + T(26, 74, "Founder &amp; Strategy Director", 13, INK2, 400, fam=SERIF, italic=True) + T(26, 176, "aijobmixer.com", 13, PLUM, 500) + mark3d(266, 22, 54, "Card mark"))
+cards_art = affine((225, 420), (640, 195), (405, 635), 340, 200, c1, "Card back") + affine((620, 595), (1050, 350), (815, 825), 340, 200, c2, "Card front")
+out.append(photo_tile("15 Card stack · photo", x, y, "cards.jpg", 150, 80, 960, cards_art, (CREAM, .5, PLUM, .03)))
+
 H = ly + S
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
        f'<defs>{"".join(defs)}</defs>' + "".join(out) + "</svg>")
