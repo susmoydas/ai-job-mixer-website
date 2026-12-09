@@ -127,3 +127,17 @@ a.xp-card:hover .xp-foot .hgi-stroke{transform:translateX(3px)}
 .ct-h{font:600 22px/1.25 var(--f-display);color:var(--plum);margin:0}
 .ct-side{display:flex;flex-direction:column;gap:12px}
 @media (max-width:900px){.ct-grid{grid-template-columns:1fr}}
+@media (max-width:560px){
+ .xp-grid.four{grid-template-columns:1fr 1fr}
+ .xp-stat{padding:18px!important}
+ .xp-stat b{font-size:30px}
+ .xp-set nav a{white-space:nowrap}
+ .xp-list li{flex-wrap:wrap;padding:16px 18px}
+ .xp-list .t{flex-basis:calc(100% - 60px)}
+ .xp-list .amt{margin-left:56px}
+ .xp-list li .ui-btn{margin-left:auto}
+ .pg-sum{grid-template-columns:1fr 1fr}
+ .pg-sum>div{padding:16px 18px}
+ .pg-board{grid-template-columns:repeat(5,78vw);scroll-snap-type:x mandatory}
+ .pg-col{scroll-snap-align:start}
+}

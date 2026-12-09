@@ -371,3 +371,7 @@ html,body{overflow-x:clip}
 .rail .sidebar .navgroup+.navgroup{margin-top:0!important}
 .rail .sidebar .navgroup li a{min-height:30px!important;height:30px!important}
 .rail .sidebar .navgroup>p{margin:2px auto 0!important}
+
+/* Mobile: long codes and links wrap */
+code{overflow-wrap:anywhere}
+@media (max-width:560px){#sourceBox .src-right{margin-left:0;width:100%}#sourceBox{padding:18px!important}#sourceBox .src-drop{padding:14px 16px}}
