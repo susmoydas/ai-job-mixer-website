@@ -1,7 +1,7 @@
 /* Signed-out by default: app pages need a sign-in first */
 (function(){
   var root=document.currentScript.src.replace(/assets\/js\/auth\.js.*$/,'');
-  var path=location.pathname, pub=/(aijm-combined|landing|sign-in|onboarding|style-guide|pricing|privacy|terms|support|portfolio-public)\.html$|\/$/.test(path);
+  var path=location.pathname, pub=/(landing|sign-in|onboarding|style-guide|pricing|privacy|terms|support|portfolio-public)\.html$|\/$/.test(path);
   var signed=false;try{signed=localStorage.getItem('aijm_signed')==='1'}catch(e){}
   if(!signed&&!pub&&window.top===window)location.replace(root+'pages/sign-in.html');
 })();
@@ -11,10 +11,10 @@
   function ready(f){document.readyState!=='loading'?f():document.addEventListener('DOMContentLoaded',f)}
   ready(function(){
     var bar=document.querySelector('.authbar');if(bar)bar.setAttribute('hidden','');
-    document.querySelectorAll('.av').forEach(function(av){
+    document.querySelectorAll('.av, .topbar .avatar').forEach(function(av){
       av.setAttribute('role','button');av.tabIndex=0;av.setAttribute('aria-haspopup','menu');av.setAttribute('aria-expanded','false');
       var m=document.createElement('div');m.className='acct-menu';m.setAttribute('role','menu');m.hidden=true;
-      m.innerHTML='<a role="menuitem" href="'+root+'home.html">My record</a><a role="menuitem" href="'+root+'pages/profile.html">Profile</a><a role="menuitem" href="'+root+'pages/faq.html">Help</a><hr><button role="menuitem" type="button" data-signout>Sign out</button>';
+      m.innerHTML='<a role="menuitem" href="'+root+"home.html#my-record">My record</a><a role="menuitem" href="'+root+'pages/profile.html">Profile</a><a role="menuitem" href="'+root+'pages/faq.html">Help</a><hr><button role="menuitem" type="button" data-signout>Sign out</button>';
       av.parentNode.insertBefore(m,av.nextSibling);
       function toggle(open){m.hidden=!open;av.setAttribute('aria-expanded',open?'true':'false')}
       av.addEventListener('click',function(e){e.stopPropagation();toggle(m.hidden)});
@@ -130,5 +130,17 @@
     });
   }
   function go(){fix(document.body);var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){fix(document.body)},120)}).observe(document.body,{childList:true,subtree:true,characterData:true})}
+  document.readyState!=='loading'?go():document.addEventListener('DOMContentLoaded',go);
+})();
+
+/* Minimum readable size: text under 13px is lifted to 14px (record art keeps its own sizes) */
+(function(){
+  var SKIP='.vinyl,.lb,.label,.disc,.rec,.platter,.room,.proto-stage,.lvinyl,svg,.tcard-art,.pf-photo,.sleeve,.mini,.qr,[data-keep-size]';
+  function lift(){document.querySelectorAll('body *').forEach(function(e){
+    if(!e.firstChild||e.children.length>3||e.closest(SKIP))return;
+    var has=false;e.childNodes.forEach(function(n){if(n.nodeType===3&&n.textContent.trim())has=true});if(!has)return;
+    var fs=parseFloat(getComputedStyle(e).fontSize);if(fs&&fs<13)e.style.setProperty('font-size','14px','important');
+  })}
+  var t;function go(){lift();new MutationObserver(function(){clearTimeout(t);t=setTimeout(lift,200)}).observe(document.body,{childList:true,subtree:true})}
   document.readyState!=='loading'?go():document.addEventListener('DOMContentLoaded',go);
 })();
