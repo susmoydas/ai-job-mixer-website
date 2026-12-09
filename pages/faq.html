@@ -1326,7 +1326,7 @@ function say(html){var t=document.getElementById('toast');document.getElementByI
   if(addFile)addFile.addEventListener('click',function(){say('Prototype link. In production: <code>upload to your Files library</code>');});
 })();
 </script>
-<script>document.getElementById('faqQ').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('.xp-faq details').forEach(d=>{const m=d.textContent.toLowerCase().includes(q);d.style.display=m?'':'none';if(q&&m)d.open=true})});</script></body></html>
+<script>document.getElementById('faqQ')&&document.getElementById('faqQ').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('.xp-faq details').forEach(d=>{const m=d.textContent.toLowerCase().includes(q);d.style.display=m?'':'none';if(q&&m)d.open=true})});</script></body></html>
 <link rel="stylesheet" href="../assets/css/brand.css">
 <link rel="stylesheet" href="../assets/css/ui.css">
 <script src="../assets/js/auth.js"></script>

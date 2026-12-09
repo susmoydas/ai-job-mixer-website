@@ -1,20 +1,20 @@
 /* Signed-out by default: app pages need a sign-in first */
 (function(){
-  var root=document.currentScript.src.replace(/assets\/auth\.js.*$/,'');
-  var path=location.pathname, pub=/(aijm-combined|sign-in|onboarding|style-guide|pricing|privacy|terms|support|portfolio-public)\.html$|\/$/.test(path);
+  var root=document.currentScript.src.replace(/assets\/js\/auth\.js.*$/,'');
+  var path=location.pathname, pub=/(aijm-combined|landing|sign-in|onboarding|style-guide|pricing|privacy|terms|support|portfolio-public)\.html$|\/$/.test(path);
   var signed=false;try{signed=localStorage.getItem('aijm_signed')==='1'}catch(e){}
   if(!signed&&!pub&&window.top===window)location.replace(root+'pages/sign-in.html');
 })();
 /* Real sign-in state: no prototype toggle. Avatar opens a small account menu with Sign out. */
 (function(){
-  var root=document.currentScript.src.replace(/assets\/auth\.js.*$/,'');
+  var root=document.currentScript.src.replace(/assets\/js\/auth\.js.*$/,'');
   function ready(f){document.readyState!=='loading'?f():document.addEventListener('DOMContentLoaded',f)}
   ready(function(){
     var bar=document.querySelector('.authbar');if(bar)bar.setAttribute('hidden','');
     document.querySelectorAll('.av').forEach(function(av){
       av.setAttribute('role','button');av.tabIndex=0;av.setAttribute('aria-haspopup','menu');av.setAttribute('aria-expanded','false');
       var m=document.createElement('div');m.className='acct-menu';m.setAttribute('role','menu');m.hidden=true;
-      m.innerHTML='<a role="menuitem" href="'+root+'home.html">My record</a><a role="menuitem" href="'+root+'pages/profile.html">Profile</a><a role="menuitem" href="'+root+'pages/support.html">Help</a><hr><button role="menuitem" type="button" data-signout>Sign out</button>';
+      m.innerHTML='<a role="menuitem" href="'+root+'home.html">My record</a><a role="menuitem" href="'+root+'pages/profile.html">Profile</a><a role="menuitem" href="'+root+'pages/faq.html">Help</a><hr><button role="menuitem" type="button" data-signout>Sign out</button>';
       av.parentNode.insertBefore(m,av.nextSibling);
       function toggle(open){m.hidden=!open;av.setAttribute('aria-expanded',open?'true':'false')}
       av.addEventListener('click',function(e){e.stopPropagation();toggle(m.hidden)});
@@ -23,7 +23,7 @@
       document.addEventListener('keydown',function(e){if(e.key==='Escape')toggle(false)});
       m.querySelector('[data-signout]').addEventListener('click',function(){
         try{localStorage.setItem('aijm_signed','0')}catch(e){}
-        location.href=root+'aijm-combined.html';
+        location.href=root+"landing.html";
       });
     });
   });
@@ -77,7 +77,7 @@
 /* App pages: text links that act as actions become real buttons */
 (function(){
   var path=location.pathname;
-  if(/aijm-combined|portfolio-public|sign-in|index\.html$|\/$/.test(path)&&!/home\.html/.test(path))return;
+  if(/landing|aijm-combined|portfolio-public|sign-in|index\.html$|\/$/.test(path)&&!/home\.html/.test(path))return;
   document.documentElement.classList.add('app');
   var SKIP='.sidebar,nav,header,footer,.topbar,.crumb,.crumbs,.breadcrumb,.ptabs,.ui-tabs,.ui-seg,[role=tablist],.pf,.canvas,.livelink,[data-keep-link]';
   function conv(){

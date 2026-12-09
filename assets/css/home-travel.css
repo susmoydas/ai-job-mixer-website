@@ -99,3 +99,10 @@ body.h-host .site-footer .foot-socials{display:flex;gap:10px}
 body.h-host .site-footer .foot-socials a{width:44px;height:44px;border-radius:999px;border:1px solid rgba(206,182,214,.3);display:inline-grid;place-items:center;color:#F7EEDC!important}
 body.h-host .site-footer .foot-socials a:hover{background:#F7EEDC;color:#2D1A30!important}
 body.h-host .site-footer .foot-socials i{font-size:20px!important}
+
+/* Footer: no underlines under icons, larger logo */
+body.h-host .site-footer a{text-decoration:none!important}
+body.h-host .site-footer .foot-socials a{border-bottom:1px solid rgba(206,182,214,.3)!important}
+body.h-host .site-footer .wm-mark{width:64px!important;height:64px!important}
+body.h-host .site-footer .wm-t{font-size:30px!important;color:#F7EEDC}
+body.h-host .site-footer .wm-t em{color:#CEB6D6}
