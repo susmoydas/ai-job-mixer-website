@@ -564,6 +564,22 @@ body.visitor .toast{bottom:76px}
 .tpls{gap:14px!important}
 .tpl .sw{margin:8px 8px 0;border-radius:10px}
 .pbody{padding:24px 24px 48px!important}
+
+/* round 11: panel on ui components */
+.panel .grp{margin-bottom:28px!important}
+.panel .gl{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.panel .gl h3{margin:0;font:600 15px/1.3 var(--f-display)!important}
+.panel .gl small{font:400 12.5px var(--f-ui);color:var(--ink-2)}
+.panel .pills{display:inline-flex!important;flex-wrap:wrap;gap:4px!important;padding:4px;border:1px solid var(--line);border-radius:999px;background:#fff}
+.panel .pills .pill{height:32px!important;padding:0 14px!important;border:0!important;border-radius:999px!important;background:none!important;font:500 13.5px var(--f-ui)!important;color:var(--ink-2)!important}
+.panel .pills .pill[aria-checked="true"],.panel .pills .pill[aria-selected="true"],.panel .pills .pill[aria-pressed="true"]{background:var(--plum)!important;color:var(--cream)!important}
+.panel .fld{display:grid;gap:6px;margin-bottom:14px}
+.panel .fld label{font:500 13px var(--f-ui);color:var(--ink-2)}
+.panel .fld input,.panel .fld textarea,.panel .addrow input{min-height:44px;padding:10px 14px;border-radius:12px!important;border:1px solid var(--line-strong)!important;background:#fff!important;font:400 15px var(--f-ui);color:var(--ink)}
+.panel .fld input:focus,.panel .fld textarea:focus{outline:2px solid var(--lavender);border-color:var(--plum)!important}
+.panel .toggle{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.panel .lvl{border:1px solid var(--line)!important;background:#fff!important;border-radius:16px!important}
+.ptabs button{font:500 13px var(--f-ui)!important}
 /* template names breathe */
 .tpl .meta{padding:12px 14px 14px!important}
 .tpl .meta b{margin-bottom:4px}
@@ -584,8 +600,8 @@ body.visitor .toast{bottom:76px}
     <button class="pill" type="button" role="tab" aria-selected="false" data-pane="preview">Preview</button>
   </div>
   <div class="livelink" title="Your live portfolio"><span class="hgi-stroke hgi-globe-02" aria-hidden="true"></span><span class="u">aijobmixer.com/portfolio/<b id="urlSlug">snealam</b></span><button type="button" class="ic" id="copyLink" aria-label="Copy link"><span class="hgi-stroke hgi-copy-01" aria-hidden="true"></span></button></div>
-  <button class="btn btn-ghost btn-sm hide-m" type="button" id="toVisitor"><span class="hgi-stroke hgi-play" aria-hidden="true"></span>Preview</button>
-  <button class="btn btn-ink btn-sm" type="button" id="publish">Publish</button>
+  <button class="ui-btn ui-btn--secondary ui-btn--sm hide-m" type="button" id="toVisitor"><span class="hgi-stroke hgi-play" aria-hidden="true"></span>Preview</button>
+  <button class="ui-btn ui-btn--primary ui-btn--sm" type="button" id="publish">Publish</button>
 </header>
 
 <div class="st" id="st" data-pane="edit">
@@ -622,7 +638,7 @@ body.visitor .toast{bottom:76px}
           <div class="pills" role="radiogroup" aria-label="Gradient type"><button class="pill" type="button" role="radio" aria-checked="true" data-g="linear">Linear</button><button class="pill" type="button" role="radio" aria-checked="false" data-g="radial">Radial</button></div>
           <div class="fld" id="angleFld"><label for="angle">Angle: <span id="angleV">88°</span></label><input type="range" id="angle" min="0" max="360" value="88"></div>
           <div class="stops" id="stops"></div>
-          <button class="btn btn-ghost btn-sm" type="button" id="addStop" style="margin-top:8px">+ Add colour</button>
+          <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" id="addStop" style="margin-top:8px">+ Add colour</button>
           <div class="gstrip" id="gstrip"></div>
           <p class="note" style="font-family:'JetBrains Mono',monospace;font-size:11.5px" id="gcode"></p>
         </div>
@@ -645,7 +661,7 @@ body.visitor .toast{bottom:76px}
 
     <!-- 03 CONTENT -->
     <div class="pbody" data-tp="2" hidden>
-      <div class="fromrec"><b>Built from your record</b><span>Pulled from CV_2026.pdf, your LinkedIn export and 5 projects. Nothing is added that isn’t in your files.</span><span><button class="btn btn-lav btn-sm" type="button" data-toast="2 new items found in CV_2026.pdf: review them before they appear">Review 2 new items</button></span></div>
+      <div class="fromrec"><b>Built from your record</b><span>Pulled from CV_2026.pdf, your LinkedIn export and 5 projects. Nothing is added that isn’t in your files.</span><span><button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-toast="2 new items found in CV_2026.pdf: review them before they appear">Review 2 new items</button></span></div>
       <div class="grp" style="margin-top:20px"><div class="gl"><h3>The basics</h3></div>
         <div class="fld"><label for="cName">Full name</label><input type="text" id="cName"></div>
         <div class="fld"><label for="cTitle">Professional title</label><input type="text" id="cTitle"></div>
@@ -657,13 +673,13 @@ body.visitor .toast{bottom:76px}
         <ul class="seclist" id="secList"></ul>
         <p class="note">Empty sections stay hidden for visitors. Tap A/B to move a section to the other side.</p></div>
       <div class="grp"><div class="gl"><h3 id="projH">Projects</h3><button class="textbtn" type="button" id="addProj">+ Add</button></div><ul class="items" id="projList"></ul></div>
-      <div class="grp"><div class="gl"><h3 id="skillH">Skills</h3><small id="skillN"></small></div><div class="chipsin" id="skillChips"></div><div class="addrow"><input id="skillIn" placeholder="Add a skill" aria-label="Add a skill"><button class="btn btn-ink btn-sm" type="button" id="skillAdd">Add</button></div></div>
+      <div class="grp"><div class="gl"><h3 id="skillH">Skills</h3><small id="skillN"></small></div><div class="chipsin" id="skillChips"></div><div class="addrow"><input id="skillIn" placeholder="Add a skill" aria-label="Add a skill"><button class="ui-btn ui-btn--primary ui-btn--sm" type="button" id="skillAdd">Add</button></div></div>
       <div class="lvl" style="margin-top:26px"><span class="n">3</span><p><b>Personal touches.</b> What a CV leaves out. Lives on Side B.</p></div>
       <div class="grp">
         <div class="fld"><label for="pQ">The question I keep asking</label><input type="text" id="pQ"></div>
         <div class="fld"><label for="pSong">Now playing</label><input type="text" id="pSong"></div>
-        <div class="fld"><span class="flabel">Off the clock</span><div class="chipsin" id="offChips"></div><div class="addrow"><input id="offIn" placeholder="Painting, climbing, Dutch lessons…" aria-label="Add something you do off the clock"><button class="btn btn-ink btn-sm" type="button" id="offAdd">Add</button></div></div>
-        <div class="fld"><span class="flabel">Ask me about</span><div class="chipsin" id="askChips"></div><div class="addrow"><input id="askIn" placeholder="A topic you love talking about" aria-label="Add a topic"><button class="btn btn-ink btn-sm" type="button" id="askAdd">Add</button></div></div>
+        <div class="fld"><span class="flabel">Off the clock</span><div class="chipsin" id="offChips"></div><div class="addrow"><input id="offIn" placeholder="Painting, climbing, Dutch lessons…" aria-label="Add something you do off the clock"><button class="ui-btn ui-btn--primary ui-btn--sm" type="button" id="offAdd">Add</button></div></div>
+        <div class="fld"><span class="flabel">Ask me about</span><div class="chipsin" id="askChips"></div><div class="addrow"><input id="askIn" placeholder="A topic you love talking about" aria-label="Add a topic"><button class="ui-btn ui-btn--primary ui-btn--sm" type="button" id="askAdd">Add</button></div></div>
         <div class="fld"><label for="pSig">Sign-off</label><input type="text" id="pSig"></div>
       </div>
     </div>
@@ -680,7 +696,7 @@ body.visitor .toast{bottom:76px}
         <div class="drop" style="margin-top:8px" data-toast="You’ve used all 15 photos. Remove one to add another."><span><b>Upload photos</b><br>JPG or PNG, up to 15</span></div></div>
       <div class="grp"><div class="gl"><h3>Videos</h3><small id="vidN"></small></div>
         <ul class="vlist" id="vidList"></ul>
-        <div class="addrow"><input id="vidIn" type="url" placeholder="YouTube, Instagram, TikTok, LinkedIn or Facebook link" aria-label="Video link"><button class="btn btn-ink btn-sm" type="button" id="vidAdd">Add</button></div></div>
+        <div class="addrow"><input id="vidIn" type="url" placeholder="YouTube, Instagram, TikTok, LinkedIn or Facebook link" aria-label="Video link"><button class="ui-btn ui-btn--primary ui-btn--sm" type="button" id="vidAdd">Add</button></div></div>
       <div class="grp"><div class="gl"><h3>Documents</h3><small>0 / 4 · PDF, DOC, DOCX</small></div>
         <div class="drop" data-toast="Upload a CV, case study or reference. Shown as a Press kit on Side B."><span><b>Upload documents</b><br>Shown as your Press kit</span></div></div>
     </div>
@@ -697,8 +713,8 @@ body.visitor .toast{bottom:76px}
         <div class="slug"><span>aijobmixer.com/portfolio/</span><input id="slugIn" value="snealam" aria-label="Portfolio link name"></div></div>
       <div class="grp"><div class="gl"><h3>Your digital card</h3><small>Share in one tap</small></div>
         <div class="qrbox"><div class="qr" id="qrStudio"></div><div><p style="font:700 15px var(--f-display)">Scan, save, done.</p><p class="note">The QR opens your portfolio. The card saves your name, title and link to someone’s phone.</p></div></div>
-        <div class="wact" style="margin-top:10px"><button class="wbtn" type="button" data-act="apple">Apple Wallet</button><button class="wbtn g" type="button" data-act="google">Google Wallet</button><button class="btn btn-ghost" type="button" data-act="vcf">Download contact</button><button class="btn btn-ghost" type="button" data-act="copy">Copy link</button></div>
-        <button class="btn btn-lav" type="button" data-act="wallet" style="width:100%;margin-top:8px">Preview the card</button></div>
+        <div class="wact" style="margin-top:10px"><button class="wbtn" type="button" data-act="apple">Apple Wallet</button><button class="wbtn g" type="button" data-act="google">Google Wallet</button><button class="ui-btn ui-btn--secondary" type="button" data-act="vcf">Download contact</button><button class="ui-btn ui-btn--secondary" type="button" data-act="copy">Copy link</button></div>
+        <button class="ui-btn ui-btn--primary" type="button" data-act="wallet" style="width:100%;margin-top:8px">Preview the card</button></div>
       <div class="grp"><div class="gl"><h3>Share to</h3></div><div class="pills"><button class="pill" type="button" data-act="share" data-to="LinkedIn">LinkedIn</button><button class="pill" type="button" data-act="share" data-to="WhatsApp">WhatsApp</button><button class="pill" type="button" data-act="share" data-to="X">X</button><button class="pill" type="button" data-act="share" data-to="Facebook">Facebook</button><button class="pill" type="button" data-act="share" data-to="email">Email</button></div></div>
       <div class="grp"><div class="gl"><h3>Link preview</h3><small>How it looks when shared</small></div>
         <div style="border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)"><div id="ogArt" style="height:92px"></div><div style="padding:10px 12px"><p style="font:700 14px var(--f-display)" id="ogT"></p><p class="note" style="margin:2px 0 0">aijobmixer.com</p></div></div></div>
