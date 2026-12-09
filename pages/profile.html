@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head>
+<!doctype html><html lang="en"><head><!--aijm-loader--><style id="aijm-boot">html{background:#120a14}html:not(.aijm-loaded) body{visibility:hidden!important}html:not(.aijm-loaded)::after{content:"";position:fixed;inset:0;z-index:2147483647;background:#120a14 url(/assets/logo-mark.svg) center/64px 64px no-repeat;animation:aijmSpin 1.6s linear infinite}html.aijm-loaded::after{content:none}@keyframes aijmSpin{0%{background-size:64px}50%{background-size:70px}100%{background-size:64px}}html.aijm-loaded body{animation:aijmIn .35s ease-out both}@keyframes aijmIn{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){html::after{animation:none}html.aijm-loaded body{animation:none}}</style><script>(function(){var d=document.documentElement,done=false;function show(){if(done)return;done=true;d.classList.add('aijm-loaded')}function check(){if(d.classList.contains('aijm-ready')||!document.querySelector('script[src*="auth.js"]'))show()}window.addEventListener('load',function(){check();setTimeout(show,400)});new MutationObserver(function(){if(d.classList.contains('aijm-ready')&&document.readyState==='complete')show()}).observe(d,{attributes:true,attributeFilter:['class']});setTimeout(show,1500)})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Profile · AI Job Mixer</title>
@@ -1090,6 +1090,20 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
 
 </style>
 <style>
+/* profile header v2: calm cover, avatar overlaps, name sits clearly below */
+.phero .cover{height:176px!important}
+.pid{display:grid!important;grid-template-columns:auto 1fr auto;grid-template-areas:"av . acts" "who who who";align-items:end;column-gap:20px;row-gap:18px;padding:0 32px 24px!important;margin-top:-56px!important}
+.pav{grid-area:av;width:112px!important;height:112px!important;border:5px solid #fff!important}
+.acts{grid-area:acts;padding-bottom:4px!important}
+.who{grid-area:who;padding:0!important;display:flex!important;flex-direction:column;align-items:flex-start;gap:10px}
+.who h1{font:600 30px/1.15 var(--f-display)!important;letter-spacing:-.02em!important}
+.who .meta{margin:0!important;display:flex;align-items:center;gap:10px;color:var(--ink-2);font-size:15px}
+.who .meta .dot{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.5}
+.open{display:inline-flex!important;align-items:center;gap:8px;height:30px;padding:0 12px 0 10px;border-radius:999px;background:rgba(155,190,182,.28);color:#24443c!important;font:600 13.5px/1 var(--f-ui)}
+.open i{width:8px!important;height:8px!important;border-radius:50%;background:#3f8a72!important;box-shadow:0 0 0 3px rgba(63,138,114,.18)!important}
+.ptabs{padding:0 32px!important;border-top:1px solid var(--line)}
+@media (max-width:760px){.pid{grid-template-columns:1fr;grid-template-areas:"av" "who" "acts";padding:0 20px 20px!important}.acts{flex-wrap:wrap}}
+
 /* page-specific rules only */
 .sec{margin-top:30px}
 .head-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-bottom:14px}
@@ -1223,12 +1237,12 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
 
       <main class="page">
         <header class="phero">
-          <div class="cover" aria-hidden="true"><svg viewBox="0 0 1200 220" preserveAspectRatio="xMidYMid slice"><rect width="1200" height="220" fill="#2D1A30"/><circle cx="1010" cy="250" r="190" fill="#120a14"/><g fill="none" stroke="#2D1A30" stroke-width="1.5"><circle cx="1010" cy="250" r="160"/><circle cx="1010" cy="250" r="130"/><circle cx="1010" cy="250" r="100"/></g><circle cx="1010" cy="250" r="58" fill="#CEB6D6"/><circle cx="880" cy="60" r="34" fill="#E1E58A"/><path d="M0 220V150a90 90 0 0 1 90 90" fill="#8D7291"/></svg></div>
+          <div class="cover" aria-hidden="true"><svg viewBox="0 0 1200 200" preserveAspectRatio="xMidYMid slice"><rect width="1200" height="200" fill="#2D1A30"/><g fill="none" stroke="#CEB6D6" stroke-opacity=".10" stroke-width="1"><circle cx="1060" cy="100" r="40"/><circle cx="1060" cy="100" r="54"/><circle cx="1060" cy="100" r="68"/><circle cx="1060" cy="100" r="82"/><circle cx="1060" cy="100" r="96"/><circle cx="1060" cy="100" r="110"/><circle cx="1060" cy="100" r="124"/><circle cx="1060" cy="100" r="138"/><circle cx="1060" cy="100" r="152"/><circle cx="1060" cy="100" r="166"/><circle cx="1060" cy="100" r="180"/><circle cx="1060" cy="100" r="194"/><circle cx="1060" cy="100" r="208"/><circle cx="1060" cy="100" r="222"/><circle cx="1060" cy="100" r="236"/><circle cx="1060" cy="100" r="250"/><circle cx="1060" cy="100" r="264"/><circle cx="1060" cy="100" r="278"/><circle cx="1060" cy="100" r="292"/><circle cx="1060" cy="100" r="306"/><circle cx="1060" cy="100" r="320"/><circle cx="1060" cy="100" r="334"/><circle cx="1060" cy="100" r="348"/><circle cx="1060" cy="100" r="362"/><circle cx="1060" cy="100" r="376"/><circle cx="1060" cy="100" r="390"/><circle cx="1060" cy="100" r="404"/><circle cx="1060" cy="100" r="418"/><circle cx="1060" cy="100" r="432"/><circle cx="1060" cy="100" r="446"/><circle cx="1060" cy="100" r="460"/><circle cx="1060" cy="100" r="474"/><circle cx="1060" cy="100" r="488"/><circle cx="1060" cy="100" r="502"/><circle cx="1060" cy="100" r="516"/><circle cx="1060" cy="100" r="530"/><circle cx="1060" cy="100" r="544"/><circle cx="1060" cy="100" r="558"/><circle cx="1060" cy="100" r="572"/><circle cx="1060" cy="100" r="586"/><circle cx="1060" cy="100" r="600"/><circle cx="1060" cy="100" r="614"/></g><circle cx="1060" cy="100" r="34" fill="#CEB6D6" fill-opacity=".18"/><circle cx="1060" cy="100" r="4" fill="#F7EEDC" fill-opacity=".5"/></svg></div>
           <div class="pid">
             <div class="pav" aria-hidden="true"><span>MV</span></div>
             <div class="who">
               <h1>Mira de Vries</h1>
-              <p>Product strategist · Amsterdam · <span class="open"><i></i>Open to work</span></p>
+              <p class="meta"><span>Product strategist</span><span class="dot" aria-hidden="true"></span><span>Amsterdam</span></p><span class="open"><i aria-hidden="true"></i>Open to work</span>
             </div>
             <div class="acts">
               <a class="ui-btn ui-btn--secondary" href="portfolio-public.html"><span class="hgi-stroke hgi-link-square-02" aria-hidden="true"></span>Public portfolio</a>

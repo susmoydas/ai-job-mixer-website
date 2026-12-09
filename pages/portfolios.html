@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head>
+<!doctype html><html lang="en"><head><!--aijm-loader--><style id="aijm-boot">html{background:#120a14}html:not(.aijm-loaded) body{visibility:hidden!important}html:not(.aijm-loaded)::after{content:"";position:fixed;inset:0;z-index:2147483647;background:#120a14 url(/assets/logo-mark.svg) center/64px 64px no-repeat;animation:aijmSpin 1.6s linear infinite}html.aijm-loaded::after{content:none}@keyframes aijmSpin{0%{background-size:64px}50%{background-size:70px}100%{background-size:64px}}html.aijm-loaded body{animation:aijmIn .35s ease-out both}@keyframes aijmIn{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){html::after{animation:none}html.aijm-loaded body{animation:none}}</style><script>(function(){var d=document.documentElement,done=false;function show(){if(done)return;done=true;d.classList.add('aijm-loaded')}function check(){if(d.classList.contains('aijm-ready')||!document.querySelector('script[src*="auth.js"]'))show()}window.addEventListener('load',function(){check();setTimeout(show,400)});new MutationObserver(function(){if(d.classList.contains('aijm-ready')&&document.readyState==='complete')show()}).observe(d,{attributes:true,attributeFilter:['class']});setTimeout(show,1500)})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Portfolios · AI Job Mixer</title>
@@ -1143,6 +1143,31 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
 main .ui-card{background:#fff!important;border:1px solid var(--line)!important;border-radius:16px!important}
 main .ui-h2{font:600 22px/1.2 var(--f-display)!important;margin:0!important}
 main .head-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+
+/* round 15: portfolio cards — readable cover, nested radii, clear hierarchy */
+.pf-grid{gap:24px!important}
+main .ui-card.pcard{border-radius:20px!important;padding:10px!important;background:#fff!important;transition:border-color .2s!important;transform:none!important}
+main .ui-card.pcard:hover{border-color:var(--line-strong,rgba(45,26,48,.28))!important}
+.pthumb{height:200px!important;border-radius:12px!important;border:0!important;padding:20px!important;isolation:isolate}
+.pthumb-light{box-shadow:inset 0 0 0 1px rgba(45,26,48,.08)!important}
+.pthumb-tag,.pthumb-ex{letter-spacing:0!important;font:600 12px/1 var(--f-ui)!important;padding:7px 11px!important}
+.pthumb-sleeve{max-width:56%!important}
+.pthumb-sleeve strong{font:700 24px/1.05 var(--f-display)!important;letter-spacing:-.025em!important;color:var(--th-ink)!important}
+.pthumb-sleeve span{color:var(--th-ink)!important;opacity:.8}
+.pthumb-rec{width:150px!important;height:150px!important;right:-22px!important;bottom:-38px!important;z-index:1}
+.pthumb-rec i{width:50px!important;height:50px!important;font-size:14px!important}
+.pbody-card{padding:20px 12px 12px!important;gap:16px!important}
+.pmeta{align-items:flex-start!important}
+.pmeta h2,.pmeta h2 a{font:600 20px/1.2 var(--f-display)!important;letter-spacing:-.02em!important;color:var(--ink)!important;background:none!important;border:0!important;padding:0!important;min-height:0!important;display:inline!important}
+.prole{margin-top:6px!important;font-size:14px!important;line-height:1.4}
+.ptheme{padding:7px 11px!important;background:var(--cream)!important}
+.plabel{margin:0 0 -6px;font:500 12.5px/1 var(--f-ui);color:var(--ink-2)}
+.ptracks li{padding:10px 0!important;font-size:14px!important}
+.pacts{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important;padding-top:4px!important}
+.pacts .ui-btn{width:100%;justify-content:center;height:44px!important;font-size:14px!important;gap:8px}
+.pacts .ui-btn--secondary{background:var(--cream)!important;border:1px solid transparent!important;color:var(--plum)!important}
+.pacts .ui-btn--secondary:hover{border-color:var(--plum)!important}
+@media (max-width:520px){.pacts{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="no-side">
@@ -1194,7 +1219,7 @@ main .head-row{display:flex;align-items:baseline;justify-content:space-between;g
 
     <!-- 1 · Sne Prasad Alam (live visitor view at portfolio-public.html) -->
     <article class="ui-card pcard" data-card-theme="Sunset">
-      <a class="pthumb" href="portfolio-public.html" style="--th-bg:linear-gradient(88deg,#2D1A30,#6B5270);--th-ink:#ffffff;--th-acc:#CEB6D6;--th-acc-ink:#2D1A30" aria-label="Open Sne Prasad Alam's public portfolio">
+      <a class="pthumb" href="portfolio-public.html" style="--th-bg:#2D1A30;--th-ink:#ffffff;--th-acc:#CEB6D6;--th-acc-ink:#2D1A30" aria-label="Open Sne Prasad Alam's public portfolio">
         <div class="pthumb-top">
           <span class="pthumb-tag">Featured · Live demo</span>
           <span class="pthumb-ex">Example</span>
@@ -1208,19 +1233,19 @@ main .head-row{display:flex;align-items:baseline;justify-content:space-between;g
       <div class="pbody-card">
         <div class="pmeta">
           <div>
-            <h2><a href="portfolio-public.html">Sne Prasad Alam</a></h2>
+            <h2 data-keep-link><a href="portfolio-public.html">Sne Prasad Alam</a></h2>
             <p class="prole">Founder &amp; Strategy Director · Amsterdam</p>
           </div>
           <span class="ptheme" style="--sw:#CEB6D6"><i></i>Dusk</span>
         </div>
-        <ol class="ptracks">
+        <p class="plabel">Featured tracks</p><ol class="ptracks">
           <li><b>01</b><span>Bånded, Civic Safety Platform</span></li>
           <li><b>02</b><span>METACITIES Digital Twins</span></li>
           <li><b>03</b><span>AI Job Mixer</span></li>
         </ol>
         <div class="pacts">
           <button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-start="sunset">Start yours from this one</button>
-          <a class="ui-btn ui-btn--secondary ui-btn--sm" href="portfolio-public.html">View portfolio <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></a>
+          <a class="ui-btn ui-btn--secondary ui-btn--sm" href="portfolio-public.html"><span class="hgi-stroke hgi-view" aria-hidden="true"></span>View portfolio</a>
         </div>
       </div>
     </article>
@@ -1246,14 +1271,14 @@ main .head-row{display:flex;align-items:baseline;justify-content:space-between;g
           </div>
           <span class="ptheme" style="--sw:#CEB6D6"><i></i>Studio</span>
         </div>
-        <ol class="ptracks">
+        <p class="plabel">Featured tracks</p><ol class="ptracks">
           <li><b>01</b><span>Ops Toolkit discovery sprint</span></li>
           <li><b>02</b><span>Rota shift-swap redesign</span></li>
           <li><b>03</b><span>Civic services blueprint</span></li>
         </ol>
         <div class="pacts">
           <button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-start="studio">Start yours from this one</button>
-          <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-preview="/portfolio/miradevries">Preview</button>
+          <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-preview="/portfolio/miradevries"><span class="hgi-stroke hgi-view" aria-hidden="true"></span>Preview</button>
         </div>
       </div>
     </article>
@@ -1279,14 +1304,14 @@ main .head-row{display:flex;align-items:baseline;justify-content:space-between;g
           </div>
           <span class="ptheme" style="--sw:#7CF29C"><i></i>Terminal</span>
         </div>
-        <ol class="ptracks">
+        <p class="plabel">Featured tracks</p><ol class="ptracks">
           <li><b>01</b><span>Event queue at 40k msgs/sec</span></li>
           <li><b>02</b><span>Zero-downtime Postgres migration</span></li>
           <li><b>03</b><span>pg-trace open-source CLI</span></li>
         </ol>
         <div class="pacts">
           <button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-start="terminal">Start yours from this one</button>
-          <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-preview="/portfolio/tariq">Preview</button>
+          <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-preview="/portfolio/tariq"><span class="hgi-stroke hgi-view" aria-hidden="true"></span>Preview</button>
         </div>
       </div>
     </article>
@@ -1312,14 +1337,14 @@ main .head-row{display:flex;align-items:baseline;justify-content:space-between;g
           </div>
           <span class="ptheme" style="--sw:#FF5B3A"><i></i>Gallery</span>
         </div>
-        <ol class="ptracks">
+        <p class="plabel">Featured tracks</p><ol class="ptracks">
           <li><b>01</b><span>Nordic Book Fair visual identity</span></li>
           <li><b>02</b><span>Klang audio magazine</span></li>
           <li><b>03</b><span>Wayfinding for Kulturhuset</span></li>
         </ol>
         <div class="pacts">
           <button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-start="gallery">Start yours from this one</button>
-          <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-preview="/portfolio/noor">Preview</button>
+          <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-preview="/portfolio/noor"><span class="hgi-stroke hgi-view" aria-hidden="true"></span>Preview</button>
         </div>
       </div>
     </article>
@@ -1345,14 +1370,14 @@ main .head-row{display:flex;align-items:baseline;justify-content:space-between;g
           </div>
           <span class="ptheme" style="--sw:#8FD1C4"><i></i>Clinic</span>
         </div>
-        <ol class="ptracks">
+        <p class="plabel">Featured tracks</p><ol class="ptracks">
           <li><b>01</b><span>Post-operative knee recovery protocol</span></li>
           <li><b>02</b><span>BIG-register &amp; manual therapy cert</span></li>
           <li><b>03</b><span>Community fall-prevention clinics</span></li>
         </ol>
         <div class="pacts">
           <button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-start="clinic">Start yours from this one</button>
-          <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-preview="/portfolio/hannah">Preview</button>
+          <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-preview="/portfolio/hannah"><span class="hgi-stroke hgi-view" aria-hidden="true"></span>Preview</button>
         </div>
       </div>
     </article>
@@ -1378,14 +1403,14 @@ main .head-row{display:flex;align-items:baseline;justify-content:space-between;g
           </div>
           <span class="ptheme" style="--sw:#D98C3F"><i></i>Workshop</span>
         </div>
-        <ol class="ptracks">
+        <p class="plabel">Featured tracks</p><ol class="ptracks">
           <li><b>01</b><span>Ash library shelving, canal house</span></li>
           <li><b>02</b><span>Acoustic oak panelling, civic hall</span></li>
           <li><b>03</b><span>Apprentice bench programme</span></li>
         </ol>
         <div class="pacts">
           <button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-start="workshop">Start yours from this one</button>
-          <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-preview="/portfolio/bram">Preview</button>
+          <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-preview="/portfolio/bram"><span class="hgi-stroke hgi-view" aria-hidden="true"></span>Preview</button>
         </div>
       </div>
     </article>
@@ -1411,14 +1436,14 @@ main .head-row{display:flex;align-items:baseline;justify-content:space-between;g
           </div>
           <span class="ptheme" style="--sw:#E4C46B"><i></i>Darkroom</span>
         </div>
-        <ol class="ptracks">
+        <p class="plabel">Featured tracks</p><ol class="ptracks">
           <li><b>01</b><span>Night Ferry — North Sea workers</span></li>
           <li><b>02</b><span>Portraits for Zeit Magazin</span></li>
           <li><b>03</b><span>16mm short: Winter Garden</span></li>
         </ol>
         <div class="pacts">
           <button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-start="darkroom">Start yours from this one</button>
-          <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-preview="/portfolio/elena">Preview</button>
+          <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-preview="/portfolio/elena"><span class="hgi-stroke hgi-view" aria-hidden="true"></span>Preview</button>
         </div>
       </div>
     </article>
@@ -1444,14 +1469,14 @@ main .head-row{display:flex;align-items:baseline;justify-content:space-between;g
           </div>
           <span class="ptheme" style="--sw:#F2C94C"><i></i>Classroom</span>
         </div>
-        <ol class="ptracks">
+        <p class="plabel">Featured tracks</p><ol class="ptracks">
           <li><b>01</b><span>Year 9 numeracy catch-up studio</span></li>
           <li><b>02</b><span>Mentoring 12 student teachers</span></li>
           <li><b>03</b><span>Open worksheet library</span></li>
         </ol>
         <div class="pacts">
           <button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-start="classroom">Start yours from this one</button>
-          <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-preview="/portfolio/samira">Preview</button>
+          <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-preview="/portfolio/samira"><span class="hgi-stroke hgi-view" aria-hidden="true"></span>Preview</button>
         </div>
       </div>
     </article>

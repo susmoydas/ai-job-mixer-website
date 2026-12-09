@@ -33,9 +33,9 @@
   function clean(root){
     (root.querySelectorAll?root:document).querySelectorAll('*').forEach(function(e){
       var cs=getComputedStyle(e);
-      if(cs.backgroundImage.indexOf('linear-gradient')===0&&!e.closest('[data-keep-gradient]'))e.style.setProperty('background-image','none','important');
+      if(cs.backgroundImage.indexOf('linear-gradient')===0&&!e.closest('[data-keep-gradient],.room'))e.style.setProperty('background-image','none','important');
       var bi=cs.backgroundImage;
-      if(bi.indexOf('radial-gradient')===0&&bi.indexOf('repeating')<0&&!e.closest('[data-keep-gradient],.vinyl,.lb,.label,.disc,.rec,.platter')){
+      if(bi.indexOf('radial-gradient')===0&&bi.indexOf('repeating')<0&&!e.closest('[data-keep-gradient],.vinyl,.lb,.label,.disc,.rec,.platter,.room')){
         var ms=bi.match(/rgba?\([^)]*\)/g)||[],c=ms.length?ms[ms.length-1]:'',a=/rgba/.test(c)?parseFloat(c.split(',')[3]):1;
         e.style.setProperty('background-image','none','important');
         if(a>=.5&&(cs.backgroundColor==='rgba(0, 0, 0, 0)'))e.style.setProperty('background-color',c,'important');
@@ -109,5 +109,26 @@
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.06});
     els.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight)return;el.classList.add('aijm-rv');io.observe(el)});
   }
+  document.readyState!=='loading'?go():document.addEventListener('DOMContentLoaded',go);
+})();
+
+/* One arrow family: any text arrow left in the UI becomes the matching Hugeicon */
+(function(){
+  var MAP={'→':'hgi-arrow-right-01','›':'hgi-arrow-right-01','←':'hgi-arrow-left-01','‹':'hgi-arrow-left-01','↗':'hgi-arrow-up-right-01'};
+  var RE=/[→›←‹↗]/;
+  function fix(root){
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+      if(!RE.test(n.nodeValue))return 2;var p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA|INPUT|TITLE|text|textPath|tspan)$/i.test(p.nodeName)||p.isContentEditable)return 2;return 1}});
+    var list=[];while(w.nextNode())list.push(w.currentNode);
+    list.forEach(function(n){
+      var frag=document.createDocumentFragment();
+      n.nodeValue.split(/([→›←‹↗])/).forEach(function(part){
+        if(MAP[part]){var s=document.createElement('span');s.className='hgi-stroke '+MAP[part]+' aijm-arr';s.setAttribute('aria-hidden','true');frag.appendChild(s)}
+        else if(part)frag.appendChild(document.createTextNode(part));
+      });
+      n.parentNode.replaceChild(frag,n);
+    });
+  }
+  function go(){fix(document.body);var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){fix(document.body)},120)}).observe(document.body,{childList:true,subtree:true,characterData:true})}
   document.readyState!=='loading'?go():document.addEventListener('DOMContentLoaded',go);
 })();

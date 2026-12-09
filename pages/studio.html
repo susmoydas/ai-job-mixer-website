@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Portfolio Studio · AI Job Mixer</title><link rel="stylesheet" href="../assets/tokens.css"><link rel="stylesheet" href="https://cdn.hugeicons.com/font/hgi-stroke-rounded.css">
+<!doctype html><html lang="en"><head><!--aijm-loader--><style id="aijm-boot">html{background:#120a14}html:not(.aijm-loaded) body{visibility:hidden!important}html:not(.aijm-loaded)::after{content:"";position:fixed;inset:0;z-index:2147483647;background:#120a14 url(/assets/logo-mark.svg) center/64px 64px no-repeat;animation:aijmSpin 1.6s linear infinite}html.aijm-loaded::after{content:none}@keyframes aijmSpin{0%{background-size:64px}50%{background-size:70px}100%{background-size:64px}}html.aijm-loaded body{animation:aijmIn .35s ease-out both}@keyframes aijmIn{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){html::after{animation:none}html.aijm-loaded body{animation:none}}</style><script>(function(){var d=document.documentElement,done=false;function show(){if(done)return;done=true;d.classList.add('aijm-loaded')}function check(){if(d.classList.contains('aijm-ready')||!document.querySelector('script[src*="auth.js"]'))show()}window.addEventListener('load',function(){check();setTimeout(show,400)});new MutationObserver(function(){if(d.classList.contains('aijm-ready')&&document.readyState==='complete')show()}).observe(d,{attributes:true,attributeFilter:['class']});setTimeout(show,1500)})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Portfolio Studio · AI Job Mixer</title><link rel="stylesheet" href="../assets/tokens.css"><link rel="stylesheet" href="https://cdn.hugeicons.com/font/hgi-stroke-rounded.css">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -921,7 +921,7 @@ function renderSec(s) {
         <div class="tile"><span class="tt">Off the clock</span><h3>${esc(D.off[0] || 'Add a hobby')}</h3><div class="chips">${D.off.slice(1).map(x => `<span>${esc(x)}</span>`).join('')}</div>${/paint/i.test(D.off[0] || '') ? '<span class="painting" aria-hidden="true"></span>' : ''}</div>
         <div class="tile wide"><span class="tt">Ask me about</span><div class="chips">${D.ask.map(x => `<span>${esc(x)}</span>`).join('')}</div></div></div></section>`;
     case 'photos': return `<section class="sec" ${id}>${secHead(s, `${D.photos.length} photos`)}<div class="wall">${D.photos.map((p, i) => `<button class="pol" type="button" data-act="photo" data-i="${i}" style="--r:${[-2.5, 1.5, -1, 2.2, -1.8, 1, -.5, 2][i % 8]}deg"><span class="img" style="display:block;aspect-ratio:${[1.33, .8, 1.2, 1, .75, 1.4][i % 6]};background:${ART[p[1]]}"><span class="ph">${CAM}</span></span><span class="cap">${esc(p[0])}</span></button>`).join('')}</div></section>`;
-    case 'videos': return `<section class="sec" ${id}>${secHead(s, 'Swipe →')}<div class="reels">${D.videos.map((v, i) => `<button class="reel" type="button" data-act="video" data-i="${i}" style="background:${ART[(i * 3 + 1) % 8]}"><span class="plat">${v[0]}</span><span class="play">${PLAY}</span><span class="rt">${esc(v[2])}</span></button>`).join('')}</div></section>`;
+    case 'videos': return `<section class="sec" ${id}>${secHead(s, 'Swipe')}<div class="reels">${D.videos.map((v, i) => `<button class="reel" type="button" data-act="video" data-i="${i}" style="background:${ART[(i * 3 + 1) % 8]}"><span class="plat">${v[0]}</span><span class="play">${PLAY}</span><span class="rt">${esc(v[2])}</span></button>`).join('')}</div></section>`;
     default: return '';
   }
 }
@@ -1227,5 +1227,20 @@ if (location.hash === '#visitor') visitor(true);
 .gl h3{margin:0!important;font:600 15px/1.3 var(--f-display)!important;white-space:nowrap}
 .gl small{display:block;margin-top:2px;font:400 13px/1.4 var(--f-ui)!important;color:var(--ink-2);text-align:left!important}
 @media (prefers-reduced-motion:reduce){.pbody{animation:none}}
+
+/* round 15: the panel breathes */
+.st{grid-template-columns:72px 400px minmax(0,1fr)!important}
+.st>.panel>.pbody{padding:32px 32px 64px!important}
+.pbody>.grp{margin:0 0 40px!important;padding:0!important}
+.pbody>.grp + .grp{padding-top:36px!important;border-top:1px solid var(--line)}
+.panel .gl{display:block!important;margin-bottom:18px!important}
+.panel .gl h3{font:600 18px/1.25 var(--f-display)!important;letter-spacing:-.015em!important}
+.panel .gl small{display:block;margin-top:6px;font:400 13.5px/1.45 var(--f-ui)!important}
+.pbody .ph-title,.pbody>h2,.pbody>.ptitle{margin-bottom:28px!important}
+.cats{gap:12px!important}
+.cat{min-height:80px!important;padding:16px!important;border-radius:14px!important;grid-template-columns:1fr!important;gap:12px!important;align-content:space-between}
+.cat b{font-size:14.5px!important;line-height:1.3!important}
+.tpls{gap:16px!important}
+.tpl{border-radius:16px!important}
 </style>
 <script src="../assets/auth.js"></script>

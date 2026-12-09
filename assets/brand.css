@@ -65,7 +65,7 @@ a.pthumb{color:var(--th-ink,var(--cream))!important}
 
 /* ===== Round 5: flat, calm, human ===== */
 /* no shadows anywhere */
-*,*::before,*::after{box-shadow:none!important;text-shadow:none!important}
+:where(*:not(.room, .room *)),:where(*:not(.room, .room *))::before,:where(*:not(.room, .room *))::after{box-shadow:none!important;text-shadow:none!important}
 .swatch[aria-checked="true"],.pal[aria-checked="true"]{outline:2px solid var(--ink,#2D1A30)!important;outline-offset:2px}
 :focus-visible{outline:2px solid var(--lavender)!important;outline-offset:3px}
 /* sentence case, not shouty caps */
@@ -201,3 +201,24 @@ html .hero-ctas a.link,html .close-ctas a.link,html .hero-ctas a.link.ui-btn,htm
 html .hero-ctas a.link:hover,html .close-ctas a.link:hover{background:rgba(247,238,220,.1)!important;border-color:var(--cream,#F7EEDC)!important}
 html .hero-ctas a.link *,html .close-ctas a.link *{color:inherit!important}
 .on-dark .ui-btn--secondary,.on-dark .ui-btn--quiet,.home-view .hero .ui-btn--secondary,.home-view .close .ui-btn--secondary{color:var(--cream)!important;border-color:rgba(247,238,220,.55)!important}
+/* arrows: one size, aligned with the text */
+.aijm-arr,[class*="hgi-arrow-"]{display:inline-block;font-size:1.05em;line-height:1;vertical-align:-.14em;margin:0 .15em}
+button [class*="hgi-arrow-"],a [class*="hgi-arrow-"]{margin:0}
+/* ===== Room restore: the original listening room — real wood, lit wall, depth ===== */
+html .ws .room{box-shadow:0 60px 120px -60px rgba(0,0,0,.9)!important;background:radial-gradient(40% 50% at 30% 18%,rgba(247,226,180,.16),transparent 70%),repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 2px,transparent 2px 46px),linear-gradient(180deg,#3a2341 0%,#2f1c35 62%,#2a1830 74%)!important}
+html .ws .floor{background:repeating-linear-gradient(90deg,#4a3127 0 9cqw,#43291f 9cqw 9.2cqw),linear-gradient(#4a3127,#3a2219)!important;box-shadow:inset 0 2cqw 3cqw -1cqw rgba(0,0,0,.55)!important}
+html .ws .floor::after{display:block!important;content:""!important}
+html .ws .lamp::after{box-shadow:0 2cqw 8cqw 2cqw rgba(247,226,180,.25)!important}
+/* one wood: the cabinet matches the floor family, slatted doors */
+html .ws .cabinet{background:linear-gradient(180deg,#5a3a2c,#3f271c)!important;border-top:0!important;box-shadow:0 2cqw 3cqw -1cqw rgba(0,0,0,.6)!important}
+html .ws .cabinet::before,html .ws .cabinet::after{background:repeating-linear-gradient(90deg,#3a2419 0 .5cqw,#4a2f22 .5cqw 1cqw)!important}
+/* turntable deck: warm cream plinth with a little depth */
+html .ws .player{background:none!important;border:0!important}
+html .ws .plinth{background:linear-gradient(180deg,#efe4cf,#d5c5a6)!important;box-shadow:0 1.2cqw 2cqw -1cqw rgba(0,0,0,.7),inset 0 -.4cqw 0 rgba(0,0,0,.12)!important}
+html .ws .platter{background:#2a2a2a!important;box-shadow:inset 0 0 0 .3cqw #1a1a1a!important}
+/* records: proper labels with a spindle hole, no stray white shapes */
+html .ws .vinyl .disc{box-shadow:inset 0 0 0 1px #050405,0 10px 24px -8px rgba(0,0,0,.6)!important}
+html .ws .vinyl .lb{background:radial-gradient(circle at 40% 34%,#a78fab,#8D7291 55%,#765d7b)!important}
+html .ws .platter .lb{background:radial-gradient(circle at 40% 34%,#f0f3b5,#E1E58A 55%,#bfc35f)!important}
+html .ws .platter .lb::before{content:none!important}
+html .ws .vinyl .lb::after,html .ws .platter .lb::after{content:""!important;position:static!important;margin:0!important;width:12%!important;height:12%!important;border-radius:50%!important;background:#e9e4ea!important}
