@@ -29,3 +29,38 @@ body.h-host .record-slot.h-slot{position:absolute;pointer-events:none}
 body.h-host .hs-rec .vinyl,body.h-host .s-close .vinyl[data-vinyl]{visibility:hidden}
 body.h-host .proto-stage{opacity:0;transition:none}
 @media (prefers-reduced-motion:reduce){body.h-host .proto-stage{display:none}}
+
+/* Ten tabs record, same as the landing page */
+#tabs .lvinyl{position:relative;width:var(--size);height:var(--size);border-radius:50%;transform-style:preserve-3d}
+#tabs .lvinyl .face{position:absolute;inset:0;border-radius:50%;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+#tabs .lvinyl .face.b{transform:rotateY(180deg)}
+#tabs .lvinyl .disc{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle closest-side,#131114 0,#131114 1.1px,#221f23 1.7px,#0e0d0f 2.5px);box-shadow:inset 0 0 0 1px #050405,inset 0 0 0 6px #17151a,inset 0 0 0 7px #070607,0 60px 120px -30px rgba(0,0,0,.8)}
+#tabs .lvinyl .disc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#tabs .lvinyl .ring{fill:none;stroke-width:.55;stroke-dasharray:1 1;stroke-dashoffset:1;stroke-linecap:round}
+#tabs .lvinyl .band{fill:none;stroke:rgba(0,0,0,.7);stroke-width:.6}
+#tabs .lvinyl .lbl{position:absolute;inset:33%;border-radius:50%;background:radial-gradient(circle at 40% 34%,color-mix(in srgb,var(--label) 70%,#fff),var(--label) 52%,color-mix(in srgb,var(--label) 78%,#000));transition:background .35s ease}
+#tabs .lvinyl .lbl svg{position:absolute;inset:0;width:100%;height:100%}
+#tabs .lvinyl .lbl text{fill:var(--label-ink);font-family:var(--f-ui);transition:fill .35s}
+#tabs .lvinyl .lbl .t{font-size:8.6px;letter-spacing:3.4px;font-weight:500}
+#tabs .lvinyl .lbl .s{font:700 17px var(--f-display);text-anchor:middle}
+#tabs .lvinyl .spin{position:absolute;left:50%;top:50%;width:7%;height:7%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 34% 30%,#f2eef3,#8a848d 38%,#2a272c 70%,#0b0a0c)}
+#tabs .lvinyl .sheen{pointer-events:none;mix-blend-mode:screen;background:conic-gradient(from 200deg,transparent 0deg,rgba(255,255,255,.2) 24deg,transparent 54deg,transparent 178deg,rgba(255,255,255,.12) 206deg,transparent 238deg);-webkit-mask:radial-gradient(circle closest-side,transparent 34.5%,#000 35.5% 97.5%,transparent 98.5%);mask:radial-gradient(circle closest-side,transparent 34.5%,#000 35.5% 97.5%,transparent 98.5%)}
+#tabs .lvinyl .rot,#tabs .lvinyl .sheen{position:absolute;inset:0;border-radius:50%}
+#tabs .lvinyl{position:relative;width:var(--size);height:var(--size)}
+
+/* Footer, same as the landing page */
+body.h-host .site-footer{background:var(--plum);color:var(--cream);padding-block:56px calc(96px + env(safe-area-inset-bottom, 0px))}
+body.h-host .foot-grid{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));gap:32px}
+body.h-host .foot-brand-desc{margin-top:14px;max-width:32ch;color:rgba(247,238,220,.7);font-size:15px}
+body.h-host .foot-grid h4{margin:0 0 10px;font:500 12px/1.3 var(--f-ui);letter-spacing:.2em;text-transform:uppercase;color:var(--lavender)}
+body.h-host .foot-grid ul{list-style:none;margin:0;padding:0}
+body.h-host .foot-grid .foot-link-btn,body.h-host .foot-grid a{display:inline-flex;min-height:36px;align-items:center;text-decoration:none;color:rgba(247,238,220,.82);font-size:15px;background:none;border:0;padding:0;cursor:pointer}
+body.h-host .foot-grid .foot-link-btn:hover,body.h-host .foot-grid a:hover{color:var(--cream);text-decoration:underline}
+body.h-host .foot-note{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule-dark);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 24px;font-size:13px;color:rgba(247,238,220,.6)}
+body.h-host .foot-sponsors{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+body.h-host .foot-powered-link{color:var(--lavender);font-weight:500;text-decoration:none}
+body.h-host .foot-powered-link:hover{color:var(--cream);text-decoration:underline}
+body.h-host .foot-sponsor-badge{display:inline-flex;align-items:center;gap:8px}
+body.h-host .foot-sponsor-badge img{height:24px;width:auto;object-fit:contain;background:rgba(247,238,220,.92);padding:3px 8px;border-radius:6px}
+@media (max-width:900px){body.h-host .about-grid,body.h-host .closing .next-grid,body.h-host .side-grid{grid-template-columns:minmax(0,1fr);gap:24px}body.h-host .ch-03 .pin,body.h-host .ch-04 .pin{padding-block:72px 64px}body.h-host .slot-2,body.h-host .slot-3{width:min(50vw,300px);justify-self:end;margin-left:auto;margin-top:20px}body.h-host .slot-4{width:min(50vw,280px);justify-self:end;margin-left:auto}body.h-host .slot-5{width:min(44vw,240px);justify-self:end;margin-left:auto}body.h-host .pills[role=tablist]{flex-wrap:nowrap;overflow-x:auto;padding:4px 2px 10px;margin-inline:-2px;scroll-snap-type:x proximity}body.h-host .pills[role=tablist] .pill{scroll-snap-align:start}body.h-host .search{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}body.h-host .search .chk{grid-column:1/2}body.h-host .pillars{grid-template-columns:minmax(0,1fr)}body.h-host .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+body.h-host .site-footer{background:var(--night,#120a14);color:var(--cream,#F7EEDC)}

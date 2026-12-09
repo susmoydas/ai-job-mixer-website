@@ -321,3 +321,14 @@ body:has(.sidebar:not([hidden])) .nav .wm{visibility:hidden}
 .rail .sidebar .navgroup>p{margin:8px auto 6px!important}
 .rail .sidebar nav[aria-label="Account and support"]{margin-top:12px!important;padding-top:12px!important}
 .rail .sidebar .side-foot{margin-top:8px!important}
+
+/* Collapsed rail: logo, then the arrow, then the menu — stacked, never on top of each other */
+.rail .sidebar .side-top{display:flex!important;flex-direction:column!important;align-items:center!important;height:auto!important;min-height:0!important;gap:12px!important;flex-shrink:0!important;padding:4px 0 10px!important;margin:0!important}
+.rail .sidebar .side-top .collapse{position:static!important;margin:0!important;transform:none!important}
+.rail .sidebar .side-top+*{margin-top:6px!important}
+/* Logo a bit larger */
+.sidebar .wm-mark{width:38px!important;height:38px!important}
+.rail .sidebar .wm-mark{width:40px!important;height:40px!important}
+
+/* One background for every app page (Find jobs, Progress, Overview…): brand cream, cards on paper */
+html.app body,html.app .content{background:#F7EEDC!important}

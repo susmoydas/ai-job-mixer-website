@@ -141,3 +141,46 @@ a.xp-card:hover .xp-foot .hgi-stroke{transform:translateX(3px)}
  .pg-board{grid-template-columns:repeat(5,78vw);scroll-snap-type:x mandatory}
  .pg-col{scroll-snap-align:start}
 }
+
+/* ===== Brand pass: Quick overview + Progress (palette, pill actions, nothing stretches) ===== */
+.xp-grid,.pg-board,.pg-sum{align-items:start!important}
+.xp-card,.pg-col,.pg-job{height:auto!important;min-height:0!important}
+/* Summary strip = the record banner: plum, cream numbers, lavender labels */
+.xp-grid.four{gap:0!important;background:#2D1A30;border-radius:24px;overflow:hidden;border:0}
+.xp-grid.four .xp-stat{background:transparent!important;border:0!important;border-right:1px solid rgba(206,182,214,.18)!important;border-radius:0!important;padding:24px 26px!important}
+.xp-grid.four .xp-stat:last-child{border-right:0!important}
+.xp-grid.four .xp-stat b{color:#F7EEDC!important;font:700 40px/1 "Inter Tight",sans-serif!important}
+.xp-grid.four .xp-stat span{color:#CEB6D6!important}
+.pg-sum{background:#2D1A30!important;border:0!important;border-radius:24px!important;overflow:hidden}
+.pg-sum>div{background:transparent!important;border-color:rgba(206,182,214,.18)!important}
+.pg-sum b{color:#F7EEDC!important;font:700 40px/1 "Inter Tight",sans-serif!important}
+.pg-sum span{color:#CEB6D6!important}
+.pg-sum .hi{background:#E1E58A!important}
+.pg-sum .hi b,.pg-sum .hi span{color:#2D1A30!important}
+/* Tool cards: paper, side colour on top, pill Open */
+.xp-card:not(.xp-stat){background:#FFFAF0!important;border:1px solid #E8DCCB!important;border-top:4px solid #CEB6D6!important;border-radius:20px!important;display:flex!important;flex-direction:column;gap:8px}
+.xp-card[href*="profile"],.xp-card[href*="linkedin"],.xp-card[href*="studio"]{border-top-color:#9BBEB6!important}
+.xp-card[href*="courses"],.xp-card[href*="news"]{border-top-color:#E1E58A!important}
+.xp-ic{background:#2D1A30!important;color:#F7EEDC!important}
+.xp-foot,.pg-act{display:inline-flex!important;align-items:center;gap:6px;align-self:flex-start;background:#2D1A30!important;color:#F7EEDC!important;border-radius:999px!important;padding:8px 14px!important;font:600 13px/1 Inter,sans-serif!important;text-decoration:none!important;margin-top:auto}
+.pg-sum .hi .pg-act{background:#2D1A30!important;color:#E1E58A!important}
+/* Board: cream columns, coloured stage dots, white jobs */
+.pg-board{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))!important;gap:14px!important}
+.pg-col{background:#F7EEDC!important;border:0!important;border-radius:20px!important;padding:12px!important;display:flex;flex-direction:column;gap:10px}
+.pg-col header .pg-ic{background:#CEB6D6!important;color:#2D1A30!important;border-radius:999px}
+.pg-col[aria-label="Tailored"] header .pg-ic{background:#9BBEB6!important}
+.pg-col[aria-label="Applied"] header .pg-ic{background:#E1E58A!important}
+.pg-col[aria-label="Interview"] header .pg-ic{background:#2D1A30!important;color:#F7EEDC!important}
+.pg-col[aria-label="Offer"] header .pg-ic{background:#8D7291!important;color:#F7EEDC!important}
+.pg-job{background:#FFFAF0!important;border:1px solid #E8DCCB!important;border-radius:16px!important;box-shadow:none!important}
+.pg-row{display:flex!important;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+@media (max-width:720px){
+  .xp-grid.four{grid-template-columns:1fr 1fr!important}
+  .xp-grid.four .xp-stat:nth-child(2n){border-right:0!important}
+  .pg-sum{grid-template-columns:1fr 1fr!important}
+  .pg-board{grid-template-columns:1fr!important}
+  .xp-head{flex-direction:column;align-items:flex-start!important;gap:12px}
+}
+/* Nothing stretches: media keep their shape */
+.page img,.page svg{max-width:100%;height:auto}
+.page img{object-fit:cover}
