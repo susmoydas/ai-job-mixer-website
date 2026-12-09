@@ -565,6 +565,26 @@ body.visitor .toast{bottom:76px}
 .tpl .sw{margin:8px 8px 0;border-radius:10px}
 .pbody{padding:24px 24px 48px!important}
 
+
+/* round 12: Framer-like studio — icon rail + titled panes */
+.st{grid-template-columns:72px 340px minmax(0,1fr)!important}
+.panel{display:contents!important}
+.ptabs{grid-column:1;grid-row:1;position:static!important;display:flex!important;flex-direction:column;gap:6px;padding:12px 8px;border-bottom:0!important;border-right:1px solid var(--line);background:var(--cream)}
+.ptabs button{flex-direction:column;gap:4px;height:60px;padding:0!important;border:0!important;border-radius:12px!important;color:var(--ink-2)!important}
+.ptabs button .hgi-stroke{font-size:22px}
+.ptabs button em{font:500 11.5px var(--f-ui);font-style:normal}
+.ptabs button:hover{background:var(--sand)!important}
+.ptabs button[aria-selected="true"]{background:var(--plum)!important;color:var(--cream)!important}
+.st>.panel>.pbody{grid-column:2;grid-row:1;overflow:auto;border-right:1px solid var(--line);background:var(--cream)}
+.st>.canvas,.st>main,.st>.stage{grid-column:3;grid-row:1}
+.phead{margin:0 0 24px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.phead h2{margin:0;font:600 22px/1.2 var(--f-display);letter-spacing:-.015em}
+.phead p{margin:4px 0 0;font:400 14px var(--f-ui);color:var(--ink-2)}
+/* Work/Person switch never wraps */
+.flip button{min-width:210px;flex:0 0 auto}
+.flip .lab{min-width:0}
+.flip .lab small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+@media (max-width:900px){.st{grid-template-columns:1fr!important}.panel{display:flex!important}.ptabs{flex-direction:row;border-right:0;border-bottom:1px solid var(--line)!important;overflow-x:auto}.ptabs button{flex:1 0 64px}}
 /* round 11: panel on ui components */
 .panel .grp{margin-bottom:28px!important}
 .panel .gl{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
@@ -606,24 +626,24 @@ body.visitor .toast{bottom:76px}
 
 <div class="st" id="st" data-pane="edit">
   <aside class="panel" aria-label="Portfolio settings">
-    <div class="ptabs" role="tablist" aria-label="Studio steps">
-      <button type="button" role="tab" aria-selected="true" data-tab="0"><b>01</b>Template</button>
-      <button type="button" role="tab" aria-selected="false" data-tab="1" tabindex="-1"><b>02</b>Style</button>
-      <button type="button" role="tab" aria-selected="false" data-tab="2" tabindex="-1"><b>03</b>Content</button>
-      <button type="button" role="tab" aria-selected="false" data-tab="3" tabindex="-1"><b>04</b>Media</button>
-      <button type="button" role="tab" aria-selected="false" data-tab="4" tabindex="-1"><b>05</b>Share</button>
+    <div class="ptabs" role="tablist" aria-label="Studio sections">
+      <button type="button" role="tab" aria-selected="true" data-tab="0"><span class="hgi-stroke hgi-layout-01" aria-hidden="true"></span><em>Template</em></button>
+      <button type="button" role="tab" aria-selected="false" data-tab="1" tabindex="-1"><span class="hgi-stroke hgi-paint-board" aria-hidden="true"></span><em>Style</em></button>
+      <button type="button" role="tab" aria-selected="false" data-tab="2" tabindex="-1"><span class="hgi-stroke hgi-text" aria-hidden="true"></span><em>Content</em></button>
+      <button type="button" role="tab" aria-selected="false" data-tab="3" tabindex="-1"><span class="hgi-stroke hgi-image-01" aria-hidden="true"></span><em>Media</em></button>
+      <button type="button" role="tab" aria-selected="false" data-tab="4" tabindex="-1"><span class="hgi-stroke hgi-share-08" aria-hidden="true"></span><em>Share</em></button>
     </div>
 
     <!-- 01 TEMPLATE -->
-    <div class="pbody" data-tp="0">
-      <div class="lvl"><span class="n">1</span><p><b>Pick your field and a look.</b> You can change everything later.</p></div>
+    <div class="pbody" data-tp="0"><header class="phead"><h2>Template</h2><p>Pick a starting look</p></header>
+      
       <div class="grp"><div class="gl"><h3>Your field</h3><small>Sets section names and order</small></div><div class="cats" id="cats" role="radiogroup" aria-label="Your field"></div></div>
       <div class="grp"><div class="gl"><h3>Template</h3><small id="tplNote"></small></div><div class="tpls" id="tpls" role="radiogroup" aria-label="Template"></div></div>
     </div>
 
     <!-- 02 STYLE -->
-    <div class="pbody" data-tp="1" hidden>
-      <div class="lvl"><span class="n">2</span><p><b>Make it yours.</b> Colour, type and the record. We keep every combination readable.</p></div>
+    <div class="pbody" data-tp="1" hidden><header class="phead"><h2>Style</h2><p>Colours, type and header</p></header>
+      
       <div class="grp"><div class="gl"><h3>Palettes</h3><small>One click sets every colour</small></div><div class="pals" id="pals" role="radiogroup" aria-label="Palette"></div></div>
       <div class="grp"><div class="gl"><h3>Label colour</h3><small>Side A</small></div><div class="swatches" id="sw1" role="radiogroup" aria-label="Side A label colour"></div></div>
       <div class="grp"><div class="gl"><h3>Second colour</h3><small>Side B and highlights</small></div><div class="swatches" id="sw2" role="radiogroup" aria-label="Side B colour"></div></div>
@@ -660,7 +680,7 @@ body.visitor .toast{bottom:76px}
     </div>
 
     <!-- 03 CONTENT -->
-    <div class="pbody" data-tp="2" hidden>
+    <div class="pbody" data-tp="2" hidden><header class="phead"><h2>Content</h2><p>What your record says</p></header>
       <div class="fromrec"><b>Built from your record</b><span>Pulled from CV_2026.pdf, your LinkedIn export and 5 projects. Nothing is added that isn’t in your files.</span><span><button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-toast="2 new items found in CV_2026.pdf: review them before they appear">Review 2 new items</button></span></div>
       <div class="grp" style="margin-top:20px"><div class="gl"><h3>The basics</h3></div>
         <div class="fld"><label for="cName">Full name</label><input type="text" id="cName"></div>
@@ -685,7 +705,7 @@ body.visitor .toast{bottom:76px}
     </div>
 
     <!-- 04 MEDIA -->
-    <div class="pbody" data-tp="3" hidden>
+    <div class="pbody" data-tp="3" hidden><header class="phead"><h2>Media</h2><p>Photos, videos and links</p></header>
       <div class="grp"><div class="gl"><h3>Profile photo</h3><small>Printed on your record label</small></div>
         <div class="avrow"><span class="av" id="avMini">SA</span><div class="pills"><button class="pill" type="button" data-toast="Upload a photo. We crop it to a circle for the label.">Change</button><button class="pill" type="button" data-toast="Photo removed. Your initials show instead.">Remove</button></div></div></div>
       <div class="grp"><div class="gl"><h3>Sleeve image</h3><small>Recommended 1536×1024 px</small></div>
@@ -702,7 +722,7 @@ body.visitor .toast{bottom:76px}
     </div>
 
     <!-- 05 SHARE -->
-    <div class="pbody" data-tp="4" hidden>
+    <div class="pbody" data-tp="4" hidden><header class="phead"><h2>Share</h2><p>Publish and share</p></header>
       <div class="grp"><div class="gl"><h3>Who can see it</h3></div>
         <div class="pills" role="radiogroup" aria-label="Visibility" id="vis">
           <button class="pill" type="button" role="radio" aria-checked="true" data-vis="Public">Public</button>
