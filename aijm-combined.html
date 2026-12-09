@@ -1200,7 +1200,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
             </article>
           </div>
           <div role="tabpanel" id="hb2" aria-labelledby="htb2" hidden><article class="hcard hgen"><p class="eyb">Profile</p><h3>The record every tool draws from.</h3><p>Every CV and export you add is kept and merged, and you approve what goes in.</p><a class="hbtn" href="pages/profile.html">Open Profile</a></article></div>
-          <div role="tabpanel" id="hb3" aria-labelledby="htb3" hidden><article class="hcard hgen"><p class="eyb">LinkedIn</p><h3>Suggestions for your LinkedIn profile.</h3><p>Headline and About drafts built from your approved record.</p><a class="hbtn" href="pages/linkedin.html">Open LinkedIn</a></article></div>
+          <div role="tabpanel" id="hb3" aria-labelledby="htb3" hidden><article class="hcard hgen"><p class="eyb">LinkedIn</p><h3>Suggestions for your LinkedIn profile.</h3><a class="hbtn" href="pages/linkedin.html">Open LinkedIn</a></article></div>
           <div role="tabpanel" id="hb4" aria-labelledby="htb4" hidden><article class="hcard hgen"><p class="eyb">Portfolios</p><h3>See what others published.</h3><p>Browse portfolios by theme, then start yours from the one you like.</p><a class="hbtn" href="pages/portfolios.html">See portfolios</a></article></div>
           <div role="tabpanel" id="hb5" aria-labelledby="htb5" hidden><article class="hcard hgen"><p class="eyb">Learning</p><h3>Courses and career news.</h3><p>Short courses and articles to grow the skills your record says you want next.</p><div class="pf-acts"><a class="hbtn" href="pages/courses.html">Courses</a><a class="hbtn ghost" href="pages/career-news.html">Career news</a></div></article></div>
         </div>
@@ -1290,7 +1290,6 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
         <div>
           <p class="eyb">Side A · CV &amp; letters</p>
           <h1 id="toolTitle">Improve my CV. <em>Keep your voice.</em></h1>
-          <p class="lead" id="toolLead">Suggestions come from your record. You accept or reject each one, and nothing invents a role, date or result you didn’t give us.</p>
         </div>
         <button class="btn btn-ink route" type="button" data-route="export text-based CV (PDF / DOCX)">Export CV</button>
       </div>
@@ -1495,7 +1494,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
       <div>
         <p class="eyb">Side A · Find jobs</p>
         <h1>Find your next track. <em>Know why it fits.</em></h1>
-        <p class="lead">Roles are matched against your whole profile. Every match shows what it’s based on and what’s missing, so you decide what’s worth your time.</p>
+        
       </div>
     </div>
     <form class="card fsearch" id="fForm" role="search" aria-label="Search jobs">
@@ -1569,7 +1568,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
       <div>
         <p class="eyb">Side A · Interview prep · AI Interview Coach</p>
         <h1>Interview prep. <em>Practise for the real one.</em></h1>
-        <p class="lead">Adaptive, realistic and role-specific. Sunil reads the role and your record, shows what this interview is really about, then runs the practice you choose.</p>
+        
       </div>
     </div>
 
@@ -1740,7 +1739,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
       <div>
         <p class="eyb">Side A · Offer &amp; salary</p>
         <h1>Offer &amp; salary. <em>Ask for what you’re worth.</em></h1>
-        <p class="lead">Check the offer against the market, see your leverage, and leave with the exact words to say.</p>
+        
       </div>
     </div>
     <div class="trackpick">
@@ -1941,7 +1940,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
   const stage = $('#tabsStage');
   const tabEls = TABS.map(([c, t, b], i) => {
     const el = document.createElement('div'); el.className = 'tab';
-    el.innerHTML = `<i><svg viewBox="0 0 40 40" aria-hidden="true">${TABICO[t] || ''}</svg></i>${t}${b ? `<b>${b}</b>` : ''}`;
+    el.innerHTML = `<i style="background:${({"Find Jobs":"#6c8cd5","Resume Booster":"#4a7bd0","Cover Letter Builder":"#c9a56a","LinkedIn Makeover":"#2f6fb0","Portfolio Website":"#8D7291","Interview Coach":"#e4c75c","Salary Booster":"#5aa37a","Remote Jobs":"#d76f55","Resume Aligner":"#3d9a5e","Career Blog":"#9a7fb0"})[t]||"#CEB6D6"}!important"></i>${t}`;
     el.style.left = POS[i][0] + '%'; el.style.top = POS[i][1] + '%';
     stage.appendChild(el); return el;
   });

@@ -65,12 +65,10 @@ body.h-host .foot-sponsor-badge img{height:24px;width:auto;object-fit:contain;ba
 @media (max-width:900px){body.h-host .about-grid,body.h-host .closing .next-grid,body.h-host .side-grid{grid-template-columns:minmax(0,1fr);gap:24px}body.h-host .ch-03 .pin,body.h-host .ch-04 .pin{padding-block:72px 64px}body.h-host .slot-2,body.h-host .slot-3{width:min(50vw,300px);justify-self:end;margin-left:auto;margin-top:20px}body.h-host .slot-4{width:min(50vw,280px);justify-self:end;margin-left:auto}body.h-host .slot-5{width:min(44vw,240px);justify-self:end;margin-left:auto}body.h-host .pills[role=tablist]{flex-wrap:nowrap;overflow-x:auto;padding:4px 2px 10px;margin-inline:-2px;scroll-snap-type:x proximity}body.h-host .pills[role=tablist] .pill{scroll-snap-align:start}body.h-host .search{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}body.h-host .search .chk{grid-column:1/2}body.h-host .pillars{grid-template-columns:minmax(0,1fr)}body.h-host .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 body.h-host .site-footer{background:var(--night,#120a14);color:var(--cream,#F7EEDC)}
 
-/* Ten tabs: plain coloured dots, no illustrations (as on the landing page) */
-html body.h-host #home #tabsStage .tab i{display:inline-block!important;width:8px!important;height:8px!important;min-width:8px;border-radius:50%!important;background:#CEB6D6!important;padding:0!important;margin-right:8px;flex:none}
+/* Ten tabs: chips and coloured squares exactly as on the landing page */
+html body.h-host #home #tabsStage .tab{display:flex!important;align-items:center;gap:10px;height:40px;padding:0 16px 0 12px!important;border-radius:12px 12px 4px 4px!important;background:#2a1d2c!important;border:1px solid rgba(247,238,220,.1)!important;color:rgba(247,238,220,.86)!important;font:500 14px/1 Inter,sans-serif!important;white-space:nowrap}
+html body.h-host #home #tabsStage .tab i{display:inline-block!important;width:14px!important;height:14px!important;min-width:14px;border-radius:4px!important;padding:0!important;margin:0!important;flex:none}
 html body.h-host #home #tabsStage .tab i svg{display:none!important}
-html body.h-host #home #tabsStage .tab:nth-child(4n+2) i{background:#9BBEB6!important}
-html body.h-host #home #tabsStage .tab:nth-child(4n+3) i{background:#E1E58A!important}
-html body.h-host #home #tabsStage .tab:nth-child(4n) i{background:#F7EEDC!important}
 
 /* Footer: inside the page width, nothing cut off, larger logo */
 body.h-host .site-footer{padding:64px 0 32px!important;overflow:hidden}
@@ -84,3 +82,20 @@ body.h-host .site-footer .foot-note{display:flex!important;flex-wrap:wrap;justif
 body.h-host .site-footer .foot-note svg{width:20px;height:20px}
 body.h-host .site-footer .foot-note a{color:#CEB6D6}
 @media (max-width:900px){body.h-host .site-footer .foot-grid{grid-template-columns:1fr 1fr!important}body.h-host .site-footer .foot-grid>div:first-child{grid-column:1/-1}body.h-host .site-footer .wrap{padding:0 20px!important}}
+
+/* Footer polish: bigger logo, readable sponsor, bigger social icons, one text scale */
+body.h-host .site-footer .wm-mark{width:56px!important;height:56px!important}
+body.h-host .site-footer .wm-t{font-size:28px!important}
+body.h-host .site-footer .foot-brand-desc{font:400 15px/1.6 Inter,sans-serif!important;color:#CEB6D6!important;max-width:300px;margin-top:16px}
+body.h-host .site-footer h4{font:600 14px/1.2 "Inter Tight",sans-serif!important;color:#F7EEDC!important;margin:0 0 16px!important;text-transform:none!important}
+body.h-host .site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+body.h-host .site-footer li a,body.h-host .site-footer .foot-link-btn{font:400 15px/1.4 Inter,sans-serif!important;color:#CEB6D6!important;background:none;border:0;padding:0;cursor:pointer;text-decoration:none}
+body.h-host .site-footer li a:hover,body.h-host .site-footer .foot-link-btn:hover{color:#F7EEDC!important}
+body.h-host .site-footer .foot-sponsors{display:flex;flex-wrap:wrap;align-items:center;gap:24px;font:400 14px/1 Inter,sans-serif;color:#CEB6D6}
+body.h-host .site-footer .foot-sponsor-badge{display:inline-flex;align-items:center;gap:12px}
+body.h-host .site-footer .foot-sponsor-badge img{height:40px!important;width:auto!important;background:#FFFAF0;border-radius:10px;padding:6px 12px;display:block}
+body.h-host .site-footer .foot-powered-link{color:#F7EEDC!important;font-weight:600}
+body.h-host .site-footer .foot-socials{display:flex;gap:10px}
+body.h-host .site-footer .foot-socials a{width:44px;height:44px;border-radius:999px;border:1px solid rgba(206,182,214,.3);display:inline-grid;place-items:center;color:#F7EEDC!important}
+body.h-host .site-footer .foot-socials a:hover{background:#F7EEDC;color:#2D1A30!important}
+body.h-host .site-footer .foot-socials i{font-size:20px!important}
