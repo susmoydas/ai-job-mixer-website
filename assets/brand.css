@@ -313,3 +313,11 @@ body:has(.sidebar:not([hidden])) .nav .wm{visibility:hidden}
 .rail .sidebar .navgroup+.navgroup{margin-top:0!important}
 .rail .sidebar .navgroup li a{min-height:30px!important;height:30px!important}
 .rail .sidebar .navgroup>p{margin:2px auto 0!important}
+
+/* Collapsed sidebar, final: every icon gets a full 40px row and 4px gap, the rail scrolls if the screen is short */
+.rail .sidebar{gap:10px!important;padding:14px 10px!important;overflow-y:auto!important;overscroll-behavior:contain}
+.rail .sidebar .navgroup ul{display:flex!important;flex-direction:column;gap:4px!important}
+.rail .sidebar .navgroup li a{min-height:40px!important;height:40px!important;width:40px;margin:0 auto!important;border-radius:12px}
+.rail .sidebar .navgroup>p{margin:8px auto 6px!important}
+.rail .sidebar nav[aria-label="Account and support"]{margin-top:12px!important;padding-top:12px!important}
+.rail .sidebar .side-foot{margin-top:8px!important}
