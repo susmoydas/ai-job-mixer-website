@@ -1416,31 +1416,30 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
 
       <!-- Tailor -->
       <section role="tabpanel" id="p-tailor" aria-labelledby="t-tailor" data-panel hidden>
-        <div class="work" style="grid-template-columns:minmax(0,1fr) minmax(320px,1fr)">
-          <div class="doc-col" style="display:flex;flex-direction:column;gap:16px">
-            <div class="card ctx">
-              <div><p class="eyb" id="tEyb">Tailoring for · from track 01</p><h3 id="tTitle">Product Strategist, North Studio</h3><p id="tMeta">Amsterdam · Hybrid · saved 10 Oct · company site</p></div>
-              <button class="btn btn-ghost btn-sm route" type="button" data-route="tailor: change role / reset context">Change role</button>
-            </div>
-            <div class="card">
-              <p class="eyb" style="padding:16px 18px 0">What the role asks for</p>
-              <ul class="reqs" id="tReqs">
-                <li><span class="ic"><span class="hgi-stroke hgi-tick-02" aria-hidden="true"></span></span><span>Product discovery<small>In your record: Project Lead, Fieldnote Labs</small></span></li>
-                <li><span class="ic"><span class="hgi-stroke hgi-tick-02" aria-hidden="true"></span></span><span>Roadmaps<small>In your record: 2 projects</small></span></li>
-                <li><span class="ic"><span class="hgi-stroke hgi-tick-02" aria-hidden="true"></span></span><span>Stakeholder workshops<small>In your record: fortnightly workshops</small></span></li>
-                <li class="no"><span class="ic"><span class="hgi-stroke hgi-minus-sign" aria-hidden="true"></span></span><span>B2B pricing<small>Not in your record. We won’t add it. Mention it in your letter if you have experience.</small></span></li>
-              </ul>
-            </div>
-          </div>
-          <aside class="rail">
-            <div class="rail-head"><h2>For this role</h2><span>2 edits</span></div>
-            <article class="card sugg"><p class="eyb">Order</p><div class="diff"><ins>Move “Ran fortnightly workshops…” to the first bullet under Project Lead.</ins></div><span class="src">Matches: stakeholder workshops</span><div class="acts"><button class="btn btn-ink btn-sm" type="button" data-simple>Accept</button><button class="textbtn" type="button" data-reject>Keep original</button></div></article>
-            <article class="card sugg"><p class="eyb">Summary</p><div class="diff"><del>…roadmaps teams can ship.</del><ins>…roadmaps teams can ship, with a focus on discovery for B2C and internal products.</ins></div><span class="src">From your record: Projects</span><div class="acts"><button class="btn btn-ink btn-sm" type="button" data-simple>Accept</button><button class="textbtn" type="button" data-reject>Keep original</button></div></article>
-            <button class="btn btn-ink" type="button" id="saveVersion">Save as CV for North Studio</button>
-            <p class="note">Creates v4 and links it to track 01. Your main CV stays as it is.</p>
-          </aside>
-        </div>
-      </section>
+<ol class="cl-steps" aria-label="Steps"><li class="on" data-s="1"><b>1</b>Role and CV</li><li data-s="2"><b>2</b>Match check</li><li data-s="3"><b>3</b>Tailored CV</li></ol>
+<div class="cl-grid">
+ <div class="cl-main">
+  <div class="cl-step" data-step="1">
+   <div class="card cl-card"><p class="eyb">Step 1 of 3</p><h3 class="cl-h">Paste the job post</h3>
+    <label class="cl-f"><span class="cl-l">Company name <em>optional</em></span><input type="text" value="North Studio"></label>
+    <label class="cl-f"><span class="cl-l">Job description</span><textarea rows="7">Product Strategist, North Studio. Lead product discovery with client teams, turn research into roadmaps and run stakeholder workshops. Experience with B2B pricing is a plus.</textarea></label>
+    <div class="cl-acts"><button class="btn btn-ink" type="button" data-next="2">Check my match · free<span class="hgi-stroke hgi-arrow-right-01" aria-hidden="true"></span></button></div>
+   </div>
+  </div>
+  <div class="cl-step" data-step="2" hidden>
+   <div class="cl-stack"><div class="card ctx"> <div><p class="eyb" id="tEyb">Tailoring for · from track 01</p><h3 id="tTitle">Product Strategist, North Studio</h3><p id="tMeta">Amsterdam · Hybrid · saved 10 Oct · company site</p></div> <button class="btn btn-ghost btn-sm route" type="button" data-route="tailor: change role / reset context">Change role</button> </div><div class="card"> <p class="eyb" style="padding:16px 18px 0">What the role asks for</p> <ul class="reqs" id="tReqs"> <li><span class="ic"><span class="hgi-stroke hgi-tick-02" aria-hidden="true"></span></span><span>Product discovery<small>In your record: Project Lead, Fieldnote Labs</small></span></li> <li><span class="ic"><span class="hgi-stroke hgi-tick-02" aria-hidden="true"></span></span><span>Roadmaps<small>In your record: 2 projects</small></span></li> <li><span class="ic"><span class="hgi-stroke hgi-tick-02" aria-hidden="true"></span></span><span>Stakeholder workshops<small>In your record: fortnightly workshops</small></span></li> <li class="no"><span class="ic"><span class="hgi-stroke hgi-minus-sign" aria-hidden="true"></span></span><span>B2B pricing<small>Not in your record. We won’t add it. Mention it in your letter if you have experience.</small></span></li> </ul> </div>
+    <div class="cl-acts"><button class="btn btn-ghost" type="button" data-next="1"><span class="hgi-stroke hgi-arrow-left-01" aria-hidden="true"></span>Back</button><button class="btn btn-ink" type="button" data-next="3">Tailor my CV · 2 credits</button></div>
+   </div>
+  </div>
+  <div class="cl-step" data-step="3" hidden><aside class="rail"> <div class="rail-head"><h2>For this role</h2><span>2 edits</span></div> <article class="card sugg"><p class="eyb">Order</p><div class="diff"><ins>Move “Ran fortnightly workshops…” to the first bullet under Project Lead.</ins></div><span class="src">Matches: stakeholder workshops</span><div class="acts"><button class="btn btn-ink btn-sm" type="button" data-simple>Accept</button><button class="textbtn" type="button" data-reject>Keep original</button></div></article> <article class="card sugg"><p class="eyb">Summary</p><div class="diff"><del>…roadmaps teams can ship.</del><ins>…roadmaps teams can ship, with a focus on discovery for B2C and internal products.</ins></div><span class="src">From your record: Projects</span><div class="acts"><button class="btn btn-ink btn-sm" type="button" data-simple>Accept</button><button class="textbtn" type="button" data-reject>Keep original</button></div></article> <button class="btn btn-ink" type="button" id="saveVersion">Save as CV for North Studio</button> <p class="note">Creates v4 and links it to track 01. Your main CV stays as it is.</p> </aside></div>
+ </div>
+ <aside class="cl-side card" aria-live="polite">
+  <div data-side="1"><p class="eyb">What happens</p><h3 class="cl-h">The check is free</h3><p>We compare the post with your record first. You only spend credits when you choose to tailor.</p><ul class="cl-check"><li><span class="hgi-stroke hgi-tick-02" aria-hidden="true"></span>CV v3 ready</li><li><span class="hgi-stroke hgi-tick-02" aria-hidden="true"></span>Job description added</li></ul></div>
+  <div data-side="2" hidden><p class="eyb">Your match</p><h3 class="cl-h">3 of 4 requirements</h3><div class="cl-meter"><i style="width:75%"></i></div><p>B2B pricing is not in your record, so we leave it out. Mention it in your letter if you have done it.</p></div>
+  <div data-side="3" hidden><p class="eyb">Only what is true</p><h3 class="cl-h">2 edits, nothing invented</h3><p>Every change uses something already in your record. Accept the ones you agree with, then save a copy for this job.</p></div>
+ </aside>
+</div>
+</section>
 
       <!-- Cover letter -->
       <section role="tabpanel" id="p-cover" aria-labelledby="t-cover" data-panel hidden>
@@ -2791,8 +2790,8 @@ body.studio-open{overflow:hidden}
   sync();
 })();
 </script>
-<script>(function(){var p=document.getElementById('p-cover');if(!p)return;function go(n){p.querySelectorAll('.cl-step').forEach(function(e){e.hidden=e.dataset.step!=n});p.querySelectorAll('[data-side]').forEach(function(e){e.hidden=e.dataset.side!=n});p.querySelectorAll('.cl-steps li').forEach(function(e){e.classList.toggle('on',+e.dataset.s<=+n)});}
-p.addEventListener('click',function(e){var b=e.target.closest('[data-next]');if(b){go(b.dataset.next);return}var r=e.target.closest('[role=radio]');if(r&&!r.hasAttribute('data-tone')){r.parentNode.querySelectorAll('[role=radio]').forEach(function(x){x.setAttribute('aria-checked',x===r)})}});p.querySelectorAll('.cl-steps li').forEach(function(li){li.addEventListener('click',function(){go(li.dataset.s)})});})();</script></body></html>
+<script>(function(){['p-cover','p-tailor'].forEach(function(id){var p=document.getElementById(id);if(!p)return;function go(n){p.querySelectorAll('.cl-step').forEach(function(e){e.hidden=e.dataset.step!=n});p.querySelectorAll('[data-side]').forEach(function(e){e.hidden=e.dataset.side!=n});p.querySelectorAll('.cl-steps li').forEach(function(e){e.classList.toggle('on',+e.dataset.s<=+n)});}
+p.addEventListener('click',function(e){var b=e.target.closest('[data-next]');if(b){go(b.dataset.next);return}var r=e.target.closest('[role=radio]');if(r&&!r.hasAttribute('data-tone')){r.parentNode.querySelectorAll('[role=radio]').forEach(function(x){x.setAttribute('aria-checked',x===r)})}});p.querySelectorAll('.cl-steps li').forEach(function(li){li.addEventListener('click',function(){go(li.dataset.s)})});});})();</script></body></html>
 <link rel="stylesheet" href="assets/brand.css">
 <link rel="stylesheet" href="assets/ui.css">
 <script src="assets/auth.js"></script>
