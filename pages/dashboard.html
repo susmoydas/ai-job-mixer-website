@@ -1114,6 +1114,13 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
 .sideb i{margin-top:6px;font-style:normal;font-weight:600;font-size:13.5px;color:var(--mauve-ink)}
 .crumbs a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 </style>
+<style>
+/* round 10: page on ui components */
+.cx-head{margin-bottom:28px}.cx-head .ui-body{margin-top:12px}.cx-head .ui-h1{margin:0}
+main .ui-card{background:#fff!important;border:1px solid var(--line)!important;border-radius:16px!important}
+main .ui-h2{font:600 22px/1.2 var(--f-display)!important;margin:0!important}
+main .head-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+</style>
 </head>
 <body class="signed">
 <script>(function(){try{if(localStorage.getItem('aijm_signed')!=='1')location.replace('sign-in.html');}catch(e){}})();</script>
@@ -1174,31 +1181,31 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
       </header>
 
       <main class="page">
-        <div class="tool-head">
+        <div class="tool-head cx-head">
           <div>
-            <p class="eyb">Side A · Overview</p>
-            <h1>Get hired. <em>Your week, in one view.</em></h1>
-            <p class="lead">Example data. One interview coming up, one letter worth finishing, and the shelf you have built so far. Nothing here is sent or published without you.</p>
+            <p class="ui-eyebrow">Side A · Overview</p>
+            <h1 class="ui-h1">Get hired. <em>Your week, in one view.</em></h1>
+            <p class="ui-body lead">Example data. One interview coming up, one letter worth finishing, and the shelf you have built so far. Nothing here is sent or published without you.</p>
           </div>
-          <span class="status" style="--dot:var(--yellow)">Example</span>
+          <span class="ui-chip ui-status status" style="--dot:var(--yellow)">Example</span>
         </div>
 
         <!-- 1 · Next interview -->
         <section class="card pad sec" aria-labelledby="nextH">
           <div class="next-top">
             <div>
-              <p class="eyb">Next up</p>
+              <p class="ui-eyebrow">Next up</p>
               <h2 class="next-role" id="nextH">Product Strategist · North Studio</h2>
               <p class="next-time">Thursday 14:00 · Amsterdam</p>
             </div>
-            <span class="status" style="--dot:var(--lavender)">Interview</span>
+            <span class="ui-chip ui-status status" style="--dot:var(--lavender)">Interview</span>
           </div>
           <p class="body-copy">6 questions in your practice pack are still open.</p>
           <div class="pbar" aria-hidden="true"><i style="width:57%"></i></div>
           <p class="note">Example · 8 of 14 practice questions answered</p>
           <div class="acts-row">
-            <a class="btn btn-ink" href="../aijm-combined.html#interview">Prepare for this interview</a>
-            <a class="btn btn-ghost" href="../aijm-combined.html#tailor">Tailor CV for this role</a>
+            <a class="ui-btn ui-btn--primary" href="../aijm-combined.html#interview">Prepare for this interview</a>
+            <a class="ui-btn ui-btn--secondary" href="../aijm-combined.html#tailor">Tailor CV for this role</a>
           </div>
         </section>
 
@@ -1206,20 +1213,20 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
         <section class="sec" aria-labelledby="statH">
           <div class="head-row">
             <div>
-              <p class="eyb">Your shelf</p>
-              <h2 class="sec-h" id="statH">Applications by status</h2>
+              <p class="ui-eyebrow">Your shelf</p>
+              <h2 class="ui-h2 sec-h" id="statH">Applications by status</h2>
             </div>
-            <span class="status" style="--dot:var(--mauve)">All 7 tracks</span>
+            <span class="ui-chip ui-status status" style="--dot:var(--mauve)">All 7 tracks</span>
           </div>
-          <div class="card pad">
+          <div class="ui-card card pad">
             <div class="tiles">
-              <a class="tile" href="../home.html"><b>1</b><span class="status" style="--dot:var(--yellow)">Saved</span><small>Kept, not sent</small></a>
-              <a class="tile" href="../home.html"><b>1</b><span class="status" style="--dot:var(--cream-2);background:var(--paper)">Preparing</span><small>Being written</small></a>
-              <a class="tile" href="../home.html"><b>2</b><span class="status" style="--dot:var(--teal)">Applied</span><small>Waiting to hear</small></a>
-              <a class="tile" href="../home.html"><b>1</b><span class="status" style="--dot:var(--lavender)">Interview</span><small>Booked in</small></a>
-              <a class="tile" href="../home.html"><b>1</b><span class="status" style="--dot:var(--warn)">Offer</span><small>Reply by Friday</small></a>
-              <a class="tile" href="../home.html"><b>1</b><span class="status" style="--dot:var(--ok)">Contract</span><small>Signed work</small></a>
-              <a class="tile" href="../home.html"><b>1</b><span class="status" style="--dot:var(--mauve)">Rejected</span><small>Closed</small></a>
+              <a class="ui-card tile" href="../home.html"><b>1</b><span class="ui-chip ui-status status" style="--dot:var(--yellow)">Saved</span><small>Kept, not sent</small></a>
+              <a class="ui-card tile" href="../home.html"><b>1</b><span class="ui-chip ui-status status" style="--dot:var(--cream-2);background:var(--paper)">Preparing</span><small>Being written</small></a>
+              <a class="ui-card tile" href="../home.html"><b>2</b><span class="ui-chip ui-status status" style="--dot:var(--teal)">Applied</span><small>Waiting to hear</small></a>
+              <a class="ui-card tile" href="../home.html"><b>1</b><span class="ui-chip ui-status status" style="--dot:var(--lavender)">Interview</span><small>Booked in</small></a>
+              <a class="ui-card tile" href="../home.html"><b>1</b><span class="ui-chip ui-status status" style="--dot:var(--warn)">Offer</span><small>Reply by Friday</small></a>
+              <a class="ui-card tile" href="../home.html"><b>1</b><span class="ui-chip ui-status status" style="--dot:var(--ok)">Contract</span><small>Signed work</small></a>
+              <a class="ui-card tile" href="../home.html"><b>1</b><span class="ui-chip ui-status status" style="--dot:var(--mauve)">Rejected</span><small>Closed</small></a>
             </div>
             <p class="note">Example data · your shelf</p>
           </div>
@@ -1227,11 +1234,11 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
 
         <!-- 3 · Suggested next step -->
         <section class="hcard pad sec" aria-labelledby="stepH">
-          <p class="eyb">Suggested next step</p>
-          <h2 class="sec-h" id="stepH">Finish the cover letter for Open Atlas</h2>
+          <p class="ui-eyebrow">Suggested next step</p>
+          <h2 class="ui-h2 sec-h" id="stepH">Finish the cover letter for Open Atlas</h2>
           <p class="body-copy">The draft is done except for one line: why you want this role. Your record already holds the research story behind it, so this is a ten-minute job rather than an evening.</p>
           <div class="acts-row">
-            <a class="btn btn-ink" href="../aijm-combined.html#cover">Open the cover letter</a>
+            <a class="ui-btn ui-btn--primary" href="../aijm-combined.html#cover">Open the cover letter</a>
           </div>
         </section>
 
@@ -1239,16 +1246,16 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
         <section class="sec" aria-labelledby="scH">
           <div class="head-row">
             <div>
-              <p class="eyb">Side A</p>
-              <h2 class="sec-h" id="scH">Shortcuts</h2>
+              <p class="ui-eyebrow">Side A</p>
+              <h2 class="ui-h2 sec-h" id="scH">Shortcuts</h2>
             </div>
-            <span class="status" style="--dot:var(--teal)">4 tools</span>
+            <span class="ui-chip ui-status status" style="--dot:var(--teal)">4 tools</span>
           </div>
           <div class="shortcuts">
-            <a class="tc" href="../aijm-combined.html#find"><small><span class="hgi-stroke hgi-job-search" aria-hidden="true"></span>Side A</small><strong>Find jobs</strong><span>Describe the job you want and see why each role fits</span><i>Open <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i></a>
-            <a class="tc" href="../aijm-combined.html#improve"><small><span class="hgi-stroke hgi-file-edit" aria-hidden="true"></span>Side A</small><strong>CV &amp; letters</strong><span>Improve, tailor and write letters from your record</span><i>Open <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i></a>
-            <a class="tc" href="../aijm-combined.html#interview"><small><span class="hgi-stroke hgi-bubble-chat" aria-hidden="true"></span>Side A</small><strong>Interview prep</strong><span>Practise the questions this interview will ask</span><i>Open <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i></a>
-            <a class="tc" href="../aijm-combined.html#salary"><small><span class="hgi-stroke hgi-dollar-circle" aria-hidden="true"></span>Side A</small><strong>Offer &amp; salary</strong><span>Check an offer before you answer it</span><i>Open <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i></a>
+            <a class="ui-card tc" href="../aijm-combined.html#find"><small><span class="hgi-stroke hgi-job-search" aria-hidden="true"></span>Side A</small><strong>Find jobs</strong><span>Describe the job you want and see why each role fits</span><i>Open <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i></a>
+            <a class="ui-card tc" href="../aijm-combined.html#improve"><small><span class="hgi-stroke hgi-file-edit" aria-hidden="true"></span>Side A</small><strong>CV &amp; letters</strong><span>Improve, tailor and write letters from your record</span><i>Open <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i></a>
+            <a class="ui-card tc" href="../aijm-combined.html#interview"><small><span class="hgi-stroke hgi-bubble-chat" aria-hidden="true"></span>Side A</small><strong>Interview prep</strong><span>Practise the questions this interview will ask</span><i>Open <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i></a>
+            <a class="ui-card tc" href="../aijm-combined.html#salary"><small><span class="hgi-stroke hgi-dollar-circle" aria-hidden="true"></span>Side A</small><strong>Offer &amp; salary</strong><span>Check an offer before you answer it</span><i>Open <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i></a>
           </div>
         </section>
 
@@ -1256,8 +1263,8 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
         <section class="sec" aria-labelledby="sbH">
           <div class="head-row">
             <div>
-              <p class="eyb">Side B</p>
-              <h2 class="sec-h" id="sbH">Also on Side B</h2>
+              <p class="ui-eyebrow">Side B</p>
+              <h2 class="ui-h2 sec-h" id="sbH">Also on Side B</h2>
             </div>
           </div>
           <div class="sideb">

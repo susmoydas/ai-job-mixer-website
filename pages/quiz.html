@@ -1124,6 +1124,13 @@ body{background:var(--night);color:var(--cream)}
 .q-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 @media (max-width:400px){.q-acts .btn{width:100%}.q-nav .grow{display:none}}
 </style>
+<style>
+/* round 10: page on ui components */
+.cx-head{margin-bottom:28px}.cx-head .ui-body{margin-top:12px}.cx-head .ui-h1{margin:0}
+main .ui-card{background:#fff!important;border:1px solid var(--line)!important;border-radius:16px!important}
+main .ui-h2{font:600 22px/1.2 var(--f-display)!important;margin:0!important}
+main .head-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+</style>
 </head>
 <body class="no-side">
 <div class="ws home-view on-dark">
@@ -1133,11 +1140,11 @@ body{background:var(--night);color:var(--cream)}
   </header>
 
   <main class="q-main">
-    <div class="tool-head">
+    <div class="tool-head cx-head">
       <div>
-        <p class="eyb">Find my next step</p>
-        <h1>Find my next step. <em>Seven questions.</em></h1>
-        <p class="lead">Plain questions, no trick answers. Pick what is true now — you can change it later.</p>
+        <p class="ui-eyebrow">Find my next step</p>
+        <h1 class="ui-h1">Find my next step. <em>Seven questions.</em></h1>
+        <p class="ui-body lead">Plain questions, no trick answers. Pick what is true now — you can change it later.</p>
       </div>
     </div>
     <div class="q-stage" id="qStage"></div>

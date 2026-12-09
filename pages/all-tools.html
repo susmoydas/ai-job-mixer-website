@@ -1105,6 +1105,13 @@ body{background:var(--night)}
 .at-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:18px}
 .at-foot{margin-top:clamp(48px,7vw,88px)}
 </style>
+<style>
+/* round 10: page on ui components */
+.cx-head{margin-bottom:28px}.cx-head .ui-body{margin-top:12px}.cx-head .ui-h1{margin:0}
+main .ui-card{background:#fff!important;border:1px solid var(--line)!important;border-radius:16px!important}
+main .ui-h2{font:600 22px/1.2 var(--f-display)!important;margin:0!important}
+main .head-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+</style>
 </head>
 <body class="no-side">
 <script>(function(){var s=null;try{s=localStorage.getItem('aijm_signed');}catch(e){}
@@ -1128,44 +1135,44 @@ body{background:var(--night)}
   <main id="top" class="at-main">
     <div class="at-wrap pad">
 
-      <div class="tool-head at-head">
+      <div class="tool-head cx-head at-head">
         <div>
-          <p class="eyb">Skip the story</p>
-          <h1>All tools. <em>Open anything directly.</em></h1>
-          <p class="lead">Every tool in AI Job Mixer, grouped the way the product groups them.</p>
+          <p class="ui-eyebrow">Skip the story</p>
+          <h1 class="ui-h1">All tools. <em>Open anything directly.</em></h1>
+          <p class="ui-body lead">Every tool in AI Job Mixer, grouped the way the product groups them.</p>
         </div>
-        <a class="btn btn-ink" href="dashboard.html">Open dashboard</a>
+        <a class="ui-btn ui-btn--primary" href="dashboard.html">Open dashboard</a>
       </div>
 
       <section class="at-group" aria-labelledby="gA">
         <h2 class="side-tag" id="gA"><span class="side-letter" aria-hidden="true">A</span>Side A — Get hired</h2>
         <div class="at-grid">
-          <a class="tc" href="../aijm-combined.html#find"><small><span class="hgi-stroke hgi-job-search" aria-hidden="true"></span>Side A</small><strong>Find jobs</strong><span>Describe the job you want and see why each role fits</span><i>Open <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i></a>
-          <a class="tc" href="../aijm-combined.html#improve"><small><span class="hgi-stroke hgi-file-edit" aria-hidden="true"></span>Side A</small><strong>Improve my CV</strong><span>Edits you accept or reject, one by one</span><i>Open <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i></a>
-          <a class="tc" href="../aijm-combined.html#tailor"><small><span class="hgi-stroke hgi-target-02" aria-hidden="true"></span>Side A</small><strong>Tailor to a job</strong><span>Match your CV to one specific role</span><i>Open <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i></a>
-          <a class="tc" href="../aijm-combined.html#cover"><small><span class="hgi-stroke hgi-mail-01" aria-hidden="true"></span>Side A</small><strong>Cover letters</strong><span>Draft from your record and the role</span><i>Open <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i></a>
-          <a class="tc" href="../home.html"><small><span class="hgi-stroke hgi-check-list" aria-hidden="true"></span>Side A</small><strong>Applications</strong><span>Every application on your shelf</span><i>Open <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i></a>
-          <a class="tc" href="../aijm-combined.html#interview"><small><span class="hgi-stroke hgi-bubble-chat" aria-hidden="true"></span>Side A</small><strong>Interview prep</strong><span>Practise with Sunil for a specific interview</span><i>Open <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i></a>
-          <a class="tc" href="../aijm-combined.html#salary"><small><span class="hgi-stroke hgi-dollar-circle" aria-hidden="true"></span>Side A</small><strong>Offer &amp; salary</strong><span>Check and negotiate an offer</span><i>Open <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i></a>
+          <a class="ui-card tc" href="../aijm-combined.html#find"><small><span class="hgi-stroke hgi-job-search" aria-hidden="true"></span>Side A</small><strong>Find jobs</strong><span>Describe the job you want and see why each role fits</span><i>Open <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i></a>
+          <a class="ui-card tc" href="../aijm-combined.html#improve"><small><span class="hgi-stroke hgi-file-edit" aria-hidden="true"></span>Side A</small><strong>Improve my CV</strong><span>Edits you accept or reject, one by one</span><i>Open <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i></a>
+          <a class="ui-card tc" href="../aijm-combined.html#tailor"><small><span class="hgi-stroke hgi-target-02" aria-hidden="true"></span>Side A</small><strong>Tailor to a job</strong><span>Match your CV to one specific role</span><i>Open <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i></a>
+          <a class="ui-card tc" href="../aijm-combined.html#cover"><small><span class="hgi-stroke hgi-mail-01" aria-hidden="true"></span>Side A</small><strong>Cover letters</strong><span>Draft from your record and the role</span><i>Open <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i></a>
+          <a class="ui-card tc" href="../home.html"><small><span class="hgi-stroke hgi-check-list" aria-hidden="true"></span>Side A</small><strong>Applications</strong><span>Every application on your shelf</span><i>Open <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i></a>
+          <a class="ui-card tc" href="../aijm-combined.html#interview"><small><span class="hgi-stroke hgi-bubble-chat" aria-hidden="true"></span>Side A</small><strong>Interview prep</strong><span>Practise with Sunil for a specific interview</span><i>Open <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i></a>
+          <a class="ui-card tc" href="../aijm-combined.html#salary"><small><span class="hgi-stroke hgi-dollar-circle" aria-hidden="true"></span>Side A</small><strong>Offer &amp; salary</strong><span>Check and negotiate an offer</span><i>Open <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i></a>
         </div>
       </section>
 
       <section class="at-group b" aria-labelledby="gB">
         <h2 class="side-tag" id="gB"><span class="side-letter" aria-hidden="true">B</span>Side B — Build identity</h2>
         <div class="at-grid">
-          <a class="tc b" href="profile.html"><small><span class="hgi-stroke hgi-user" aria-hidden="true"></span>Side B</small><strong>Profile</strong><span>The record every tool draws from</span><i>Open <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i></a>
-          <a class="tc b" href="linkedin.html"><small><span class="hgi-stroke hgi-linkedin-01" aria-hidden="true"></span>Side B</small><strong>LinkedIn</strong><span>Suggestions for your LinkedIn profile</span><i>Open <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i></a>
-          <a class="tc b" href="studio.html"><small><span class="hgi-stroke hgi-album-02" aria-hidden="true"></span>Side B</small><strong>Portfolio Studio</strong><span>Design, preview and publish your portfolio</span><i>Open <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i></a>
-          <a class="tc b" href="portfolios.html"><small><span class="hgi-stroke hgi-image-01" aria-hidden="true"></span>Side B</small><strong>Portfolios</strong><span>See published examples</span><i>Open <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i></a>
+          <a class="ui-card tc b" href="profile.html"><small><span class="hgi-stroke hgi-user" aria-hidden="true"></span>Side B</small><strong>Profile</strong><span>The record every tool draws from</span><i>Open <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i></a>
+          <a class="ui-card tc b" href="linkedin.html"><small><span class="hgi-stroke hgi-linkedin-01" aria-hidden="true"></span>Side B</small><strong>LinkedIn</strong><span>Suggestions for your LinkedIn profile</span><i>Open <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i></a>
+          <a class="ui-card tc b" href="studio.html"><small><span class="hgi-stroke hgi-album-02" aria-hidden="true"></span>Side B</small><strong>Portfolio Studio</strong><span>Design, preview and publish your portfolio</span><i>Open <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i></a>
+          <a class="ui-card tc b" href="portfolios.html"><small><span class="hgi-stroke hgi-image-01" aria-hidden="true"></span>Side B</small><strong>Portfolios</strong><span>See published examples</span><i>Open <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i></a>
         </div>
       </section>
 
       <section class="at-group l" aria-labelledby="gL">
         <h2 class="side-tag" id="gL"><span class="side-letter" aria-hidden="true">L</span>Learning</h2>
         <div class="at-grid">
-          <a class="tc l" href="courses.html"><small><span class="hgi-stroke hgi-mortarboard-02" aria-hidden="true"></span>Learning</small><strong>Courses</strong><span>Short courses for the skills you want next</span><i>Open <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i></a>
-          <a class="tc l" href="career-news.html"><small><span class="hgi-stroke hgi-news" aria-hidden="true"></span>Learning</small><strong>Career news</strong><span>Articles on hiring and careers</span><i>Open <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i></a>
-          <a class="tc l" href="quiz.html"><small><span class="hgi-stroke hgi-help-circle" aria-hidden="true"></span>Learning</small><strong>Find my next step</strong><span>Answer a few questions and see where to start</span><i>Open <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i></a>
+          <a class="ui-card tc l" href="courses.html"><small><span class="hgi-stroke hgi-mortarboard-02" aria-hidden="true"></span>Learning</small><strong>Courses</strong><span>Short courses for the skills you want next</span><i>Open <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i></a>
+          <a class="ui-card tc l" href="career-news.html"><small><span class="hgi-stroke hgi-news" aria-hidden="true"></span>Learning</small><strong>Career news</strong><span>Articles on hiring and careers</span><i>Open <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i></a>
+          <a class="ui-card tc l" href="quiz.html"><small><span class="hgi-stroke hgi-help-circle" aria-hidden="true"></span>Learning</small><strong>Find my next step</strong><span>Answer a few questions and see where to start</span><i>Open <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i></a>
         </div>
       </section>
 

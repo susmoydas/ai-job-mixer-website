@@ -1129,25 +1129,32 @@ main.page.ob-main{max-width:860px;margin-inline:auto;padding-bottom:130px}
   .ob-addrow .btn{width:100%}
 }
 </style>
+<style>
+/* round 10: page on ui components */
+.cx-head{margin-bottom:28px}.cx-head .ui-body{margin-top:12px}.cx-head .ui-h1{margin:0}
+main .ui-card{background:#fff!important;border:1px solid var(--line)!important;border-radius:16px!important}
+main .ui-h2{font:600 22px/1.2 var(--f-display)!important;margin:0!important}
+main .head-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+</style>
 </head>
 <body class="no-side">
 <div class="ws">
   <header class="ob-top">
-    <a class="wm" href="../aijm-combined.html"><img class="wm-mark" src="../assets/logo-mark.svg" alt="" width="30" height="30"><span class="wm-t">AI Job <em>Mixer</em></span></a>
+    <a class="wm" href="../aijm-combined.html"><img class="wm-mark" src="../assets/logo-mark-dark.svg" alt="" width="30" height="30"><span class="wm-t">AI Job <em>Mixer</em></span></a>
     <a class="textbtn" href="../aijm-combined.html"><span class="hgi-stroke hgi-arrow-left-02" aria-hidden="true"></span> Back</a>
   </header>
 
   <main class="page ob-main">
-    <div class="tool-head">
+    <div class="tool-head cx-head">
       <div>
-        <p class="eyb">Profile onboarding</p>
-        <h1>Build my record. <em>You approve everything.</em></h1>
-        <p class="lead">Nothing goes into your record until you say so. You can edit or remove any of it later.</p>
+        <p class="ui-eyebrow">Profile onboarding</p>
+        <h1 class="ui-h1">Build my record. <em>You approve everything.</em></h1>
+        <p class="ui-body lead">Nothing goes into your record until you say so. You can edit or remove any of it later.</p>
       </div>
     </div>
 
     <div class="ob-prog">
-      <p class="eyb" id="obStepLabel">Step 1 of 4</p>
+      <p class="ui-eyebrow" id="obStepLabel">Step 1 of 4</p>
       <div class="pbar" role="progressbar" aria-labelledby="obStepLabel" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" id="obBar"><i id="obFill"></i></div>
       <ol class="ivsteps ob-steps" id="obSteps">
         <li><button type="button" disabled aria-current="step"><b>1</b>CV</button></li>
@@ -1168,12 +1175,12 @@ main.page.ob-main{max-width:860px;margin-inline:auto;padding-bottom:130px}
           <button type="button" data-opt="paste" aria-pressed="false"><b>Paste the text</b><small>Copy it from any document</small></button>
         </div>
         <div class="drop ob-drop" id="obUpload" hidden>
-          <p class="eyb">Step 1</p>
+          <p class="ui-eyebrow">Step 1</p>
           <h2>Add your CV</h2>
           <p>PDF, DOCX or TXT up to 5 MB. We read it into editable sections and you check everything before it joins your record.</p>
-          <div class="row"><button class="btn btn-ink" type="button" id="obChoose">Choose file</button></div>
+          <div class="row"><button class="ui-btn ui-btn--primary" type="button" id="obChoose">Choose file</button></div>
         </div>
-        <p class="ob-file" id="obFile" hidden><span class="status" style="--dot:var(--ok)"><b>CV_2026.pdf</b> · example</span><button class="textbtn" type="button" id="obFileRemove">Remove</button></p>
+        <p class="ob-file" id="obFile" hidden><span class="ui-chip ui-status status" style="--dot:var(--ok)"><b>CV_2026.pdf</b> · example</span><button class="ui-btn ui-btn--quiet ui-btn--sm textbtn" type="button" id="obFileRemove">Remove</button></p>
         <div class="ivfield ob-paste" id="obPasteWrap" hidden>
           <label class="flabel" for="obPaste">Paste your CV text</label>
           <textarea id="obPaste" rows="8">Mira de Vries · Product strategist · Amsterdam · mira@example.com
@@ -1202,22 +1209,22 @@ Interviewed 40+ public-sector users for a civic services redesign.</textarea>
             <div class="ivfield"><label class="flabel" for="obRole1">Role</label><input id="obRole1" type="text" value="Product Strategist"></div>
             <div class="ivfield"><label class="flabel" for="obCo1">Company</label><input id="obCo1" type="text" value="North Studio"></div>
             <div class="ivfield"><label class="flabel" for="obDates1">Dates</label><input id="obDates1" type="text" value="2026 – present"></div>
-            <button class="textbtn" type="button" data-remove>Remove</button>
+            <button class="ui-btn ui-btn--quiet ui-btn--sm textbtn" type="button" data-remove>Remove</button>
           </li>
           <li class="ob-role">
             <div class="ivfield"><label class="flabel" for="obRole2">Role</label><input id="obRole2" type="text" value="Project Lead"></div>
             <div class="ivfield"><label class="flabel" for="obCo2">Company</label><input id="obCo2" type="text" value="Fieldnote Labs"></div>
             <div class="ivfield"><label class="flabel" for="obDates2">Dates</label><input id="obDates2" type="text" value="2023 – 2026"></div>
-            <button class="textbtn" type="button" data-remove>Remove</button>
+            <button class="ui-btn ui-btn--quiet ui-btn--sm textbtn" type="button" data-remove>Remove</button>
           </li>
           <li class="ob-role">
             <div class="ivfield"><label class="flabel" for="obRole3">Role</label><input id="obRole3" type="text" value="Strategy Analyst"></div>
             <div class="ivfield"><label class="flabel" for="obCo3">Company</label><input id="obCo3" type="text" value="Common Ground"></div>
             <div class="ivfield"><label class="flabel" for="obDates3">Dates</label><input id="obDates3" type="text" value="2021 – 2023"></div>
-            <button class="textbtn" type="button" data-remove>Remove</button>
+            <button class="ui-btn ui-btn--quiet ui-btn--sm textbtn" type="button" data-remove>Remove</button>
           </li>
         </ul>
-        <button class="btn btn-ghost btn-sm ob-add" type="button" id="obAddRole">+ Add a role</button>
+        <button class="ui-btn ui-btn--secondary ui-btn--sm ob-add" type="button" id="obAddRole">+ Add a role</button>
       </div>
 
       <!-- Step 3 -->
@@ -1227,7 +1234,7 @@ Interviewed 40+ public-sector users for a civic services redesign.</textarea>
         <ul class="gaps ob-chips" id="obChips" aria-label="Skills and tools"></ul>
         <div class="ob-addrow">
           <div class="ivfield"><label class="flabel" for="obSkill">Add a skill or tool</label><input id="obSkill" type="text" placeholder="e.g. Figma"></div>
-          <button class="btn btn-ghost" type="button" id="obAddSkill">Add</button>
+          <button class="ui-btn ui-btn--secondary" type="button" id="obAddSkill">Add</button>
         </div>
         <p class="note">Example skills — replace with your own.</p>
       </div>
@@ -1256,9 +1263,9 @@ Interviewed 40+ public-sector users for a civic services redesign.</textarea>
       </div>
 
       <nav class="ivnav" aria-label="Step navigation">
-        <button class="btn btn-ghost" type="button" id="obBack" disabled>Back</button>
+        <button class="ui-btn ui-btn--secondary" type="button" id="obBack" disabled>Back</button>
         <span class="grow"></span>
-        <button class="btn btn-ink" type="button" id="obNext" disabled>Continue</button>
+        <button class="ui-btn ui-btn--primary" type="button" id="obNext" disabled>Continue</button>
       </nav>
     </section>
   </main>

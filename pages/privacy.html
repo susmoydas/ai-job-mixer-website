@@ -1130,6 +1130,13 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
 .home-view.surface-light .foot-in{color:var(--ink-2)}
 .nav :focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
 </style>
+<style>
+/* round 10: page on ui components */
+.cx-head{margin-bottom:28px}.cx-head .ui-body{margin-top:12px}.cx-head .ui-h1{margin:0}
+main .ui-card{background:#fff!important;border:1px solid var(--line)!important;border-radius:16px!important}
+main .ui-h2{font:600 22px/1.2 var(--f-display)!important;margin:0!important}
+main .head-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+</style>
 </head>
 <body class="no-side">
 <script>(function(){var s=null;try{s=localStorage.getItem('aijm_signed');}catch(e){}if(s==='1')document.body.classList.add('signed');})();</script>
@@ -1152,10 +1159,10 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
 <main id="top" class="pad doc-main">
   <p class="backrow"><a class="link" href="../aijm-combined.html"><span class="hgi-stroke hgi-arrow-left-02" aria-hidden="true"></span> Back to home</a></p>
 
-  <div class="tool-head doc-head">
+  <div class="tool-head cx-head doc-head">
     <div>
-      <p class="eyb">Legal · Draft</p>
-      <h1>Privacy. <em>Plain words.</em></h1>
+      <p class="ui-eyebrow">Legal · Draft</p>
+      <h1 class="ui-h1">Privacy. <em>Plain words.</em></h1>
       <p class="note">Last updated: 8 December 2026</p>
     </div>
   </div>
@@ -1163,7 +1170,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
   <div class="doc-grid">
 
     <nav class="doc-toc" aria-label="On this page">
-      <p class="eyb">On this page</p>
+      <p class="ui-eyebrow">On this page</p>
       <ul>
         <li><a href="#s-what">What we collect</a></li>
         <li><a href="#s-why">Why we collect it</a></li>

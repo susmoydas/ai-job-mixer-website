@@ -1137,6 +1137,13 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
   .pacts .btn{width:100%}
 }
 </style>
+<style>
+/* round 10: page on ui components */
+.cx-head{margin-bottom:28px}.cx-head .ui-body{margin-top:12px}.cx-head .ui-h1{margin:0}
+main .ui-card{background:#fff!important;border:1px solid var(--line)!important;border-radius:16px!important}
+main .ui-h2{font:600 22px/1.2 var(--f-display)!important;margin:0!important}
+main .head-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+</style>
 </head>
 <body class="no-side">
 <script>(function(){var s=null;try{s=localStorage.getItem('aijm_signed');}catch(e){}if(s==='1')document.body.classList.add('signed');})();</script>
@@ -1159,13 +1166,13 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
 <main id="top" class="pad pf-main">
   <p class="pf-back"><a class="link" href="../aijm-combined.html"><span class="hgi-stroke hgi-arrow-left-02" aria-hidden="true"></span> Back to home</a></p>
 
-  <div class="tool-head pf-head">
+  <div class="tool-head cx-head pf-head">
     <div>
-      <p class="eyb">Side B · Portfolios</p>
-      <h1>Published portfolios. <em>Same record, your look.</em></h1>
-      <p class="lead">Browse example portfolios built from an approved record. Pick any theme to start your own in Portfolio Studio — your projects, roles and dates stay yours.</p>
+      <p class="ui-eyebrow">Side B · Portfolios</p>
+      <h1 class="ui-h1">Published portfolios. <em>Same record, your look.</em></h1>
+      <p class="ui-body lead">Browse example portfolios built from an approved record. Pick any theme to start your own in Portfolio Studio — your projects, roles and dates stay yours.</p>
     </div>
-    <span class="status" style="--dot:var(--mauve)">Example gallery</span>
+    <span class="ui-chip ui-status status" style="--dot:var(--mauve)">Example gallery</span>
   </div>
 
   <div class="pf-filters">
@@ -1186,7 +1193,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
   <div class="pf-grid" id="pfGrid">
 
     <!-- 1 · Sne Prasad Alam (live visitor view at portfolio-public.html) -->
-    <article class="pcard" data-card-theme="Sunset">
+    <article class="ui-card pcard" data-card-theme="Sunset">
       <a class="pthumb" href="portfolio-public.html" style="--th-bg:linear-gradient(88deg,#2D1A30,#6B5270);--th-ink:#ffffff;--th-acc:#CEB6D6;--th-acc-ink:#2D1A30" aria-label="Open Sne Prasad Alam's public portfolio">
         <div class="pthumb-top">
           <span class="pthumb-tag">Featured · Live demo</span>
@@ -1212,14 +1219,14 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
           <li><b>03</b><span>AI Job Mixer</span></li>
         </ol>
         <div class="pacts">
-          <button class="btn btn-ink btn-sm" type="button" data-start="sunset">Start yours from this one</button>
-          <a class="btn btn-ghost btn-sm" href="portfolio-public.html">View portfolio <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></a>
+          <button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-start="sunset">Start yours from this one</button>
+          <a class="ui-btn ui-btn--secondary ui-btn--sm" href="portfolio-public.html">View portfolio <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></a>
         </div>
       </div>
     </article>
 
     <!-- 2 · Mira de Vries (Studio) -->
-    <article class="pcard" data-card-theme="Studio">
+    <article class="ui-card pcard" data-card-theme="Studio">
       <div class="pthumb pthumb-light" style="--th-bg:#F7EEDC;--th-ink:#2D1A30;--th-acc:#CEB6D6;--th-acc-ink:#2D1A30">
         <div class="pthumb-top">
           <span class="pthumb-tag">The Record</span>
@@ -1245,14 +1252,14 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
           <li><b>03</b><span>Civic services blueprint</span></li>
         </ol>
         <div class="pacts">
-          <button class="btn btn-ink btn-sm" type="button" data-start="studio">Start yours from this one</button>
-          <button class="btn btn-ghost btn-sm" type="button" data-preview="/portfolio/miradevries">Preview</button>
+          <button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-start="studio">Start yours from this one</button>
+          <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-preview="/portfolio/miradevries">Preview</button>
         </div>
       </div>
     </article>
 
     <!-- 3 · Tariq El-Mansouri (Terminal) -->
-    <article class="pcard" data-card-theme="Terminal">
+    <article class="ui-card pcard" data-card-theme="Terminal">
       <div class="pthumb" style="--th-bg:#0E1311;--th-ink:#DDF5E6;--th-acc:#7CF29C;--th-acc-ink:#0E1311">
         <div class="pthumb-top">
           <span class="pthumb-tag">Engineer</span>
@@ -1278,14 +1285,14 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
           <li><b>03</b><span>pg-trace open-source CLI</span></li>
         </ol>
         <div class="pacts">
-          <button class="btn btn-ink btn-sm" type="button" data-start="terminal">Start yours from this one</button>
-          <button class="btn btn-ghost btn-sm" type="button" data-preview="/portfolio/tariq">Preview</button>
+          <button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-start="terminal">Start yours from this one</button>
+          <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-preview="/portfolio/tariq">Preview</button>
         </div>
       </div>
     </article>
 
     <!-- 4 · Noor Lindqvist (Gallery) -->
-    <article class="pcard" data-card-theme="Gallery">
+    <article class="ui-card pcard" data-card-theme="Gallery">
       <div class="pthumb pthumb-light" style="--th-bg:#F1EFEA;--th-ink:#111111;--th-acc:#FF5B3A;--th-acc-ink:#ffffff">
         <div class="pthumb-top">
           <span class="pthumb-tag">Creative</span>
@@ -1311,14 +1318,14 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
           <li><b>03</b><span>Wayfinding for Kulturhuset</span></li>
         </ol>
         <div class="pacts">
-          <button class="btn btn-ink btn-sm" type="button" data-start="gallery">Start yours from this one</button>
-          <button class="btn btn-ghost btn-sm" type="button" data-preview="/portfolio/noor">Preview</button>
+          <button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-start="gallery">Start yours from this one</button>
+          <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-preview="/portfolio/noor">Preview</button>
         </div>
       </div>
     </article>
 
     <!-- 5 · Hannah Vermeer (Clinic) -->
-    <article class="pcard" data-card-theme="Clinic">
+    <article class="ui-card pcard" data-card-theme="Clinic">
       <div class="pthumb pthumb-light" style="--th-bg:#F3F7F6;--th-ink:#12343B;--th-acc:#8FD1C4;--th-acc-ink:#12343B">
         <div class="pthumb-top">
           <span class="pthumb-tag">Healthcare</span>
@@ -1344,14 +1351,14 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
           <li><b>03</b><span>Community fall-prevention clinics</span></li>
         </ol>
         <div class="pacts">
-          <button class="btn btn-ink btn-sm" type="button" data-start="clinic">Start yours from this one</button>
-          <button class="btn btn-ghost btn-sm" type="button" data-preview="/portfolio/hannah">Preview</button>
+          <button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-start="clinic">Start yours from this one</button>
+          <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-preview="/portfolio/hannah">Preview</button>
         </div>
       </div>
     </article>
 
     <!-- 6 · Bram Koster (Workshop) -->
-    <article class="pcard" data-card-theme="Workshop">
+    <article class="ui-card pcard" data-card-theme="Workshop">
       <div class="pthumb pthumb-light" style="--th-bg:#EFE4D2;--th-ink:#3A2A1C;--th-acc:#D98C3F;--th-acc-ink:#2D1A30">
         <div class="pthumb-top">
           <span class="pthumb-tag">Craft &amp; Trades</span>
@@ -1377,14 +1384,14 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
           <li><b>03</b><span>Apprentice bench programme</span></li>
         </ol>
         <div class="pacts">
-          <button class="btn btn-ink btn-sm" type="button" data-start="workshop">Start yours from this one</button>
-          <button class="btn btn-ghost btn-sm" type="button" data-preview="/portfolio/bram">Preview</button>
+          <button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-start="workshop">Start yours from this one</button>
+          <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-preview="/portfolio/bram">Preview</button>
         </div>
       </div>
     </article>
 
     <!-- 7 · Elena Rostova (Darkroom) -->
-    <article class="pcard" data-card-theme="Darkroom">
+    <article class="ui-card pcard" data-card-theme="Darkroom">
       <div class="pthumb" style="--th-bg:radial-gradient(circle at 70% 40%,#3a3020,#0c0c0d);--th-ink:#F1EDE6;--th-acc:#E4C46B;--th-acc-ink:#141414">
         <div class="pthumb-top">
           <span class="pthumb-tag">Photo &amp; Film</span>
@@ -1410,14 +1417,14 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
           <li><b>03</b><span>16mm short: Winter Garden</span></li>
         </ol>
         <div class="pacts">
-          <button class="btn btn-ink btn-sm" type="button" data-start="darkroom">Start yours from this one</button>
-          <button class="btn btn-ghost btn-sm" type="button" data-preview="/portfolio/elena">Preview</button>
+          <button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-start="darkroom">Start yours from this one</button>
+          <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-preview="/portfolio/elena">Preview</button>
         </div>
       </div>
     </article>
 
     <!-- 8 · Samira Okafor (Classroom) -->
-    <article class="pcard" data-card-theme="Classroom">
+    <article class="ui-card pcard" data-card-theme="Classroom">
       <div class="pthumb pthumb-light" style="--th-bg:#E9EFE6;--th-ink:#1F3A2E;--th-acc:#F2C94C;--th-acc-ink:#1F3A2E">
         <div class="pthumb-top">
           <span class="pthumb-tag">Educator</span>
@@ -1443,8 +1450,8 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
           <li><b>03</b><span>Open worksheet library</span></li>
         </ol>
         <div class="pacts">
-          <button class="btn btn-ink btn-sm" type="button" data-start="classroom">Start yours from this one</button>
-          <button class="btn btn-ghost btn-sm" type="button" data-preview="/portfolio/samira">Preview</button>
+          <button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-start="classroom">Start yours from this one</button>
+          <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-preview="/portfolio/samira">Preview</button>
         </div>
       </div>
     </article>
@@ -1453,7 +1460,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
 
   <section class="pf-banner" aria-labelledby="banH">
     <div>
-      <p class="eyb">Portfolio Studio</p>
+      <p class="ui-eyebrow">Portfolio Studio</p>
       <h2 id="banH">Already have a CV? <em>You’re halfway done.</em></h2>
       <p class="sub-note">Your approved record fills Side A automatically. Add Side B — photos, voice, off-the-clock notes — only if you want to.</p>
     </div>

@@ -1156,6 +1156,13 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
   .plans{grid-template-columns:minmax(0,1fr)}
 }
 </style>
+<style>
+/* round 10: page on ui components */
+.cx-head{margin-bottom:28px}.cx-head .ui-body{margin-top:12px}.cx-head .ui-h1{margin:0}
+main .ui-card{background:#fff!important;border:1px solid var(--line)!important;border-radius:16px!important}
+main .ui-h2{font:600 22px/1.2 var(--f-display)!important;margin:0!important}
+main .head-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+</style>
 </head>
 <body class="no-side">
 <script>(function(){var s=null;try{s=localStorage.getItem('aijm_signed');}catch(e){}if(s==='1')document.body.classList.add('signed');})();</script>
@@ -1178,13 +1185,13 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
 <main id="top" class="pad pr-main">
   <p class="pr-back"><a class="link" href="../aijm-combined.html"><span class="hgi-stroke hgi-arrow-left-02" aria-hidden="true"></span> Back to home</a></p>
 
-  <div class="tool-head pr-head">
+  <div class="tool-head cx-head pr-head">
     <div>
-      <p class="eyb">Pricing · Credit-based</p>
-      <h1>Pay for what you run. <em>Keep your record free.</em></h1>
-      <p class="lead">Building your record, searching roles and tracking applications never cost credits. You spend credits only when you generate a draft, practise an interview or publish.</p>
+      <p class="ui-eyebrow">Pricing · Credit-based</p>
+      <h1 class="ui-h1">Pay for what you run. <em>Keep your record free.</em></h1>
+      <p class="ui-body lead">Building your record, searching roles and tracking applications never cost credits. You spend credits only when you generate a draft, practise an interview or publish.</p>
     </div>
-    <span class="status" style="--dot:var(--warn)">Placeholder prices</span>
+    <span class="ui-chip ui-status status" style="--dot:var(--warn)">Placeholder prices</span>
   </div>
 
   <div class="pr-bar">
@@ -1201,7 +1208,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
     <article class="pplan">
       <div class="pplan-top">
         <h2>Free</h2>
-        <span class="status" style="--dot:var(--teal)">Placeholder</span>
+        <span class="ui-chip ui-status status" style="--dot:var(--teal)">Placeholder</span>
       </div>
       <div class="pprice">
         <strong>€0</strong>
@@ -1217,15 +1224,15 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
         <li>Courses &amp; Career news reading list</li>
       </ul>
       <div class="pcta">
-        <a class="btn btn-ghost so" href="onboarding.html">Build my record</a>
-        <a class="btn btn-ghost si" href="dashboard.html">Current workspace</a>
+        <a class="ui-btn ui-btn--secondary so" href="onboarding.html">Build my record</a>
+        <a class="ui-btn ui-btn--secondary si" href="dashboard.html">Current workspace</a>
       </div>
     </article>
 
     <article class="pplan feat">
       <div class="pplan-top">
         <h2>Plus</h2>
-        <span class="status" style="--dot:var(--yellow)">Most active seekers · Placeholder</span>
+        <span class="ui-chip ui-status status" style="--dot:var(--yellow)">Most active seekers · Placeholder</span>
       </div>
       <div class="pprice">
         <strong data-m="€12" data-y="€9.50">€12</strong>
@@ -1241,14 +1248,14 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
         <li>1 published portfolio at <code>aijobmixer.com/portfolio/you</code></li>
       </ul>
       <div class="pcta">
-        <button class="btn btn-ink" type="button" data-checkout="Plus plan (placeholder)">Choose Plus</button>
+        <button class="ui-btn ui-btn--primary" type="button" data-checkout="Plus plan (placeholder)">Choose Plus</button>
       </div>
     </article>
 
     <article class="pplan">
       <div class="pplan-top">
         <h2>Pro</h2>
-        <span class="status" style="--dot:var(--lavender)">Heavy prep &amp; freelance · Placeholder</span>
+        <span class="ui-chip ui-status status" style="--dot:var(--lavender)">Heavy prep &amp; freelance · Placeholder</span>
       </div>
       <div class="pprice">
         <strong data-m="€29" data-y="€23">€29</strong>
@@ -1264,7 +1271,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
         <li>LinkedIn full profile drafts &amp; priority support</li>
       </ul>
       <div class="pcta">
-        <button class="btn btn-ghost" type="button" data-checkout="Pro plan (placeholder)">Choose Pro</button>
+        <button class="ui-btn ui-btn--secondary" type="button" data-checkout="Pro plan (placeholder)">Choose Pro</button>
       </div>
     </article>
 
@@ -1273,33 +1280,33 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
   <!-- 2 · Credits explainer -->
   <section class="pr-sec" aria-labelledby="credH">
     <div class="pr-sec-head">
-      <p class="eyb">How credits work</p>
+      <p class="ui-eyebrow">How credits work</p>
       <h2 id="credH">Every button tells you the cost <em>before you click.</em></h2>
       <p class="sub-copy">Reading, editing your own words, and organising applications never use credits. A credit is only spent when AI Job Mixer generates, coaches or publishes.</p>
     </div>
 
     <div class="cred-grid">
-      <div class="cred-item">
+      <div class="ui-card cred-item">
         <div class="cred-row"><b>Publish a portfolio</b><span class="cred-cost">1 credit</span></div>
         <p>Pushes your draft live with your QR card. Fixing a typo on your record afterwards is free.</p>
       </div>
-      <div class="cred-item">
+      <div class="ui-card cred-item">
         <div class="cred-row"><b>Practice interview session</b><span class="cred-cost">2 credits</span></div>
         <p>A calibrated multi-question round with Sunil plus a saved final pack linked to your track.</p>
       </div>
-      <div class="cred-item">
+      <div class="ui-card cred-item">
         <div class="cred-row"><b>Tailor CV or cover letter</b><span class="cred-cost">1 credit</span></div>
         <p>Compares one job against your approved record and suggests line-by-line edits with sources.</p>
       </div>
-      <div class="cred-item">
+      <div class="ui-card cred-item">
         <div class="cred-row"><b>LinkedIn or salary script</b><span class="cred-cost">1 credit</span></div>
         <p>Generates Headline &amp; About options or a tailored offer-negotiation script.</p>
       </div>
-      <div class="cred-item">
+      <div class="ui-card cred-item">
         <div class="cred-row"><b>Your record &amp; Files library</b><span class="cred-cost free">0 credits</span></div>
         <p>Uploading CVs, resolving date conflicts, editing roles, and exporting your own data are always free.</p>
       </div>
-      <div class="cred-item">
+      <div class="ui-card cred-item">
         <div class="cred-row"><b>Find jobs &amp; My record shelf</b><span class="cred-cost free">0 credits</span></div>
         <p>Searching jobs, checking sponsorship signals, and moving tracks on your shelf never cost credits.</p>
       </div>
@@ -1309,7 +1316,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
   <!-- 3 · Comparison table -->
   <section class="pr-sec" aria-labelledby="cmpH">
     <div class="pr-sec-head">
-      <p class="eyb">Compare plans</p>
+      <p class="ui-eyebrow">Compare plans</p>
       <h2 id="cmpH">What comes with each plan.</h2>
       <p class="sub-copy">All limits and prices below are prototype placeholders.</p>
     </div>
@@ -1347,12 +1354,12 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
   <!-- 4 · Short FAQ with accordion -->
   <section class="pr-sec" aria-labelledby="faqH">
     <div class="pr-sec-head">
-      <p class="eyb">Questions</p>
+      <p class="ui-eyebrow">Questions</p>
       <h2 id="faqH">Plain answers <em>before you pay.</em></h2>
     </div>
 
     <div class="faq-list" id="faqList">
-      <div class="faq-item">
+      <div class="ui-card faq-item">
         <h3>
           <button class="faq-btn" type="button" aria-expanded="true" aria-controls="fq1" id="fqb1">
             <span>What happens if I pause my job search?</span>
@@ -1364,7 +1371,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
         </div>
       </div>
 
-      <div class="faq-item">
+      <div class="ui-card faq-item">
         <h3>
           <button class="faq-btn" type="button" aria-expanded="false" aria-controls="fq2" id="fqb2">
             <span>Does my published portfolio stay online if I move back to Free?</span>
@@ -1376,7 +1383,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
         </div>
       </div>
 
-      <div class="faq-item">
+      <div class="ui-card faq-item">
         <h3>
           <button class="faq-btn" type="button" aria-expanded="false" aria-controls="fq3" id="fqb3">
             <span>Can I top up credits without changing plans?</span>
@@ -1388,7 +1395,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
         </div>
       </div>
 
-      <div class="faq-item">
+      <div class="ui-card faq-item">
         <h3>
           <button class="faq-btn" type="button" aria-expanded="false" aria-controls="fq4" id="fqb4">
             <span>Are these the final live prices?</span>

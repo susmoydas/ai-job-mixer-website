@@ -1154,6 +1154,13 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
   .sp-contact-grid,.sp-form-row{grid-template-columns:minmax(0,1fr)}
 }
 </style>
+<style>
+/* round 10: page on ui components */
+.cx-head{margin-bottom:28px}.cx-head .ui-body{margin-top:12px}.cx-head .ui-h1{margin:0}
+main .ui-card{background:#fff!important;border:1px solid var(--line)!important;border-radius:16px!important}
+main .ui-h2{font:600 22px/1.2 var(--f-display)!important;margin:0!important}
+main .head-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+</style>
 </head>
 <body class="no-side">
 <script>(function(){var s=null;try{s=localStorage.getItem('aijm_signed');}catch(e){}if(s==='1')document.body.classList.add('signed');})();</script>
@@ -1176,11 +1183,11 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
 <main id="top" class="pad sp-main">
   <p class="sp-back"><a class="link" href="../aijm-combined.html"><span class="hgi-stroke hgi-arrow-left-02" aria-hidden="true"></span> Back to home</a></p>
 
-  <div class="tool-head sp-head">
+  <div class="tool-head cx-head sp-head">
     <div>
-      <p class="eyb">Support</p>
-      <h1>Help &amp; contact. <em>Real answers, plain words.</em></h1>
-      <p class="lead">Search common questions about your record, CVs, Portfolio Studio or credits — or send a message below.</p>
+      <p class="ui-eyebrow">Support</p>
+      <h1 class="ui-h1">Help &amp; contact. <em>Real answers, plain words.</em></h1>
+      <p class="ui-body lead">Search common questions about your record, CVs, Portfolio Studio or credits — or send a message below.</p>
     </div>
   </div>
 
@@ -1190,8 +1197,8 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
       <label for="supSearch">Search help topics &amp; answers</label>
       <input id="supSearch" type="search" placeholder="Try “conflict”, “visibility”, “credits”, or “delete my record”…">
     </div>
-    <button class="btn btn-ink" type="submit">Search</button>
-    <button class="btn btn-ghost" type="button" id="supClear" hidden>Clear filter</button>
+    <button class="ui-btn ui-btn--primary" type="submit">Search</button>
+    <button class="ui-btn ui-btn--secondary" type="button" id="supClear" hidden>Clear filter</button>
     <div class="sp-search-meta">
       <span id="supStatus" aria-live="polite">Showing all 6 topics and 6 answers</span>
       <a class="link" href="#contactSec" style="min-height:32px;font-size:14.5px">Jump to contact form <span class="hgi-stroke hgi-arrow-down-02" aria-hidden="true"></span></a>
@@ -1202,49 +1209,49 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
   <section class="sp-sec" aria-labelledby="topH">
     <div class="sp-sec-head">
       <div>
-        <p class="eyb">Browse by area</p>
+        <p class="ui-eyebrow">Browse by area</p>
         <h2 id="topH">Popular topics</h2>
       </div>
-      <button class="textbtn" type="button" id="showAllTopics" hidden>Show all topics</button>
+      <button class="ui-btn ui-btn--quiet ui-btn--sm textbtn" type="button" id="showAllTopics" hidden>Show all topics</button>
     </div>
 
     <div class="sp-topics" id="topicGrid">
-      <button class="tc sp-topic" type="button" data-topic="Record &amp; files" aria-pressed="false">
+      <button class="ui-card tc sp-topic" type="button" data-topic="Record &amp; files" aria-pressed="false">
         <small><span class="hgi-stroke hgi-user" aria-hidden="true"></span>Side B · Profile</small>
         <strong>Your record &amp; files</strong>
         <span>Uploading CVs, resolving date conflicts, and approving what goes into your profile.</span>
         <i>Filter answers <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i>
       </button>
 
-      <button class="tc sp-topic" type="button" data-topic="CV &amp; letters" aria-pressed="false">
+      <button class="ui-card tc sp-topic" type="button" data-topic="CV &amp; letters" aria-pressed="false">
         <small><span class="hgi-stroke hgi-file-edit" aria-hidden="true"></span>Side A · Documents</small>
         <strong>CVs, tailoring &amp; letters</strong>
         <span>Accepting or rejecting edits, source links, and matching against one CV vs your whole profile.</span>
         <i>Filter answers <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i>
       </button>
 
-      <button class="tc b sp-topic" type="button" data-topic="Portfolio Studio" aria-pressed="false">
+      <button class="ui-card tc b sp-topic" type="button" data-topic="Portfolio Studio" aria-pressed="false">
         <small><span class="hgi-stroke hgi-album-02" aria-hidden="true"></span>Side B · Identity</small>
         <strong>Portfolio Studio &amp; sharing</strong>
         <span>Public vs Link-only vs Private draft, custom slugs, and digital contact cards.</span>
         <i>Filter answers <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i>
       </button>
 
-      <button class="tc sp-topic" type="button" data-topic="Interview &amp; salary" aria-pressed="false">
+      <button class="ui-card tc sp-topic" type="button" data-topic="Interview &amp; salary" aria-pressed="false">
         <small><span class="hgi-stroke hgi-bubble-chat" aria-hidden="true"></span>Side A · Practice</small>
         <strong>Sunil &amp; salary prep</strong>
         <span>Calibrating mock interviews, voice answers, and market salary ranges.</span>
         <i>Filter answers <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i>
       </button>
 
-      <button class="tc l sp-topic" type="button" data-topic="Credits &amp; billing" aria-pressed="false">
+      <button class="ui-card tc l sp-topic" type="button" data-topic="Credits &amp; billing" aria-pressed="false">
         <small><span class="hgi-stroke hgi-credit-card" aria-hidden="true"></span>Account</small>
         <strong>Credits &amp; plans</strong>
         <span>What uses credits, what stays free forever, rollover rules, and cancelling.</span>
         <i>Filter answers <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span></i>
       </button>
 
-      <button class="tc l sp-topic" type="button" data-topic="Privacy &amp; data" aria-pressed="false">
+      <button class="ui-card tc l sp-topic" type="button" data-topic="Privacy &amp; data" aria-pressed="false">
         <small><span class="hgi-stroke hgi-shield-01" aria-hidden="true"></span>Privacy</small>
         <strong>Exporting or deleting data</strong>
         <span>Downloading your full record, removing old uploads, or closing your account.</span>
@@ -1257,13 +1264,13 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
   <section class="sp-sec" aria-labelledby="faqH">
     <div class="sp-sec-head">
       <div>
-        <p class="eyb">Common questions</p>
+        <p class="ui-eyebrow">Common questions</p>
         <h2 id="faqH">Frequently asked <em>questions.</em></h2>
       </div>
     </div>
 
     <div class="sp-faq" id="supFaq">
-      <div class="faq-item" data-cat="Record &amp; files">
+      <div class="ui-card faq-item" data-cat="Record &amp; files">
         <h3>
           <button class="faq-btn" type="button" aria-expanded="true" aria-controls="sf1" id="sfb1">
             <span>Two of my CVs have different dates for the same job. What happens?</span>
@@ -1276,7 +1283,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
         </div>
       </div>
 
-      <div class="faq-item" data-cat="CV &amp; letters">
+      <div class="ui-card faq-item" data-cat="CV &amp; letters">
         <h3>
           <button class="faq-btn" type="button" aria-expanded="false" aria-controls="sf2" id="sfb2">
             <span>Will the CV or cover letter tool ever add a skill I don’t have?</span>
@@ -1289,7 +1296,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
         </div>
       </div>
 
-      <div class="faq-item" data-cat="Portfolio Studio">
+      <div class="ui-card faq-item" data-cat="Portfolio Studio">
         <h3>
           <button class="faq-btn" type="button" aria-expanded="false" aria-controls="sf3" id="sfb3">
             <span>Who can see my portfolio while I’m still building it?</span>
@@ -1302,7 +1309,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
         </div>
       </div>
 
-      <div class="faq-item" data-cat="Interview &amp; salary">
+      <div class="ui-card faq-item" data-cat="Interview &amp; salary">
         <h3>
           <button class="faq-btn" type="button" aria-expanded="false" aria-controls="sf4" id="sfb4">
             <span>Are my voice interview answers recorded or shared anywhere?</span>
@@ -1315,7 +1322,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
         </div>
       </div>
 
-      <div class="faq-item" data-cat="Credits &amp; billing">
+      <div class="ui-card faq-item" data-cat="Credits &amp; billing">
         <h3>
           <button class="faq-btn" type="button" aria-expanded="false" aria-controls="sf5" id="sfb5">
             <span>What if a generated draft isn’t useful — do I lose the credit?</span>
@@ -1328,7 +1335,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
         </div>
       </div>
 
-      <div class="faq-item" data-cat="Privacy &amp; data">
+      <div class="ui-card faq-item" data-cat="Privacy &amp; data">
         <h3>
           <button class="faq-btn" type="button" aria-expanded="false" aria-controls="sf6" id="sfb6">
             <span>How do I export my record or delete my account?</span>
@@ -1352,7 +1359,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
   <section class="sp-sec" id="contactSec" aria-labelledby="cntH">
     <div class="sp-sec-head">
       <div>
-        <p class="eyb">Write to us</p>
+        <p class="ui-eyebrow">Write to us</p>
         <h2 id="cntH">Send a message. <em>A person reads it.</em></h2>
       </div>
     </div>
@@ -1393,22 +1400,22 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
           </div>
 
           <div class="sp-submit">
-            <button class="btn btn-ink" type="submit">Send message</button>
+            <button class="ui-btn ui-btn--primary" type="submit">Send message</button>
             <span class="note">Prototype form · nothing is sent over the network.</span>
           </div>
         </form>
 
         <div class="sp-ok" id="supSuccess" role="status" aria-live="polite" hidden>
-          <span class="status" style="--dot:var(--ok)">Message recorded (prototype)</span>
+          <span class="ui-chip ui-status status" style="--dot:var(--ok)">Message recorded (prototype)</span>
           <h3>Thanks — we’ve got your note.</h3>
           <p>In production this creates a support ticket and sends a copy to your email, usually answered within one working day.</p>
           <div class="sp-sum" id="supSummary"></div>
-          <button class="btn btn-ghost" type="button" id="supReset">Send another message</button>
+          <button class="ui-btn ui-btn--secondary" type="button" id="supReset">Send another message</button>
         </div>
       </div>
 
       <aside class="sp-aside" aria-label="Before you write">
-        <p class="eyb">Good to know</p>
+        <p class="ui-eyebrow">Good to know</p>
         <h3>We never look at your private drafts unless you ask.</h3>
         <p>Your shelf notes, unshared CVs and draft portfolios are private by default. If you’re reporting a bug on a specific role or file, name the tool so we know where to look.</p>
         <ul>

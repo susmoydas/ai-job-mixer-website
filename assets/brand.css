@@ -133,3 +133,4 @@ main button:not(.pill):not([role="tab"]):not([role="switch"]):not(.swatch):not(.
 /* icons a touch bigger and consistent */
 .sidebar .ic{width:20px!important;height:20px!important;stroke-width:1.7!important}
 [class*="hgi-"]{-webkit-font-smoothing:antialiased}
+.ob-top .wm,.ob-top .wm-t{color:var(--plum)!important}.ob-top .wm em{color:var(--mauve-ink)!important}
