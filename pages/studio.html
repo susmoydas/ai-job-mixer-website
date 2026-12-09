@@ -1206,7 +1206,7 @@ const visitor = on => { document.body.classList.toggle('visitor', on); if (on) {
 $('#toVisitor').addEventListener('click', () => visitor(true));
 $('#copyLink').addEventListener('click', () => { const t = 'https://' + url(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => say('Link copied'), () => say(t)); });
 $('#toStudio').addEventListener('click', () => visitor(false));
-$('#publish').addEventListener('click', e => { if (S.vis === 'Draft') { say('It’s set to Private draft. Choose Public or Link only in Share to publish.'); return; } e.currentTarget.innerHTML = 'Published ✓'; $('#saveState').textContent = 'Live · just now'; say(`Published. Live at <b>${url()}</b>. 1 credit used.`); setTimeout(() => $('#publish').innerHTML = 'Publish <span class="credits">1 credit</span>', 2600); });
+$('#publish').addEventListener('click', e => { if (S.vis === 'Draft') { say('It’s set to Private draft. Choose Public or Link only in Share to publish.'); return; } e.currentTarget.innerHTML = 'Published <span class="hgi-stroke hgi-tick-02" aria-hidden="true"></span>'; $('#saveState').textContent = 'Live · just now'; say(`Published. Live at <b>${url()}</b>. 1 credit used.`); setTimeout(() => $('#publish').innerHTML = 'Publish <span class="credits">1 credit</span>', 2600); });
 
 function drawAll() { drawCats(); drawStyle(); drawContent(); drawMedia(); drawShare(); renderPF(); applyTheme(); }
 drawAll();

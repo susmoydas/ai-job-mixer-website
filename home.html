@@ -1460,9 +1460,9 @@ body.signed .authbar{--sgn:1}
             <div class="card">
               <p class="eyb" style="padding:16px 18px 0">What the role asks for</p>
               <ul class="reqs" id="tReqs">
-                <li><span class="ic">✓</span><span>Product discovery<small>In your record: Project Lead, Fieldnote Labs</small></span></li>
-                <li><span class="ic">✓</span><span>Roadmaps<small>In your record: 2 projects</small></span></li>
-                <li><span class="ic">✓</span><span>Stakeholder workshops<small>In your record: fortnightly workshops</small></span></li>
+                <li><span class="ic"><span class="hgi-stroke hgi-tick-02" aria-hidden="true"></span></span><span>Product discovery<small>In your record: Project Lead, Fieldnote Labs</small></span></li>
+                <li><span class="ic"><span class="hgi-stroke hgi-tick-02" aria-hidden="true"></span></span><span>Roadmaps<small>In your record: 2 projects</small></span></li>
+                <li><span class="ic"><span class="hgi-stroke hgi-tick-02" aria-hidden="true"></span></span><span>Stakeholder workshops<small>In your record: fortnightly workshops</small></span></li>
                 <li class="no"><span class="ic">–</span><span>B2B pricing<small>Not in your record. We won’t add it. Mention it in your letter if you have experience.</small></span></li>
               </ul>
             </div>
@@ -2511,7 +2511,7 @@ body.signed .authbar{--sgn:1}
       <p class="desc">${j.desc}</p>
       <h3>Why it fits</h3>
       <p class="how">Matched against ${SRC_NAME[fState.src]}. The percentage is how much of the role’s requirements that covers, weighted by how central each one is.</p>
-      ${rs.length ? `<ul class="reasons">${rs.map(r => `<li>✓ ${r[0]}<small>From ${r[1]}</small></li>`).join('')}</ul>` : '<p class="how">Nothing in this source matches strongly. Try matching against your whole profile.</p>'}
+      ${rs.length ? `<ul class="reasons">${rs.map(r => `<li><span class="hgi-stroke hgi-tick-02" aria-hidden="true"></span> ${r[0]}<small>From ${r[1]}</small></li>`).join('')}</ul>` : '<p class="how">Nothing in this source matches strongly. Try matching against your whole profile.</p>'}
       <h3>Visa sponsorship</h3>
       <div class="visa-box">${visaChip(j)}<p>${j.visa[1]}</p><p class="how">A signal from the posting, public sponsor registers and past hiring. Always confirm with the employer.</p></div>
       <h3>What’s missing</h3>
@@ -2557,7 +2557,7 @@ body.signed .authbar{--sgn:1}
     $('#tEyb').textContent = `Tailoring for · from track ${String(j.track).padStart(2, '0')}`;
     $('#tTitle').textContent = `${j.role.split(' · ')[0]}, ${j.co}`;
     $('#tMeta').textContent = `${j.loc} · ${j.mode} · saved from Find jobs`;
-    $('#tReqs').innerHTML = j.reasons.map(r => `<li><span class="ic">✓</span><span>${r[0]}<small>From ${r[1]}</small></span></li>`).join('') + j.gaps.map(g => `<li class="no"><span class="ic">–</span><span>${g}<small>Not in your profile. We won’t add it. Mention it in your letter if you have experience.</small></span></li>`).join('');
+    $('#tReqs').innerHTML = j.reasons.map(r => `<li><span class="ic"><span class="hgi-stroke hgi-tick-02" aria-hidden="true"></span></span><span>${r[0]}<small>From ${r[1]}</small></span></li>`).join('') + j.gaps.map(g => `<li class="no"><span class="ic">–</span><span>${g}<small>Not in your profile. We won’t add it. Mention it in your letter if you have experience.</small></span></li>`).join('');
     location.hash = 'tailor';
   }
   $('#fForm').addEventListener('submit', e => { e.preventDefault(); renderFind(); say('Search updated. The link above opens these exact results.'); });
@@ -2646,7 +2646,7 @@ body.signed .authbar{--sgn:1}
   }));
   /* tracks */
   function trackList() {
-    $('#ivTrackList').innerHTML = IVTRACKS.map((t, k) => `<li><button type="button" role="checkbox" aria-checked="${iv.sel.has(t.id)}" data-tr="${t.id}"><span class="tn">${String(k + 1).padStart(2, '0')}</span><span><b>${t.t}</b><small>${t.q}</small></span>${t.rec ? '<span class="rec">Recommended</span>' : '<span></span>'}<span class="tick" aria-hidden="true">✓</span></button></li>`).join('');
+    $('#ivTrackList').innerHTML = IVTRACKS.map((t, k) => `<li><button type="button" role="checkbox" aria-checked="${iv.sel.has(t.id)}" data-tr="${t.id}"><span class="tn">${String(k + 1).padStart(2, '0')}</span><span><b>${t.t}</b><small>${t.q}</small></span>${t.rec ? '<span class="rec">Recommended</span>' : '<span></span>'}<span class="tick hgi-stroke hgi-tick-02" aria-hidden="true"></span></button></li>`).join('');
     $$('#ivTrackList button').forEach(b => b.addEventListener('click', () => { const id = b.dataset.tr; iv.sel.has(id) ? iv.sel.delete(id) : iv.sel.add(id); b.setAttribute('aria-checked', String(iv.sel.has(id))); qCount(); iv.qs = []; }));
     qCount();
   }
@@ -2663,7 +2663,7 @@ body.signed .authbar{--sgn:1}
     $('#ivQ').textContent = q.q; $('#ivTests').textContent = 'Tests: ' + q.tests; $('#ivTag').textContent = q.tag;
     $('#ivAns').value = iv.done[iv.i]?.a || ''; $('#ivFb').hidden = true; $('#ivErr').hidden = true;
     $('#ivCal').textContent = calText();
-    $('#ivPlan').innerHTML = iv.qs.map((x, k) => `<li tabindex="0" role="button" data-q="${k}" aria-current="${k === iv.i}"><span>${x.q}<br><small>${x.tag}</small></span>${iv.done[k] ? '<span class="done">✓</span>' : ''}</li>`).join('');
+    $('#ivPlan').innerHTML = iv.qs.map((x, k) => `<li tabindex="0" role="button" data-q="${k}" aria-current="${k === iv.i}"><span>${x.q}<br><small>${x.tag}</small></span>${iv.done[k] ? '<span class="done hgi-stroke hgi-tick-02" aria-hidden="true"></span>' : ''}</li>`).join('');
     $$('#ivPlan li').forEach(li => { const go = () => { iv.i = +li.dataset.q; ivRender(); }; li.addEventListener('click', go); li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); });
     $('#ivStories').innerHTML = STORIES.map(st => `<li><b>${st[0]}</b><small>${st[1]}</small></li>`).join('');
   }
@@ -2688,12 +2688,12 @@ body.signed .authbar{--sgn:1}
     const hits = Object.values(has).filter(Boolean).length;
     iv.done[iv.i] = { a, level: hits >= 4 ? 'Strong' : hits >= 2 ? 'Solid' : 'Needs work' };
     $('#ivFb').innerHTML = `<p class="eyb">Sunil’s feedback · ${iv.done[iv.i].level}</p>
-      <div class="star" aria-label="Answer structure">${Object.entries(has).map(([k, v]) => `<span class="${v ? 'on' : ''}">${v ? '✓' : '○'} ${k}</span>`).join('')}</div>
+      <div class="star" aria-label="Answer structure">${Object.entries(has).map(([k, v]) => `<span class="${v ? 'on' : ''}">${v ? '<span class="hgi-stroke hgi-tick-02" aria-hidden="true"></span>' : '<span class="hgi-stroke hgi-circle" aria-hidden="true"></span>'} ${k}</span>`).join('')}</div>
       <div class="fb-cols"><div><b>What worked</b><p>${q.worked}</p></div><div><b>Make it stronger</b><p>${q.stronger}</p></div></div>
       <p class="try">${q.tryit}<small>Built from your record: ${q.src}</small></p>
       <div class="iv-acts"><button class="btn btn-lav btn-sm" type="button" id="ivNext">${iv.i < iv.qs.length - 1 ? 'Next question' : 'See your final pack'}</button><button class="btn btn-ghost btn-sm" type="button" id="ivRetry">Try again</button></div>`;
     $('#ivFb').hidden = false; $('#ivAnswered').textContent = `${Object.keys(iv.done).length} answered`;
-    $$('#ivPlan li')[iv.i].insertAdjacentHTML('beforeend', '<span class="done">✓</span>');
+    $$('#ivPlan li')[iv.i].insertAdjacentHTML('beforeend', '<span class="done hgi-stroke hgi-tick-02" aria-hidden="true"></span>');
     $('#ivNext').addEventListener('click', () => { if (iv.i < iv.qs.length - 1) { iv.i++; ivRender(); } else ivGo(5); });
     $('#ivRetry').addEventListener('click', () => { $('#ivFb').hidden = true; $('#ivAns').focus(); });
   });

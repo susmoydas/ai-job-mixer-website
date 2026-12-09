@@ -3,13 +3,16 @@
 :root{--ease-out:cubic-bezier(.2,.7,.2,1);--dur:180ms;--stroke:1px;--focus:0 0 0 3px rgba(206,182,214,.55)}
 
 /* Wordmark: record mark + Inter Tight / Newsreader italic, same pairing as the hero */
-.wm{display:inline-flex!important;align-items:center;gap:10px;letter-spacing:0!important;text-transform:none!important;font:600 19px/1 var(--f-display)!important}
-.wm-mark{width:30px;height:30px;flex:none;display:block;transition:transform 600ms var(--ease-out)}
+.wm{display:inline-flex!important;align-items:center;gap:10px;letter-spacing:0!important;text-transform:none!important;font:700 19px/1 var(--f-display)!important;text-decoration:none!important}
+.wm-mark{width:32px!important;height:32px!important;flex:none;display:block;transition:transform 600ms var(--ease-out)}
 .wm:hover .wm-mark{transform:rotate(-14deg)}
-.wm-t{letter-spacing:-.02em;white-space:nowrap}
-.wm-t em{font:italic 400 1.12em/1 var(--f-serif);letter-spacing:-.01em;color:var(--lavender)}
-.nav .wm,.sidebar .wm{color:var(--cream)!important}
-.st-top .wm-t em,.on-light .wm-t em{color:var(--mauve-ink)}
+.wm-t{letter-spacing:-.025em;white-space:nowrap;line-height:1}
+.wm-t em{font:italic 400 1.1em/1 var(--f-serif);letter-spacing:0;color:var(--lavender);margin-left:.04em}
+/* Dark surfaces: cream + lavender. Light surfaces: plum + mauve ink */
+.nav .wm,.sidebar .wm,.stage .wm{color:var(--cream)!important}
+.q-top .wm,.ob-top .wm,.st-top .wm,.on-light .wm,.top .wm{color:var(--plum)!important}
+.q-top .wm-t em,.ob-top .wm-t em,.st-top .wm-t em,.on-light .wm-t em{color:var(--mauve-ink)!important}
+.sidebar .side-top .wm{padding:4px 2px!important}
 .rail .sidebar .wm{justify-content:center;padding:0!important}
 .rail .sidebar .wm-t{display:none}
 
@@ -133,7 +136,7 @@ main button:not(.pill):not([role="tab"]):not([role="switch"]):not(.swatch):not(.
 /* icons a touch bigger and consistent */
 .sidebar .ic{width:20px!important;height:20px!important;stroke-width:1.7!important}
 [class*="hgi-"]{-webkit-font-smoothing:antialiased}
-.ob-top .wm,.ob-top .wm-t{color:var(--plum)!important}.ob-top .wm em{color:var(--mauve-ink)!important}
+
 /* round 11: home sections follow ui.css */
 .home-view .hcard{border-radius:16px!important;border:1px solid var(--line)!important;background:#FFFAF0!important}
 .home-view .hbtn{min-height:44px!important;height:44px;padding:0 20px!important;border-radius:999px!important;border:1px solid var(--plum)!important;background:var(--plum)!important;color:var(--cream)!important;font:600 15px/1 var(--f-display)!important;gap:8px}
@@ -157,7 +160,7 @@ main button:not(.pill):not([role="tab"]):not([role="switch"]):not(.swatch):not(.
 }
 @media (max-width:760px){body:not(.signed) .nav a.n.so[href*="sign-in"]{display:inline-flex!important;align-items:center;min-height:40px;padding:0 10px;color:var(--cream);font:600 14px var(--f-display);text-decoration:none}}
 @media (max-width:760px){.nav a.n,.nav .cta{white-space:nowrap!important}.nav .cta.so{padding:0 14px!important;font-size:14px!important}}
-@media (max-width:400px){.nav .wm-t{font-size:15px!important}.nav .wm-mark{width:26px!important;height:26px!important}}
+@media (max-width:400px){.nav .wm-t{font-size:15px!important}.nav .wm-mark{width:28px!important;height:28px!important}}
 /* no flash of the old, uncleaned UI: reveal once auth.js has cleaned (fallback after 1.2s) */
 /* smooth arrival: hide until cleaned, then fade in; cross-page view transitions */
 @keyframes aijmShow{to{opacity:1}}
@@ -284,3 +287,10 @@ html .ws .vinyl .lb::after,html .ws .platter .lb::after{content:""!important;pos
 /* segmented "pills" that pick an option read as a control, not a heading */
 .ws .page .pills{gap:8px}
 .ws .page .pills .pill{height:36px;padding:0 16px;font:500 14px/1 var(--f-ui)!important}
+
+/* Brand rule: never all-caps. Sentence case everywhere, no tracked-out labels. */
+*,*::before,*::after{text-transform:none!important;font-variant-caps:normal!important}
+
+/* One logo per screen: when the workspace sidebar shows the mark, the top nav does not repeat it */
+body:has(.sidebar:not([hidden])) .nav .wm{visibility:hidden}
+@media (max-width:900px){body:has(.sidebar) .nav .wm{visibility:visible}}
