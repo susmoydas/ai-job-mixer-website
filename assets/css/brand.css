@@ -568,3 +568,30 @@ html body [class^="hgi-"]:where(:not([style*="font-size"])){min-width:1em}
 }
 /* founder story on the landing page is plain text, not a card */
 html body main .hs-main .story{background:none!important;border:0!important;border-radius:0!important;padding:0!important}
+/* sign-in / dark auth pages keep their dark card */
+html body main.side.side.side .card.card.card{background:#1d1220!important;border:1px solid rgba(247,238,220,.12)!important}
+@media (max-width:640px){
+  html body main.side.side.side .card.card.card{padding:24px 20px!important;border-radius:24px!important}
+  html body main.side{padding:20px 16px 32px!important}
+}
+/* ===== Landing on phones ===== */
+@media (max-width:900px){
+  html body #homeStage{display:none!important}
+  html body header.nav{background:#120a14!important;border-bottom:1px solid rgba(247,238,220,.08)}
+  html body header.nav .nav-in{display:flex!important;align-items:center!important;gap:10px!important;height:56px;padding:0 16px!important}
+  html body header.nav .wm{display:inline-flex!important;align-items:center;gap:8px;order:0;margin-right:auto;color:#F7EEDC}
+  html body header.nav .wm-mark{width:28px;height:28px}
+  html body header.nav .wm-t{font:700 16px "Inter Tight",Inter,sans-serif;color:#F7EEDC}
+  html body header.nav .n,html body header.nav .cta{display:none!important}
+  html body header.nav .av{order:1}
+  html body header.nav .navmenu{order:2;width:40px;height:40px;padding:0!important;display:grid!important;place-items:center;border-radius:999px;border:1px solid rgba(247,238,220,.25);background:transparent;color:#F7EEDC;font-size:20px}
+  html body .home-view .topbar{background:#F7EEDC!important}
+}
+@media (max-width:900px){
+  html body header.nav .wm{visibility:visible!important;opacity:1!important}
+  html body.h-host #home #tabsStage .tab,html body #tabsStage .tab{height:32px!important;font-size:12px!important;padding:0 10px 0 8px!important;gap:6px!important;max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html body #tabsStage{overflow:hidden!important}
+  html body .un-in{flex-direction:column!important;align-items:flex-start!important;gap:12px!important;padding:18px!important;margin:0 16px!important}
+  html body .un-in > *{max-width:100%!important}
+  html body .un-in .un-btn,html body .un-in a,html body .un-in button{width:100%;justify-content:center}
+}
