@@ -1120,7 +1120,15 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
 .cx-foot{margin-top:auto;padding-top:8px}
 @media (max-width:600px){.cx-bar-row{flex-direction:column;align-items:flex-start}.cx-gaps{margin-bottom:24px}.cx-head{margin-bottom:20px}}
 </style>
-</head>
+<style>
+.cx-grid{align-items:stretch}
+.cx-card{display:flex!important;flex-direction:column!important;gap:8px}
+.cx-card .cx-t{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;margin:6px 0 0}
+.cx-card .cx-gap{display:flex;align-items:center;gap:6px;margin:4px 0 0;font:500 14px Inter,sans-serif;color:#2D1A30;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cx-card .cx-prog{display:flex;align-items:center;gap:10px;min-height:24px;margin-top:4px}
+.cx-card .cx-prog.cx-none .ui-meta{color:#6B5270}
+.cx-card .cx-foot{margin-top:auto!important;padding-top:12px;display:flex;gap:8px;align-items:center}
+</style></head>
 <body class="signed">
 <script>(function(){try{if(localStorage.getItem('aijm_signed')!=='1')location.replace('sign-in.html');}catch(e){}})();</script>
 
@@ -1187,7 +1195,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
         </header>
 
         <section class="ui-card ui-card--cream cx-gaps" aria-labelledby="gapsT">
-          <div class="ui-card__head"><h2 class="ui-card__title" id="gapsT">Gaps in your record</h2><span class="ui-meta">5 gaps · example</span></div>
+          <div class="ui-card__head"><h2 class="ui-card__title" id="gapsT">Your gaps</h2><span class="ui-meta">Each course below closes one of these</span></div>
           <div class="cx-chips"><span class="ui-chip ui-chip--line">B2B pricing</span><span class="ui-chip ui-chip--line">SQL</span><span class="ui-chip ui-chip--line">Managing a team</span><span class="ui-chip ui-chip--line">Dutch (B2)</span><span class="ui-chip ui-chip--line">Healthcare context</span></div>
         </section>
 
@@ -1198,7 +1206,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
             <button type="button" aria-pressed="false" data-state="saved">Saved</button>
             <button type="button" aria-pressed="false" data-state="completed">Completed</button>
           </div>
-          <span class="ui-meta">Example courses</span>
+          
         </div>
 
         <div class="cx-grid" id="courseGrid">
@@ -1206,7 +1214,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
             <div class="cx-top"><span class="ui-row__ic hgi-stroke hgi-chart-increase" aria-hidden="true"></span><span class="ui-meta">Coursera</span></div>
             <h2 class="cx-t">Product pricing for B2B SaaS</h2>
             <p class="ui-meta cx-m">4 weeks · Intermediate</p>
-            <span class="ui-chip">Closes: B2B pricing</span>
+            <p class="cx-gap"><span class="hgi-stroke hgi-target-02" aria-hidden="true"></span>Closes: B2B pricing</p>
             <div class="cx-prog"><div class="cx-bar"><i style="width:40%"></i></div><span class="ui-meta">40%</span></div>
             <div class="cx-foot"><button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-act="continue" data-ic="1">Continue<span class="hgi-stroke hgi-arrow-right-01" aria-hidden="true"></span></button></div>
           </article>
@@ -1214,15 +1222,15 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
             <div class="cx-top"><span class="ui-row__ic hgi-stroke hgi-database-02" aria-hidden="true"></span><span class="ui-meta">DataCamp</span></div>
             <h2 class="cx-t">SQL for product people</h2>
             <p class="ui-meta cx-m">3 weeks · Beginner</p>
-            <span class="ui-chip">Closes: SQL</span>
+            <p class="cx-gap"><span class="hgi-stroke hgi-target-02" aria-hidden="true"></span>Closes: SQL</p>
             
-            <div class="cx-foot"><button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-act="save" aria-pressed="true" data-ic="1"><span class="hgi-stroke hgi-bookmark-02" aria-hidden="true"></span><span class="lbl">Saved</span></button></div>
+            <div class="cx-prog cx-none"><span class="ui-meta">Not started</span></div><div class="cx-foot"><button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-act="continue" data-ic="1">Start<span class="hgi-stroke hgi-arrow-right-01" aria-hidden="true"></span></button><button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-act="save" aria-pressed="true" data-ic="1"><span class="hgi-stroke hgi-bookmark-02" aria-hidden="true"></span><span class="lbl">Saved</span></button></div>
           </article>
           <article class="ui-card course cx-card" data-state="in progress" data-orig="in progress">
             <div class="cx-top"><span class="ui-row__ic hgi-stroke hgi-user-group" aria-hidden="true"></span><span class="ui-meta">LinkedIn Learning</span></div>
             <h2 class="cx-t">Leading without authority</h2>
             <p class="ui-meta cx-m">2 weeks · Intermediate</p>
-            <span class="ui-chip">Closes: Managing a team</span>
+            <p class="cx-gap"><span class="hgi-stroke hgi-target-02" aria-hidden="true"></span>Closes: Managing a team</p>
             <div class="cx-prog"><div class="cx-bar"><i style="width:65%"></i></div><span class="ui-meta">65%</span></div>
             <div class="cx-foot"><button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-act="continue" data-ic="1">Continue<span class="hgi-stroke hgi-arrow-right-01" aria-hidden="true"></span></button></div>
           </article>
@@ -1230,25 +1238,25 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
             <div class="cx-top"><span class="ui-row__ic hgi-stroke hgi-translate" aria-hidden="true"></span><span class="ui-meta">Babel</span></div>
             <h2 class="cx-t">Dutch for work, level B2</h2>
             <p class="ui-meta cx-m">12 weeks · Advanced</p>
-            <span class="ui-chip">Closes: Dutch (B2)</span>
+            <p class="cx-gap"><span class="hgi-stroke hgi-target-02" aria-hidden="true"></span>Closes: Dutch (B2)</p>
             
-            <div class="cx-foot"><button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-act="save" aria-pressed="true" data-ic="1"><span class="hgi-stroke hgi-bookmark-02" aria-hidden="true"></span><span class="lbl">Saved</span></button></div>
+            <div class="cx-prog cx-none"><span class="ui-meta">Not started</span></div><div class="cx-foot"><button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-act="continue" data-ic="1">Start<span class="hgi-stroke hgi-arrow-right-01" aria-hidden="true"></span></button><button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-act="save" aria-pressed="true" data-ic="1"><span class="hgi-stroke hgi-bookmark-02" aria-hidden="true"></span><span class="lbl">Saved</span></button></div>
           </article>
           <article class="ui-card course cx-card" data-state="completed" data-orig="completed">
             <div class="cx-top"><span class="ui-row__ic hgi-stroke hgi-hospital-01" aria-hidden="true"></span><span class="ui-meta">FutureLearn</span></div>
             <h2 class="cx-t">Research in healthcare</h2>
             <p class="ui-meta cx-m">5 weeks · Intermediate</p>
-            <span class="ui-chip">Closes: Healthcare context</span>
+            <p class="cx-gap"><span class="hgi-stroke hgi-target-02" aria-hidden="true"></span>Closes: Healthcare context</p>
             
-            <div class="cx-foot"><span class="ui-chip ui-status" style="--dot:var(--ok)">Completed</span></div>
+            <div class="cx-prog"><div class="cx-bar"><i style="width:100%"></i></div><span class="ui-meta">Done</span></div><div class="cx-foot"><button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-act="review" data-ic="1">Review</button></div>
           </article>
           <article class="ui-card course cx-card" data-state="new" data-orig="new">
             <div class="cx-top"><span class="ui-row__ic hgi-stroke hgi-money-bag-02" aria-hidden="true"></span><span class="ui-meta">Coursehouse</span></div>
             <h2 class="cx-t">Pricing a service offering</h2>
             <p class="ui-meta cx-m">4 weeks · Intermediate</p>
-            <span class="ui-chip">Closes: B2B pricing</span>
+            <p class="cx-gap"><span class="hgi-stroke hgi-target-02" aria-hidden="true"></span>Closes: B2B pricing</p>
             
-            <div class="cx-foot"><button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-act="save" aria-pressed="false" data-ic="1"><span class="hgi-stroke hgi-bookmark-02" aria-hidden="true"></span><span class="lbl">Save</span></button></div>
+            <div class="cx-prog cx-none"><span class="ui-meta">Not started</span></div><div class="cx-foot"><button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-act="continue" data-ic="1">Start<span class="hgi-stroke hgi-arrow-right-01" aria-hidden="true"></span></button><button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-act="save" aria-pressed="false" data-ic="1"><span class="hgi-stroke hgi-bookmark-02" aria-hidden="true"></span><span class="lbl">Save</span></button></div>
           </article>
         </div>
       </main>
@@ -1310,7 +1318,7 @@ function say(html){var t=document.getElementById('toast');document.getElementByI
     if(!b||!grid.contains(b))return;
     var card=b.closest('.course');
     if(!card)return;
-    if(b.getAttribute('data-act')==='continue'){
+    if(b.getAttribute('data-act')==='continue'||b.getAttribute('data-act')==='review'){
       say('Prototype link. In production: <code>open course</code>');
       return;
     }
