@@ -755,8 +755,6 @@ html body main.side{padding:64px 48px!important}
   html body aside.sidebar .navgroup{border:0!important}
 }
 /* loader: logo alone on night, larger, spinning like a record */
-html.aijm-first::after{background:url(/assets/images/logo-mark.svg) center/contain no-repeat!important;width:120px!important;height:120px!important;margin:-60px 0 0 -60px!important;animation:aijmLogo .4s ease both,aijmSpin 1.6s linear infinite!important}
-@media (max-width:640px){html.aijm-first::after{width:140px!important;height:140px!important;margin:-70px 0 0 -70px!important}}
 @keyframes aijmSpin{to{rotate:360deg}}
 
 /* phones: drawer head shows logo + name on the left; items have room */
