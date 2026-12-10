@@ -505,3 +505,30 @@ body:not(:has(.proto-stage)) main.page{view-transition-name:aijm-page}
 @keyframes aijmFadeIn{from{opacity:0}}
 @keyframes aijmPageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+/* ===== Style guide: one surface, one corner, one font set =====
+   Page background  cream  #F7EEDC
+   Card surface     paper  #FFFAF0, 1px line rgba(45,26,48,.12), radius 20px
+   Dark card        plum   #2D1A30 (summary cards only)
+   Text             plum #2D1A30, muted #6B5270
+   Headings Inter Tight · body Inter · accent italic Newsreader
+   No glass blur, no shadows. */
+:root{--card:#FFFAF0;--card-line:rgba(45,26,48,.12);--card-r:20px}
+html body main :is(.card,.ui-card,.job,.xp-card,.cx-card,.pg-job,.pplan,.cmp-wrap,.phero,.fdetail,.story,.tc,.mk-prev,.rcard):not(.dark):not(.xp-stat):not(.pg-sum){background:var(--card)!important;border:1px solid var(--card-line)!important;border-radius:var(--card-r)!important}
+html body main .ui-card--cream{background:var(--card)!important}
+html body main .pg-col{border-radius:var(--card-r)!important}
+html body main :is(.pg-sum,.xp-card.dark){border-radius:var(--card-r)!important}
+/* fonts: headings and body share one set everywhere outside the portfolio preview */
+html body :is(main,aside,header,nav) :is(h1,h2,h3,h4):not(#pf *){font-family:"Inter Tight",Inter,sans-serif!important}
+html body :is(main,aside,header,nav) :is(p,li,span,a,button,label,input,select,textarea,small,dd,dt,td,th):not(#pf *):not(em):not(.hgi-stroke):not([class*="hgi-"]){font-family:Inter,sans-serif}
+html body :is(main,aside,header,nav) :is(h1,h2) em:not(#pf *){font-family:Newsreader,Georgia,serif!important}
+html body code{font-family:Inter,sans-serif!important}
+/* no glassmorphism anywhere */
+html body *,html body *::before,html body *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* Sidebar My record vinyl: AJM on the label */
+html body .my-record .mini .lb{display:grid!important;place-items:center}
+html body .my-record .mini .lb::after{content:"AJM"!important;display:block!important;position:static!important;width:auto!important;height:auto!important;background:none!important;font:800 7px/1 "Inter Tight",Inter,sans-serif!important;letter-spacing:.02em;color:#2D1A30!important}
+html body .st .fontopt{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important;padding:14px 16px!important}
+html body .st .fontopt .fo-s{font-size:22px!important;line-height:1.15!important;color:#2D1A30;grid-row:auto!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html body .st .fontopt .fo-k{font:400 13px Inter,sans-serif!important;color:#6B5270}
+html body main .xp-grid[style*="background"],html body main .xp-grid.dark{border-radius:var(--card-r)!important}

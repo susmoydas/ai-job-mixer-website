@@ -144,3 +144,19 @@
   var t;function go(){lift();new MutationObserver(function(){clearTimeout(t);t=setTimeout(lift,200)}).observe(document.body,{childList:true,subtree:true})}
   document.readyState!=='loading'?go():document.addEventListener('DOMContentLoaded',go);
 })();
+
+/* Sidebar keeps the open/collapsed state the person chose, across pages */
+(function(){
+  if (/home\.html/.test(location.pathname)) return;
+  function apply(){
+    var on = false; try { on = localStorage.getItem('aijm_rail') === '1'; } catch (e) {}
+    if (!document.body) return;
+    document.body.classList.toggle('rail', on);
+    var cb = document.getElementById('collapseBtn'); if (cb) cb.setAttribute('aria-pressed', String(on));
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply); else apply();
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('#collapseBtn'); if (!b) return;
+    setTimeout(function(){ try { localStorage.setItem('aijm_rail', document.body.classList.contains('rail') ? '1' : '0'); } catch (e) {} }, 0);
+  });
+})();

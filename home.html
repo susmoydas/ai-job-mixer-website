@@ -2149,7 +2149,7 @@ body.signed .authbar{--sgn:1}
   const vHome = $('#home');
   const TOOL = ['find', 'improve', 'tailor', 'cover', 'interview', 'salary', 'my-record'];
   const SOLO = { find: $('#viewFind'), interview: $('#viewInterview'), salary: $('#viewSalary') };
-  let railPref = null; // null = automatic (rail on home, open in tools)
+  let railPref = (function(){ try { return localStorage.getItem('aijm_rail') === '1'; } catch (e) { return false; } })(); // stays as the person left it
   function applyRoute() {
     let h = location.hash.slice(1);
     if (!TOOL.includes(h)) h = 'home';
@@ -2164,7 +2164,7 @@ body.signed .authbar{--sgn:1}
     vHome.hidden = !home; vWork.hidden = room || home || !!find; vRoom.hidden = !room;
     Object.entries(SOLO).forEach(([k, v]) => v.hidden = k !== h);
     document.body.style.background = (home || room) ? 'var(--night)' : 'var(--cream)';
-    document.body.classList.toggle('rail', railPref === null ? home : railPref);
+    document.body.classList.toggle('rail', !!railPref);
     $('#collapseBtn').setAttribute('aria-pressed', String(document.body.classList.contains('rail')));
     if (room) { proto.hidden = true; renderRoom(); }
     else if (find) { proto.hidden = true; }
@@ -2190,7 +2190,7 @@ body.signed .authbar{--sgn:1}
   scrim.addEventListener('click', closeSide);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSide(); });
   $('#collapseBtn').addEventListener('click', () => {
-    railPref = !document.body.classList.contains('rail');
+    railPref = !document.body.classList.contains('rail'); try { localStorage.setItem('aijm_rail', railPref ? '1' : '0'); } catch (e) {}
     document.body.classList.toggle('rail', railPref);
     $('#collapseBtn').setAttribute('aria-pressed', String(railPref));
     dispatchEvent(new Event('resize'));
@@ -2783,6 +2783,6 @@ body.signed .authbar{--sgn:1}
 </script>
 <script src="assets/js/home-travel.js?v=20261210"></script><script>(function(){['p-cover','p-tailor'].forEach(function(id){var p=document.getElementById(id);if(!p)return;function go(n){p.querySelectorAll('.cl-step').forEach(function(e){e.hidden=e.dataset.step!=n});p.querySelectorAll('[data-side]').forEach(function(e){e.hidden=e.dataset.side!=n});p.querySelectorAll('.cl-steps li').forEach(function(e){e.classList.toggle('on',+e.dataset.s<=+n)});}
 p.addEventListener('click',function(e){var b=e.target.closest('[data-next]');if(b){go(b.dataset.next);return}var r=e.target.closest('[role=radio]');if(r&&!r.hasAttribute('data-tone')){r.parentNode.querySelectorAll('[role=radio]').forEach(function(x){x.setAttribute('aria-checked',x===r)})}});p.querySelectorAll('.cl-steps li').forEach(function(li){li.addEventListener('click',function(){go(li.dataset.s)})});});})();</script><script>(function(){var b=document.querySelector('[data-paste]'),t=document.getElementById('srcPaste'),d=document.querySelector('.src-drop');if(!b)return;b.addEventListener('click',function(){b.parentNode.querySelectorAll('[role=radio]').forEach(function(x){x.setAttribute('aria-checked',x===b)});t.hidden=false;d.hidden=true;t.focus()});document.querySelectorAll('[data-src]').forEach(function(x){x.addEventListener('click',function(){b.setAttribute('aria-checked','false');t.hidden=true;d.hidden=false})});document.querySelectorAll('.src-up input,.src-drop input').forEach(function(i){i.addEventListener('change',function(){if(i.files[0]){d.querySelector('b').textContent=i.files[0].name+' added';}})});})();</script></body></html>
-<link rel="stylesheet" href="assets/css/brand.css?v=20261210f">
+<link rel="stylesheet" href="assets/css/brand.css?v=20261210j">
 <link rel="stylesheet" href="assets/css/ui.css?v=20261210">
-<script src="assets/js/auth.js?v=20261210"></script>
+<script src="assets/js/auth.js?v=20261210g"></script>
