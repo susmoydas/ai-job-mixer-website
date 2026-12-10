@@ -113,3 +113,21 @@ body.h-host .site-footer .wm-t em{color:#CEB6D6}
 /* Vinyl label: name reads clearly */
 body.h-host .record .label text{fill:#2D1A30!important;font-weight:700!important;letter-spacing:.06em}
 body.h-host .record .label text.t,body.h-host .record .label text:first-of-type{font-size:1.15em}
+
+/* Find jobs: one question first, extra filters folded away */
+#viewFind .fmore{margin-top:16px;border-top:1px solid rgba(45,26,48,.12);padding-top:14px}
+#viewFind .fmore > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;font:600 15px "Inter Tight",Inter,sans-serif;color:#2D1A30}
+#viewFind .fmore > summary::-webkit-details-marker{display:none}
+#viewFind .fmore > summary small{font:400 14px Inter,sans-serif;color:#6B5270;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#viewFind .fmore > summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid #2D1A30;border-bottom:2px solid #2D1A30;transform:rotate(45deg);transition:transform .2s}
+#viewFind .fmore[open] > summary::after{transform:rotate(-135deg)}
+#viewFind .fmore .fopts-more{margin-top:14px}
+#viewFind .fmore .fsrc{margin-top:14px}
+#viewFind .fhead{display:flex;align-items:baseline;gap:10px;font:400 15px Inter,sans-serif;color:#6B5270}
+#viewFind .fhead b{font:600 18px "Inter Tight",Inter,sans-serif;color:#2D1A30}
+#viewFind .job .jtop h3{font:600 18px/1.25 "Inter Tight",Inter,sans-serif;margin:0}
+#viewFind .job .meta{font:400 15px Inter,sans-serif;color:#6B5270;margin:4px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#viewFind .job .reason{font:500 15px/1.4 Inter,sans-serif;color:#2D1A30;margin:12px 0;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+#viewFind .job .reason.weak{color:#6B5270}
+#viewFind .job .jfoot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#viewFind .job .jfacts{font:400 14px Inter,sans-serif;color:#6B5270}

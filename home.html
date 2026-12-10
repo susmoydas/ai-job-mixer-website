@@ -1521,7 +1521,7 @@ body.signed .authbar{--sgn:1}
   <header class="topbar">
     <button class="btn btn-ghost btn-sm menu-btn" type="button" data-menu aria-controls="sidebar" aria-expanded="false">Menu</button>
     <p class="crumbs">Side A / <b>Find jobs</b></p>
-    <span class="save-state">Search saved in the link</span>
+    
     <span class="avatar" aria-label="Signed in as Mira de Vries (example)">MV</span>
   </header>
   <main class="page">
@@ -1534,8 +1534,8 @@ body.signed .authbar{--sgn:1}
     </div>
     <form class="card fsearch" id="fForm" role="search" aria-label="Search jobs">
       <div class="ask">
-        <label for="fAsk" class="flabel">Describe the job you want</label>
-        <textarea id="fAsk" rows="3" placeholder="Role, skills and tools, the kind of company, and how you like to work.">Product strategy role at a design studio or civic-tech company. Research-led, small team, hybrid in Amsterdam. I want to keep running workshops.</textarea>
+        <label for="fAsk" class="flabel">What job are you looking for?</label>
+        <textarea id="fAsk" rows="2" placeholder="Role, skills and tools, the kind of company, and how you like to work.">Product strategy role at a design studio or civic-tech company. Research-led, small team, hybrid in Amsterdam. I want to keep running workshops.</textarea>
         <div class="ask-foot">
           <div class="pills" role="group" aria-label="Examples">
             <button class="pill ex" type="button" data-ex="Senior service designer in the public sector, on-site or hybrid near Utrecht, with a Dutch-speaking team.">Public-sector design</button>
@@ -1548,7 +1548,7 @@ body.signed .authbar{--sgn:1}
       <div class="fopts">
         <div class="fld"><label for="fLoc">Location <span class="req">required</span></label><input id="fLoc" type="text" value="Amsterdam" autocomplete="off" required></div>
         <div class="fld"><label for="fLvl">Experience level <span class="req">required</span></label><select id="fLvl"><option>Entry</option><option selected>Mid-level</option><option>Senior</option><option>Lead / Executive</option></select></div>
-        <div class="fld wide"><span class="flabel">Where</span>
+        </div><details class="fmore"><summary><span class="hgi-stroke hgi-filter-horizontal" aria-hidden="true"></span>More filters <small>Where, visa, type of work, which CV to match</small></summary><div class="fopts fopts-more"><div class="fld wide"><span class="flabel">Where</span>
           <div class="pills" role="group" aria-label="Where">
             <button class="pill" type="button" aria-pressed="true" data-f="mode" data-v="any">Any</button>
             <button class="pill" type="button" aria-pressed="false" data-f="mode" data-v="Hybrid">Hybrid</button>
@@ -1567,8 +1567,7 @@ body.signed .authbar{--sgn:1}
             <button class="pill" type="button" aria-pressed="false" data-f="type" data-v="Contract">Contract</button>
             <button class="pill" type="button" aria-pressed="false" data-f="type" data-v="Freelance">Freelance</button>
           </div></div>
-      </div>
-      <div class="fsrc">
+      </div><div class="fsrc">
         <span class="flabel" id="fsrcL">Match against</span>
         <div class="pills" role="radiogroup" aria-labelledby="fsrcL">
           <button class="pill" type="button" role="radio" aria-checked="true" data-fsrc="profile">My whole profile</button>
@@ -1578,11 +1577,11 @@ body.signed .authbar{--sgn:1}
         </div>
         <span class="lnk"><span class="status" style="--dot:var(--ok)">LinkedIn connected</span> linkedin.com/in/mira-devries</span>
       </div>
-      <p class="urlchip">Link <code id="fUrl"></code></p>
+      </details><code id="fUrl" hidden></code>
     </form>
     <div class="fgrid">
       <div class="flist">
-        <p class="fhead"><b id="fCount"></b><span>Sorted by fit · example roles</span></p>
+        <p class="fhead"><b id="fCount"></b><span>Best fit first · example roles</span></p>
         <div id="fList" role="list" aria-label="Results"></div>
       </div>
       <aside class="card fdetail" id="fDetail" aria-label="Role details" tabindex="-1"></aside>
@@ -2487,10 +2486,9 @@ body.signed .authbar{--sgn:1}
     const n = pctOf(j), r = reasonsOf(j)[0];
     return `<div role="listitem"><div class="job${j.expired ? ' expired' : ''}" data-job="${j.id}" tabindex="0" aria-current="${fState.sel === j.id}">
       <div class="jtop"><div><h3>${j.role}</h3><p class="meta">${j.co} · ${j.loc} · <span class="sal">${j.sal}</span></p></div><span class="mpct ${band(n)}">${n}% match</span></div>
-      <p class="excerpt">${j.desc}</p>
-      ${r ? `<p class="reason">✓ ${r[0]}${reasonsOf(j).length > 1 ? ` <b>+${reasonsOf(j).length - 1} more</b>` : ''}</p>` : `<p class="reason">Nothing in ${SRC_NAME[fState.src]} matches this role strongly.</p>`}
-      <div class="jfoot">${visaChip(j)}<span class="tagp">${j.type}</span><span class="tagp">${j.mode}</span><span class="tagp">${j.level}</span><span class="jdate">${j.when}</span><span class="srcb">${j.src}</span><span class="grow"></span>
-        ${j.expired ? '<span class="status">Expired</span>' : `<button class="savebtn" type="button" data-save="${j.id}" aria-pressed="${!!j.track}"><span class="dot" aria-hidden="true"></span>${saveLabel(j.track)}</button><a class="iconbtn route" href="#" data-route="original posting (${j.src})" aria-label="Open the original posting">${ICON_OUT}</a>`}</div>
+      ${r ? `<p class="reason">✓ ${r[0]}${reasonsOf(j).length > 1 ? ` <b>+${reasonsOf(j).length - 1} more</b>` : ''}</p>` : `<p class="reason weak">Weak match for ${SRC_NAME[fState.src]}</p>`}
+      <div class="jfoot"><span class="jfacts">${j.mode} · ${j.type} · ${j.when}</span>${visaChip(j)}<span class="grow"></span>
+        ${j.expired ? '<span class="status">Expired</span>' : `<button class="savebtn" type="button" data-save="${j.id}" aria-pressed="${!!j.track}"><span class="dot" aria-hidden="true"></span>${saveLabel(j.track)}</button>`}</div>
     </div></div>`;
   }
   function renderFind() {
