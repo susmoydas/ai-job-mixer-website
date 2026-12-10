@@ -891,3 +891,12 @@ html body .ws .drawer .acts .note{font-size:13px!important;line-height:1.5;color
 
 /* Hero "One record." and closing "starts here": same Newsreader italic treatment as "Find your next track." */
 html body .home-view .mega .serif,html body #home .mega .serif{font-family:Newsreader,Georgia,serif!important;font-style:italic!important;font-weight:400!important;letter-spacing:-.01em!important}
+
+/* App page titles (Find jobs, Overview, Progress, LinkedIn, Courses...): larger, tighter tracking */
+html.app body main h1:not(.mega):not(#pf *):not(.pf *){font-size:clamp(34px,4vw,54px)!important;line-height:1.02!important;letter-spacing:-.035em!important}
+html.app body main h1:not(.mega):not(#pf *):not(.pf *) :is(em,.serif){font-size:1em!important;letter-spacing:-.02em!important}
+/* Form labels (What job are you looking for, Location, Required...): bigger, bold, darker */
+html.app body main :is(label,.flabel,.ui-label,.ui-field__label,legend):not(.sr-only):not(.chip):not(.pill):not(.ui-check):not(.ui-radio):not([class*="toggle"]):not(.ui-switch){font-size:15px!important;font-weight:600!important;color:#2D1A30!important;letter-spacing:0!important;text-transform:none!important}
+/* Dropdowns: one clean chevron, never clipped (all pages) */
+html body select:not([multiple]):not([size]){-webkit-appearance:none!important;-moz-appearance:none!important;appearance:none!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%232D1A30' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 14px center!important;background-size:18px 18px!important;padding-right:44px!important;text-overflow:ellipsis}
+html body select:not([multiple]):not([size])::-ms-expand{display:none}
