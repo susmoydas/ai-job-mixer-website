@@ -8,7 +8,7 @@ document.body.classList.add('h-host');
 /* ---- travelling record: hero -> Side A -> flips to Side B -> about -> closing CTA ---- */
 const stg=$('.proto-stage',root), rec=$('.proto-stage .record',root), secA=$('#side-a',root), secB=$('#side-b',root),
   uiA=$('#side-a .hs-main',root), uiB=$('#side-b .hs-main',root), slots=[$('#side-a .hs-rec .vinyl',root),$('#side-b .hs-rec .vinyl',root),$('.hs-about .hs-rec .vinyl',root),$('.s-close .vinyl[data-vinyl]',root)],
-  heroBox=$('.hero-rec',root), heroVinyl=$('.hero-rec .vinyl',root);
+  heroBox=$('.tabs-rec',root), heroVinyl=$('.tabs-rec .lvinyl',root)||$('.tabs-rec .vinyl',root);
 if(RM||!stg||!rec||!secA||!secB||slots.some(x=>!x)) return;
 document.body.appendChild(stg);
 const onHome=()=>{const h=root.offsetParent!==null;stg.style.display=h?'':'none';return h};
@@ -28,7 +28,7 @@ function measure(){ pinLayout(); let S2,H2,S3,H3,o; const vh=innerHeight, vw=inn
   const cA=top(secA), cB=top(secB);
   if(mob){ S2=mid(slots[0])-.5*vh; H2=S2+.1*vh; S3=mid(slots[1])-.6*vh; H3=S3+.45*vh; o=.3*vh; }
   else { S2=cA; H2=cA+secA.offsetHeight-vh; S3=cB; H3=cB+secB.offsetHeight-vh; o=(H3-S3)*.3; }
-  const S4=Math.max(H3+.35*vh,mid(slots[2])-.5*vh), H4=S4+.3*vh, S5=Math.max(H4+.3*vh,mid(slots[3])-.5*vh), en=Math.max(0,cA-vh);
+  const S4=Math.max(H3+.35*vh,mid(slots[2])-.5*vh), H4=S4+.3*vh, S5=Math.max(H4+.3*vh,mid(slots[3])-.5*vh), tabsSec=document.querySelector('#tabs'), en=Math.max(0,Math.min(cA-vh, tabsSec&&!mob?tabsSec.getBoundingClientRect().bottom+sy-vh:cA-vh));
   M={vh,vw,mob,cA,cB,S2,H2,S3,H3,S4,H4,S5,en,keys:[[en,0],[S2,0],[H2,0],[S3,1],[H3,1],[S4,2],[H4,2],[S5,3]],
      pct:[[en,14],[S2,30],[H2,48],[S3,62],[S3+o,70],[H3,88],[S4,94],[S5,100]]}; }
 function at(i,pinned){ const el=slots[i], r=el.getBoundingClientRect(); let y=r.top+r.height/2;
