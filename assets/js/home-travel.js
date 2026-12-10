@@ -13,7 +13,17 @@ if(RM||!stg||!rec||!secA||!secB||slots.some(x=>!x)) return;
 document.body.appendChild(stg);
 const onHome=()=>{const h=root.offsetParent!==null;stg.style.display=h?'':'none';return h};
 const discs=$$('.disc',rec); let M=null;
-function measure(){ let S2,H2,S3,H3,o; const vh=innerHeight, vw=innerWidth, sy=scrollY, mob=vw<=900,
+/* Pin Side A / Side B like the live landing page: tall section + sticky inner, so the record turns slowly while you scroll */
+const pins=[[secA,1.3],[secB,1.6]].map(([sec,extra])=>({sec,extra,inn:sec.querySelector('.hs-in')}));
+function pinLayout(){ const vh=innerHeight, mob=innerWidth<=900;
+  pins.forEach(p=>{ if(!p.inn) return;
+    if(mob){ p.sec.style.height=''; p.sec.style.paddingTop=''; p.sec.style.paddingBottom=''; Object.assign(p.inn.style,{position:'',top:'',minHeight:'',alignContent:'',paddingTop:'',paddingBottom:''}); return; }
+    if(p.pt==null){ const cs=getComputedStyle(p.sec); p.pt=cs.paddingTop; p.pb=cs.paddingBottom; }
+    p.sec.style.paddingTop='0'; p.sec.style.paddingBottom='0';
+    p.inn.style.position='sticky'; p.inn.style.minHeight=vh+'px'; p.inn.style.alignContent='center'; p.inn.style.paddingTop='88px'; p.inn.style.paddingBottom='24px';
+    const h=p.inn.offsetHeight; p.inn.style.top=Math.min(0,vh-h)+'px'; p.stick=Math.min(0,vh-h);
+    p.sec.style.height=(h+p.extra*vh)+'px'; }); }
+function measure(){ pinLayout(); let S2,H2,S3,H3,o; const vh=innerHeight, vw=innerWidth, sy=scrollY, mob=vw<=900,
   top=e=>e.getBoundingClientRect().top+sy, mid=e=>{const r=e.getBoundingClientRect();return r.top+r.height/2+sy};
   const cA=top(secA), cB=top(secB);
   if(mob){ S2=mid(slots[0])-.5*vh; H2=S2+.1*vh; S3=mid(slots[1])-.6*vh; H3=S3+.45*vh; o=.3*vh; }
@@ -22,7 +32,7 @@ function measure(){ let S2,H2,S3,H3,o; const vh=innerHeight, vw=innerWidth, sy=s
   M={vh,vw,mob,cA,cB,S2,H2,S3,H3,S4,H4,S5,en,keys:[[en,0],[S2,0],[H2,0],[S3,1],[H3,1],[S4,2],[H4,2],[S5,3]],
      pct:[[en,14],[S2,30],[H2,48],[S3,62],[S3+o,70],[H3,88],[S4,94],[S5,100]]}; }
 function at(i,pinned){ const el=slots[i], r=el.getBoundingClientRect(); let y=r.top+r.height/2;
-  if(pinned&&!M.mob){ const pin=null; if(pin) y-=pin.getBoundingClientRect().top; }
+  if(pinned&&!M.mob){ const pin=el.closest('.hs-in'); const pp=pins.find(q=>q.inn===pin); if(pp&&pp.inn.style.position==='sticky') y-=pin.getBoundingClientRect().top-(pp.stick||0); }
   return {x:r.left+r.width/2,y,size:el.offsetWidth}; }
 function slide(el,start,vh){ if(!el) return; const s=V((scrollY-start)/(.6*vh)); el.style.transform=`translateX(${((1-s)*32).toFixed(1)}px)`; el.style.opacity=s.toFixed(3); }
 const N={rx:0,ry:0,rz:-16,flip:0}; let raf=0, last=performance.now();

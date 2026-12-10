@@ -185,3 +185,8 @@ html body #home .s-close .close-rec .vinyl{position:static!important;width:100%!
   html body #home .s-close .close-btn{min-height:54px;padding:0 24px;font-size:17px!important}
   html body #home .s-close .close-ctas{gap:14px 28px!important}
 }
+/* CTA buttons: our pill style */
+html body #home .s-close .close-btn{border-radius:999px!important;min-height:56px;padding:0 28px}
+html body #home .s-close .close-link{min-height:56px;padding:0 28px;border-radius:999px;background:rgba(247,238,220,.1);text-decoration:none!important;font-weight:600!important}
+html body #home .s-close .close-link:hover{background:rgba(247,238,220,.18)}
+html body #home .s-close .close-ctas{gap:12px!important}
