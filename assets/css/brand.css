@@ -907,3 +907,11 @@ html.app body main h1:not(.mega):not(#pf *):not(.pf *) :is(em,.serif){font-famil
 html.app body main.page>.xp{padding-top:0!important}
 html.app body main.page .lk-head{margin-top:0!important}
 html.app body main.page>:first-child{margin-top:0!important}
+/* Remote jobs: both filter groups same label style and spacing */
+html.app body main .rj-lab{font:700 17px/1.3 Inter,sans-serif!important;color:#2D1A30!important;margin:0 0 12px!important;letter-spacing:0!important;text-transform:none!important}
+html.app body main .rj-lab+.xp-filter{margin-top:0!important}
+html.app body main .rj-live{margin:0 0 28px!important}
+html.app body main .xp-sec>.rj-lab{margin:12px 0 -4px!important}
+html.app body main .xp-sec>.rj-live{margin:0!important}
+/* card icons: one style everywhere (Courses, LinkedIn, ...) */
+html.app body main .cx-top .ui-row__ic{display:grid!important;place-items:center;width:40px!important;height:40px!important;border-radius:999px!important;background:#EEE3CE!important;color:#2D1A30!important;font-size:20px!important;flex:none}

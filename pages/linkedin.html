@@ -96,7 +96,6 @@
       <main class="page lk">
         <header class="lk-head">
           <h1 class="ui-h1">You have the talent. <em>We have the technology.</em></h1>
-          <p class="lk-sub">Paste your LinkedIn profile. We read it the way recruiters do, score it, and rewrite it for you.</p>
         </header>
 
         <form class="lk-form" id="lkForm" novalidate>
@@ -113,7 +112,6 @@
         <div id="lkIntro">
           <section class="lk-sec">
             <h2 class="lk-h2">Stand out from <em>the crowd.</em></h2>
-            <p class="lk-lead">Your profile is your first impression. We look at what recruiters, hiring managers and industry leaders see when they find you, then show you how to become unforgettable.</p>
             <div class="lk-feats">
               <article class="lk-feat"><span class="hgi-stroke hgi-target-02" aria-hidden="true"></span><h3>Brand analysis</h3><p>How clearly your profile shows expertise and credibility.</p></article>
               <article class="lk-feat"><span class="hgi-stroke hgi-share-08" aria-hidden="true"></span><h3>Network intelligence</h3><p>Whether you are connected to the people who can move your career.</p></article>
@@ -239,7 +237,7 @@ function say(html){var t=document.getElementById('toast');document.getElementByI
 
 </script>
 </body></html>
-<link rel="stylesheet" href="../assets/css/brand.css?v=20261213d">
+<link rel="stylesheet" href="../assets/css/brand.css?v=20261213g">
 <link rel="stylesheet" href="../assets/css/ui.css?v=20261210">
 <style>
 .lk{max-width:1080px}
@@ -354,6 +352,23 @@ html body .lk .lk-list li{display:flex!important;flex-direction:column!important
 html body .lk .lk-list li>b,html body .lk .lk-list li>span:not(.tag){display:block!important;width:100%}
 html body .lk .lk-list .tag{position:static!important;display:inline-flex!important;margin-top:6px!important;font-size:12px!important}
 html body .lk .lk-h3 small{color:#F7EEDC!important;font-size:12px!important;line-height:18px!important}
+
+/* feature cards = same card system as Courses */
+html body .lk .lk-feats{gap:16px!important;margin-top:24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))!important}
+html body .lk .lk-feat{background:#FFFAF0!important;border:1px solid rgba(45,26,48,.12)!important;border-radius:20px!important;padding:24px!important;min-height:220px;display:flex!important;flex-direction:column;gap:12px}
+html body .lk .lk-feat>span,html body .lk .lk-feat:nth-child(n)>span{display:grid!important;place-items:center;width:40px!important;height:40px!important;border-radius:999px!important;background:#EEE3CE!important;border:0!important;color:#2D1A30!important;font-size:20px!important}
+html body .lk .lk-feat h3{margin:8px 0 0!important;font-size:18px!important}
+html body .lk .lk-feat p{font-size:15px!important;line-height:1.55!important}
+html body .lk .lk-sec{margin-top:48px}
+@media (max-width:640px){
+  html body .lk .lk-form{padding:16px!important;border-radius:20px!important}
+  html body .lk .lk-row{flex-direction:column!important;align-items:stretch!important;gap:10px!important}
+  html body .lk .lk-in-ic{top:28px!important}
+  html body .lk .lk-row input#lkUrl{width:100%!important;font-size:15px!important}
+  html body .lk .lk-go{width:100%!important;justify-content:center}
+  html body .lk .lk-feat{min-height:0}
+  html body .lk .lk-sec{margin-top:36px}
+}
 @keyframes lkspin{to{transform:rotate(360deg)}}
 @media (max-width:900px){.lk-feats,.lk-how ol,.lk-check ul{grid-template-columns:repeat(2,minmax(0,1fr))}.lk-two{grid-template-columns:1fr}}
 @media (max-width:640px){
