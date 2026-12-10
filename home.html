@@ -2160,6 +2160,8 @@ body.signed .authbar{--sgn:1}
       history.replaceState(null, '', '#home'); h = 'home';
     }
     const room = h === 'my-record', home = h === 'home', find = SOLO[h] ? h : null;
+    const navKey = home ? 'home' : room ? 'record' : find ? find : 'cv';
+    $$('[data-nav]').forEach(a => { if (a.dataset.nav === navKey) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     vHome.hidden = !home; vWork.hidden = room || home || !!find; vRoom.hidden = !room;
     Object.entries(SOLO).forEach(([k, v]) => v.hidden = k !== h);
     document.body.style.background = (home || room) ? 'var(--night)' : 'var(--cream)';
@@ -2167,12 +2169,11 @@ body.signed .authbar{--sgn:1}
     $('#collapseBtn').setAttribute('aria-pressed', String(document.body.classList.contains('rail')));
     if (room) { proto.hidden = true; renderRoom(); }
     else if (find) { proto.hidden = true; }
-    else if (!home) { const t = $('#t-' + h); t && selectTab(t, true); }
+    else if (!home) { const t = $('#t-' + h); try { t && selectTab(t, true); } catch (e) { console.warn(e); } }
     else proto.hidden = true;
-    $$('[data-nav]').forEach(a => a.toggleAttribute('aria-current', a.dataset.nav === (home ? 'home' : room ? 'record' : find ? find : 'cv')));
-    $$('[data-nav]').forEach(a => a.hasAttribute('aria-current') && a.setAttribute('aria-current', 'page'));
     closeSide();
     scrollTo(0, 0);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { const c = document.querySelector('.content'); c && c.animate && c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.7,.2,1)' }); }
     dispatchEvent(new Event('scroll'));
   }
   function route() { applyRoute(); }

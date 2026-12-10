@@ -424,12 +424,37 @@ html body .st .vlist .rowbtn{width:32px!important;height:32px!important;min-heig
 html body .st .vlist .rowbtn .hgi-stroke{font-size:16px!important}
 html body .st .vlist > *{padding:8px 8px 8px 10px!important;gap:8px!important;min-height:0!important}
 @view-transition{navigation:auto}
-::view-transition-old(root){animation:.12s ease-in both aijmOut}
-::view-transition-new(root){animation:.18s ease-out both aijmIn2}
-@keyframes aijmIn2{from{opacity:0}to{opacity:1}}
+::view-transition-old(root){animation:.18s cubic-bezier(.4,0,1,1) both aijmOut}
+::view-transition-new(root){animation:.34s cubic-bezier(.2,.7,.2,1) .04s both aijmIn2}
+@keyframes aijmIn2{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 html body .st .sw-t{min-height:0!important;height:24px!important;max-height:24px}
 html body .st .vlist .rowbtn{min-height:0!important;max-height:32px}
 /* Photos: three per row, calm one-line caption at the bottom */
 html body .st .mgrid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
 html body .st .mgrid .m{aspect-ratio:4/3!important;height:auto!important;display:flex!important;align-items:flex-end!important;padding:0!important;-webkit-line-clamp:unset!important;border-radius:12px!important;position:relative;overflow:hidden!important}
 html body .st .mgrid .m > span{display:block;width:100%;padding:6px 8px!important;font:500 12px/1.3 Inter,sans-serif!important;color:#FFFAF0!important;background:rgba(18,10,20,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}
+/* One back button: round, on the left of the header, everywhere */
+header:has(a.back),.q-top:has(a.back){justify-content:flex-start!important;gap:14px}
+header a.back,.q-top a.back{order:-1}
+header:has(a.back) > :not(a.back):last-child:not(:only-child){margin-left:auto}
+/* Cards in a row are the same height: text is clamped, actions sit at the bottom */
+.page .xp-grid > .xp-card:not(.xp-stat),.page .cx-card,.page .course,.home-view .tc{display:flex!important;flex-direction:column!important;height:100%;box-sizing:border-box}
+.page .xp-grid{align-items:stretch!important}
+.page .xp-grid > .xp-card:not(.xp-stat) p,.page .cx-card p,.home-view .tc > span{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.page .xp-grid > .xp-card:not(.xp-stat) h3,.page .xp-grid > .xp-card:not(.xp-stat) h4,.page .cx-card h3{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.page .xp-grid > .xp-card:not(.xp-stat) > :last-child:not(:first-child),.page .cx-card > :last-child:not(:first-child),.home-view .tc > i{margin-top:auto!important}
+.page .cx-card .cx-actions,.page .cx-card [class*="act"]{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.page .pplan-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.page .pplan-top .ui-chip{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Studio type choices: sample, font name, font kind */
+html body .st #fonts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+html body .st .fontopt{display:grid!important;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left!important;padding:10px 12px!important;border-radius:14px!important;background:#FFFAF0!important;border:1px solid rgba(45,26,48,.12)!important}
+html body .st .fontopt[aria-checked=true]{border-color:#2D1A30!important;outline:1px solid #2D1A30}
+html body .st .fontopt b{grid-row:1/3;font-size:26px!important;line-height:1;color:#2D1A30}
+html body .st .fontopt .fo-n{font:600 14px/1.2 Inter,sans-serif;color:#2D1A30;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .st .fontopt .fo-k{font:400 12px/1.2 Inter,sans-serif!important;color:#6B5270}
+/* Content fields: comfortable writing space, normal corners */
+html body .st textarea{min-height:120px!important;border-radius:12px!important;padding:12px 14px!important;line-height:1.5!important;resize:vertical}
+html body .st .pbody input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]){border-radius:12px!important;height:44px}
+/* Marketplace: the Follow action sits apart, under the team details */
+.page .xp-card .xp-foot{display:flex!important;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:14px;border-top:1px solid rgba(45,26,48,.1)}

@@ -691,7 +691,7 @@ body.visitor .toast{bottom:76px}
       <div class="grp" style="margin-top:20px"><div class="gl"><h3>The basics</h3></div>
         <div class="fld"><label for="cName">Full name</label><input type="text" id="cName"></div>
         <div class="fld"><label for="cTitle">Professional title</label><input type="text" id="cTitle"></div>
-        <div class="fld"><label for="cShort">Short description</label><textarea id="cShort" rows="3"></textarea><span class="count" id="cShortN"></span></div>
+        <div class="fld"><label for="cShort">Short description</label><textarea id="cShort" rows="5"></textarea><span class="count" id="cShortN"></span></div>
         <div class="fld"><label for="cAbout">In your own words (Side B)</label><textarea id="cAbout" rows="6"></textarea>
           <div class="pills" style="margin-top:8px"><button class="pill" type="button" data-toast="Tightens your text and keeps your phrasing. You approve each change.">Tighten, keep my voice</button><button class="pill" type="button" data-toast="Suggests a pull quote from your own sentences">Pick my pull quote</button></div></div>
       </div>
@@ -834,11 +834,11 @@ const TPL = {
   classroom: { n: 'Classroom', s: 'Chalk green and sunshine', bg: '#E9EFE6', sf: '#F7FAF5', ink: '#1F3A2E', mu: '#5b7065', acc: '#F2C94C', acc2: '#9CC3E6', font: 'warm', vinyl: 'colour' }
 };
 const FONTS = {
-  modern: { n: 'Modern', h: '"Inter Tight",sans-serif', w: 800, ls: '-.045em', tt: 'none', b: '"Inter",sans-serif' },
-  editorial: { n: 'Editorial', h: '"Newsreader",Georgia,serif', w: 500, ls: '-.02em', tt: 'none', b: '"Inter",sans-serif' },
-  warm: { n: 'Warm', h: '"Fraunces",Georgia,serif', w: 700, ls: '-.03em', tt: 'none', b: '"Inter",sans-serif' },
-  mono: { n: 'Mono', h: '"JetBrains Mono",monospace', w: 600, ls: '-.04em', tt: 'none', b: '"Inter",sans-serif' },
-  loud: { n: 'Loud', h: '"Archivo Black","Inter Tight",sans-serif', w: 400, ls: '-.03em', tt: 'uppercase', b: '"Inter",sans-serif' }
+  modern: { fn: 'Inter Tight', kind: 'Sans serif', n: 'Modern', h: '"Inter Tight",sans-serif', w: 800, ls: '-.045em', tt: 'none', b: '"Inter",sans-serif' },
+  editorial: { fn: 'Newsreader', kind: 'Serif', n: 'Editorial', h: '"Newsreader",Georgia,serif', w: 500, ls: '-.02em', tt: 'none', b: '"Inter",sans-serif' },
+  warm: { fn: 'Fraunces', kind: 'Soft serif', n: 'Warm', h: '"Fraunces",Georgia,serif', w: 700, ls: '-.03em', tt: 'none', b: '"Inter",sans-serif' },
+  mono: { fn: 'JetBrains Mono', kind: 'Monospace', n: 'Mono', h: '"JetBrains Mono",monospace', w: 600, ls: '-.04em', tt: 'none', b: '"Inter",sans-serif' },
+  loud: { fn: 'Archivo Black', kind: 'Display sans', n: 'Loud', h: '"Archivo Black","Inter Tight",sans-serif', w: 400, ls: '-.03em', tt: 'uppercase', b: '"Inter",sans-serif' }
 };
 const VINYL = { black: 'Black', colour: 'Colour', splatter: 'Splatter', picture: 'Picture disc' };
 const PALS = [['Night','#CEB6D6','#E1E58A','#120a14'],['Plum','#E1E58A','#CEB6D6','#2D1A30'],['Cream','#2D1A30','#8D7291','#F7EEDC'],['Paper','#6B5270','#9BBEB6','#FFFAF0'],['Lavender','#2D1A30','#E1E58A','#CEB6D6'],['Teal','#2D1A30','#F7EEDC','#9BBEB6']];
@@ -1103,7 +1103,7 @@ function drawStyle() {
   $('#stops').innerHTML = S.bg.stops.map((c, i) => `<div class="stop"><input type="color" value="${valid(c) ? c : '#000000'}" data-si="${i}" aria-label="Colour ${i + 1}"><input type="text" value="${c}" data-st="${i}" aria-label="Colour ${i + 1} hex"><button type="button" data-rm="${i}" aria-label="Remove colour ${i + 1}" ${S.bg.stops.length < 3 ? 'hidden' : ''}>×</button></div>`).join('');
   $('#addStop').hidden = S.bg.stops.length >= 4;
   radio($('#txtMode'), '[data-tx]', 'tx', S.tx);
-  $('#fonts').innerHTML = Object.entries(FONTS).map(([k, f]) => `<button class="opt fontopt" type="button" role="radio" aria-checked="${S.font === k}" data-font="${k}"><b style="font-family:${f.h};font-weight:${f.w};text-transform:${f.tt}">${esc(D.name.split(' ')[0])}</b>${f.n}</button>`).join('');
+  $('#fonts').innerHTML = Object.entries(FONTS).map(([k, f]) => `<button class="opt fontopt" type="button" role="radio" aria-checked="${S.font === k}" data-font="${k}"><b style="font-family:${f.h};font-weight:${f.w}">Aa</b><span class="fo-n">${f.fn}</span><small class="fo-k">${f.kind}</small></button>`).join('');
   $('#vinyls').innerHTML = Object.entries(VINYL).map(([k, n]) => `<button class="opt" type="button" role="radio" aria-checked="${S.vinyl === k}" data-vinyl="${k}"><span class="mini" style="background:${k === 'black' ? 'repeating-radial-gradient(circle,#151515 0 1.5px,#2a2a2a 1.5px 3px)' : k === 'colour' ? `radial-gradient(circle,${S.acc2} 0 30%,transparent 31%),${S.acc}` : k === 'splatter' ? `radial-gradient(circle at 30% 30%,${S.acc} 0 14%,transparent 15%),radial-gradient(circle at 70% 64%,${S.acc2} 0 12%,transparent 13%),#151515` : heroSpec().css}"></span><b>${n}</b></button>`).join('');
   $$('[data-tg]').forEach(b => b.setAttribute('aria-checked', String(S[b.dataset.tg])));
 }
