@@ -195,3 +195,7 @@ html body #home section.s-close a.close-link:hover{border-color:#F7EEDC!importan
 html body #home [class*="hgi-"]::before,html body .sidebar [class*="hgi-"]::before{font-family:hgi-stroke-rounded!important}
 html body #home .hs-about p.kicker{color:#6B5270!important;font-size:20px!important;font-weight:700!important;letter-spacing:.01em!important}
 @media (max-width:640px){html body #home .hs-about p.kicker{font-size:18px!important}}
+html body .bcards a.bcard{display:block!important;text-decoration:none!important;color:inherit!important;cursor:pointer;transition:transform .2s ease}
+html body .bcards a.bcard:hover{transform:translateY(-2px)}
+html body .bcards a.bcard:focus-visible{outline:2px solid #CEB6D6;outline-offset:3px}
+html body .bcards .bcard p.eyb{color:#6B5270!important;font-weight:700!important;font-size:15px!important}

@@ -1918,9 +1918,9 @@ body.signed .authbar{--sgn:1}
       <div class="row"><button class="btn btn-lav route" type="button" data-route="/dashboard/portfolio">Open Portfolio Studio</button><button class="btn" type="button" id="bBack" style="color:var(--cream);background:transparent;border:1px solid rgba(247,238,220,.35)">Back to my room</button></div>
     </div>
     <div class="bcards">
-      <div class="bcard"><p class="eyb">Profile</p><b>78% complete</b><p>2 skills still need a source.</p></div>
-      <div class="bcard"><p class="eyb">LinkedIn</p><b>New headline ready</b><p>“Product strategist turning research into roadmaps.”</p></div>
-      <div class="bcard"><p class="eyb">Portfolio</p><b>Draft · not published</b><p>Theme: The Record · palette Original</p></div>
+      <a class="bcard" href="pages/profile.html" data-keep-link><p class="eyb">Profile</p><b>78% complete</b><p>2 skills still need a source.</p></a>
+      <a class="bcard" href="pages/linkedin.html" data-keep-link><p class="eyb">LinkedIn</p><b>New headline ready</b><p>“Product strategist turning research into roadmaps.”</p></a>
+      <a class="bcard" href="pages/studio.html" data-keep-link><p class="eyb">Portfolio</p><b>Draft · not published</b><p>Theme: The Record · palette Original</p></a>
     </div>
   </div>
 </div>
@@ -2798,5 +2798,5 @@ body.signed .authbar{--sgn:1}
 p.addEventListener('click',function(e){var b=e.target.closest('[data-next]');if(b){go(b.dataset.next);return}var r=e.target.closest('[role=radio]');if(r&&!r.hasAttribute('data-tone')){r.parentNode.querySelectorAll('[role=radio]').forEach(function(x){x.setAttribute('aria-checked',x===r)})}});p.querySelectorAll('.cl-steps li').forEach(function(li){li.addEventListener('click',function(){go(li.dataset.s)})});});})();</script><script>(function(){var b=document.querySelector('[data-paste]'),t=document.getElementById('srcPaste'),d=document.querySelector('.src-drop');if(!b)return;b.addEventListener('click',function(){b.parentNode.querySelectorAll('[role=radio]').forEach(function(x){x.setAttribute('aria-checked',x===b)});t.hidden=false;d.hidden=true;t.focus()});document.querySelectorAll('[data-src]').forEach(function(x){x.addEventListener('click',function(){b.setAttribute('aria-checked','false');t.hidden=true;d.hidden=false})});document.querySelectorAll('.src-up input,.src-drop input').forEach(function(i){i.addEventListener('change',function(){if(i.files[0]){d.querySelector('b').textContent=i.files[0].name+' added';}})});})();</script></body></html>
 <link rel="stylesheet" href="assets/css/brand.css?v=20261213b">
 <link rel="stylesheet" href="assets/css/ui.css?v=20261210">
-<link rel="stylesheet" href="assets/css/home-type.css?v=20261213b">
+<link rel="stylesheet" href="assets/css/home-type.css?v=20261213c">
 <script src="assets/js/auth.js?v=20261210g"></script>
