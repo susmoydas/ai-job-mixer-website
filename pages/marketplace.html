@@ -85,7 +85,7 @@
   <div class="ws">
     <div class="main">
       <header class="topbar">
-        <button class="btn btn-ghost btn-sm menu-btn" id="menuBtn" data-menu aria-expanded="false" aria-controls="sidebar"><span class="hgi-stroke hgi-menu-01" aria-hidden="true" style="margin-right:6px;font-size:15px"></span>Menu</button>
+        <button class="btn btn-ghost btn-sm menu-btn" id="menuBtn" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="Open menu"><span class="hgi-stroke hgi-menu-01" aria-hidden="true"></span></button>
         <p class="crumbs">Side A / <b>Talent marketplace</b></p>
         
         <span class="avatar" aria-label="Signed in as Mira de Vries (example)">MV</span>
@@ -180,6 +180,6 @@ function say(html){var t=document.getElementById('toast');document.getElementByI
 })();
 </script>
 <script>document.querySelectorAll('.mk-opt').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.mk-opt').forEach(function(x){x.setAttribute('aria-checked',String(x===b))});document.getElementById('mkState').textContent=b.dataset.vis==='on'?'Right now: vetted teams can find you. Your name stays hidden until you say yes.':'Right now: no company can find you.'})});</script></body></html>
-<link rel="stylesheet" href="../assets/css/brand.css?v=20261210v">
+<link rel="stylesheet" href="../assets/css/brand.css?v=20261211c">
 <link rel="stylesheet" href="../assets/css/ui.css?v=20261210">
 <script src="../assets/js/auth.js?v=20261210g"></script>
