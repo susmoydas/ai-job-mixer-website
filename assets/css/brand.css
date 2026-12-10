@@ -816,3 +816,9 @@ html.aijm-first::after{background:url(/assets/images/logo-mark.svg) center/conta
   html body .list-scroll td:nth-child(5){grid-area:open}
   html body .list-scroll td:nth-child(5) .btn{height:36px!important;padding:0 14px!important}
 }
+
+/* Phone, signed out: keep Portfolios reachable in the top bar */
+@media (max-width:900px){
+  html body:not(.signed) header.nav a.n[data-route="/portfolios"]{display:inline-flex!important;align-items:center;margin-left:auto!important;margin-right:14px!important;font-size:14px!important;white-space:nowrap}
+  html body:not(.signed) header.nav a.n[data-route="/portfolios"] ~ a.n.so{margin-left:0!important}
+}
