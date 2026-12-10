@@ -616,7 +616,22 @@ body.visitor .toast{bottom:76px}
 #vidList .rowbtn{width:30px;height:30px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;font-size:14px}
 #vidList .rowbtn:hover{border-color:var(--ink)}
 </style>
-</head><body><header class="st-top">
+<style id="pf-calm">
+/* Portfolio preview: plain labels, one name, calmer type, clean surfaces */
+#pf .sec-e{display:none!important}
+#pf .sec h2{font-size:clamp(30px,3.2vw,40px)!important;letter-spacing:-.025em!important;line-height:1.1!important;margin:0!important}
+#pf .sec{padding-top:72px!important;padding-bottom:72px!important}
+#pf .sec .aside{font:500 14px Inter,sans-serif!important;opacity:.7}
+#pf .pf-nav{background:var(--pbg,#F7EEDC)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom:1px solid rgba(45,26,48,.08)}
+#pf .sleeve h3{display:none!important}
+#pf .sleeve{justify-content:space-between!important;background:rgba(255,255,255,.07)!important;outline:1px solid rgba(255,255,255,.14);outline-offset:-1px}
+#pf .pf-hero h1{line-height:.98!important;letter-spacing:-.04em!important}
+#pf .pf-hero p{max-width:52ch}
+#pf .cov .org{font-size:clamp(18px,1.7vw,24px)!important;line-height:1.15!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:70%}
+#pf .trk .eq{display:none!important}
+#pf .ui-share__btn{border-radius:999px!important;height:40px!important;padding:0 16px!important;display:inline-flex!important;align-items:center;gap:8px;justify-content:center}
+#pf .flipbar{position:relative;z-index:1}
+</style></head><body><header class="st-top">
   <a class="back" href="../home.html#home" target="_top" aria-label="Back to your workspace"><span class="hgi-stroke hgi-arrow-left-01" aria-hidden="true"></span></a>
   <nav class="crumb" aria-label="Breadcrumb"><a href="dashboard.html" target="_top">Build identity</a><span aria-hidden="true">/</span><b>Portfolio Studio</b></nav>
   <span class="grow"></span>
@@ -909,8 +924,8 @@ function renderSec(s) {
   if (!s.on || !count(s.k)) return '';
   const id = `id="s-${s.k}"`;
   switch (s.k) {
-    case 'projects': return `<section class="sec" ${id}>${secHead(s, `${D.projects.length} tracks`)}<ol class="tracks">${D.projects.map((p, i) => `<li><button class="trk" type="button" data-act="track" data-i="${i}" aria-expanded="${S.open === i}"><span class="n"><span class="num">${String(i + 1).padStart(2, '0')}</span>${EQ}</span><span><b>${esc(p.t)}</b><small>${esc(p.d.split('. ')[0])}.</small></span><span class="tg">${p.tags.map(x => `<span>${esc(x)}</span>`).join('')}</span><span class="pl" aria-hidden="true">${PLAY}</span></button>${S.open === i ? `<div class="notes"><div class="art" style="background:${ART[p.g]}"><span class="ph">${CAM}Project image</span></div><div><p>${esc(p.d)}</p>${p.link ? `<a class="lnk" href="#" data-act="toast" data-m="Opens the project link">${p.link} →</a>` : ''}</div></div>` : ''}</li>`).join('')}</ol></section>`;
-    case 'experience': return `<section class="sec" ${id}>${secHead(s)}<div class="albums">${D.experience.map((e, i) => `<button class="album" type="button" data-act="album" data-i="${i}" aria-expanded="${!!e.openA}"><span class="cov" style="background:${ART[e.g]};color:#fff"><span class="rec"></span><span class="yr">${e.yr}</span><span class="org">${esc(e.org)}</span></span><b>${esc(e.role)}</b><small>${esc(e.org)} · ${esc(e.date)}</small>${e.openA ? `<span class="desc">${esc(e.d)}</span>` : ''}</button>`).join('')}</div></section>`;
+    case 'projects': return `<section class="sec" ${id}>${secHead(s, `${D.projects.length} projects`)}<ol class="tracks">${D.projects.map((p, i) => `<li><button class="trk" type="button" data-act="track" data-i="${i}" aria-expanded="${S.open === i}"><span class="n"><span class="num">${String(i + 1).padStart(2, '0')}</span>${EQ}</span><span><b>${esc(p.t)}</b><small>${esc(p.d.split('. ')[0])}.</small></span><span class="tg">${p.tags.map(x => `<span>${esc(x)}</span>`).join('')}</span><span class="pl" aria-hidden="true">${PLAY}</span></button>${S.open === i ? `<div class="notes"><div class="art" style="background:${ART[p.g]}"><span class="ph">${CAM}Project image</span></div><div><p>${esc(p.d)}</p>${p.link ? `<a class="lnk" href="#" data-act="toast" data-m="Opens the project link">${p.link} →</a>` : ''}</div></div>` : ''}</li>`).join('')}</ol></section>`;
+    case 'experience': return `<section class="sec" ${id}>${secHead(s)}<div class="albums">${D.experience.map((e, i) => `<button class="album" type="button" data-act="album" data-i="${i}" aria-expanded="${!!e.openA}"><span class="cov" style="background:${ART[e.g]};color:${lum(ART[e.g]) > .45 ? '#2D1A30' : '#F7EEDC'}"><span class="rec"></span><span class="yr">${e.yr}</span><span class="org">${esc(e.org)}</span></span><b>${esc(e.role)}</b><small>${esc(e.org)} · ${esc(e.date)}</small>${e.openA ? `<span class="desc">${esc(e.d)}</span>` : ''}</button>`).join('')}</div></section>`;
     case 'skills': return `<section class="sec" ${id}>${secHead(s)}<div class="genres">${D.skills.map((k, i) => `<span style="--r:${[-2, 1.5, -1, 2, -1.5, 1, 0][i % 7]}deg">${esc(k)}</span>`).join('')}</div></section>`;
     case 'education': return `<section class="sec" ${id}>${secHead(s)}<ul class="press">${D.education.map(e => `<li><span class="y">${e.y}</span><div><b>${esc(e.deg)}</b><small>${esc(e.sch)}</small><p>${esc(e.d)}</p></div></li>`).join('')}</ul></section>`;
     case 'leadership': return `<section class="sec" ${id}>${secHead(s)}<div class="feats">${D.leadership.map(e => `<div class="feat"><span class="ft">feat. ${esc(e.org)}</span><b>${esc(e.t)}</b><p>${esc(e.d)}</p></div>`).join('')}</div></section>`;
