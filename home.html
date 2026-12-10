@@ -1910,7 +1910,7 @@ body.signed .authbar{--sgn:1}
       <p class="eyb">Side B <span class="soon">Designed next</span></p>
       <h2 id="bTitle">Your brand. <em>Hung on the wall.</em></h2>
       <p>Your profile, LinkedIn and portfolio, painted from the same record. This is where Side B opens; we design it after Side A.</p>
-      <div class="row"><button class="btn btn-lav route" type="button" data-route="/dashboard/portfolio">Open Portfolio Studio</button><button class="btn" type="button" id="bBack" style="color:var(--cream);border-color:rgba(247,238,220,.35)">Back to my room</button></div>
+      <div class="row"><button class="btn btn-lav route" type="button" data-route="/dashboard/portfolio">Open Portfolio Studio</button><button class="btn" type="button" id="bBack" style="color:var(--cream);background:transparent;border:1px solid rgba(247,238,220,.35)">Back to my room</button></div>
     </div>
     <div class="bcards">
       <div class="bcard"><p class="eyb">Profile</p><b>78% complete</b><p>2 skills still need a source.</p></div>
@@ -2338,6 +2338,13 @@ body.signed .authbar{--sgn:1}
     $$('[data-open]').forEach(b => b.addEventListener('click', () => openDrawer(+b.dataset.open, b)));
   }
 
+  /* drag between shelves */
+  [['#plank1', 1], ['#plank2', 2]].forEach(([sel, n]) => {
+    const pl = $(sel);
+    pl.addEventListener('dragover', e => { if (dragId) { e.preventDefault(); pl.classList.add('over'); } });
+    pl.addEventListener('dragleave', e => { if (!pl.contains(e.relatedTarget)) pl.classList.remove('over'); });
+    pl.addEventListener('drop', e => { e.preventDefault(); pl.classList.remove('over'); const t = tracks.find(x => x.id === dragId); if (t && t.shelf !== n) { t.shelf = n; renderRoom(); } });
+  });
   /* drag to crates */
   $$('[data-drop]').forEach(cr => {
     cr.addEventListener('dragover', e => { if (dragId) { e.preventDefault(); cr.classList.add('over'); } });
@@ -2784,6 +2791,6 @@ body.signed .authbar{--sgn:1}
 </script>
 <script src="assets/js/home-travel.js?v=20261210"></script><script>(function(){['p-cover','p-tailor'].forEach(function(id){var p=document.getElementById(id);if(!p)return;function go(n){p.querySelectorAll('.cl-step').forEach(function(e){e.hidden=e.dataset.step!=n});p.querySelectorAll('[data-side]').forEach(function(e){e.hidden=e.dataset.side!=n});p.querySelectorAll('.cl-steps li').forEach(function(e){e.classList.toggle('on',+e.dataset.s<=+n)});}
 p.addEventListener('click',function(e){var b=e.target.closest('[data-next]');if(b){go(b.dataset.next);return}var r=e.target.closest('[role=radio]');if(r&&!r.hasAttribute('data-tone')){r.parentNode.querySelectorAll('[role=radio]').forEach(function(x){x.setAttribute('aria-checked',x===r)})}});p.querySelectorAll('.cl-steps li').forEach(function(li){li.addEventListener('click',function(){go(li.dataset.s)})});});})();</script><script>(function(){var b=document.querySelector('[data-paste]'),t=document.getElementById('srcPaste'),d=document.querySelector('.src-drop');if(!b)return;b.addEventListener('click',function(){b.parentNode.querySelectorAll('[role=radio]').forEach(function(x){x.setAttribute('aria-checked',x===b)});t.hidden=false;d.hidden=true;t.focus()});document.querySelectorAll('[data-src]').forEach(function(x){x.addEventListener('click',function(){b.setAttribute('aria-checked','false');t.hidden=true;d.hidden=false})});document.querySelectorAll('.src-up input,.src-drop input').forEach(function(i){i.addEventListener('change',function(){if(i.files[0]){d.querySelector('b').textContent=i.files[0].name+' added';}})});})();</script></body></html>
-<link rel="stylesheet" href="assets/css/brand.css?v=20261212r">
+<link rel="stylesheet" href="assets/css/brand.css?v=20261212s">
 <link rel="stylesheet" href="assets/css/ui.css?v=20261210">
 <script src="assets/js/auth.js?v=20261210g"></script>

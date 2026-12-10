@@ -851,3 +851,6 @@ html body main.page .sal-fields .fld label{display:block;margin-bottom:8px!impor
 html body main.page .trackpick .flabel{margin-bottom:10px!important}
 html body main.page .xp a.xp-card[data-reach] .rj-facts{margin-bottom:20px!important}
 html body main.page .xp a.xp-card[data-reach] .rj-facts dd{text-align:left}
+
+/* Shelf drop target */
+html body .ws .plank.over{background:rgba(206,182,214,.18);border-radius:8px 8px 0 0}
