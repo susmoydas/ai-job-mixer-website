@@ -478,3 +478,7 @@ html body .nav-in{max-width:var(--site-max)!important;padding-left:var(--site-pa
 html body main.pad{max-width:var(--site-max)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important;box-sizing:border-box!important;margin-left:auto!important;margin-right:auto!important}
 html body main.pad > *{margin-left:0!important}
 @media (max-width:760px){:root{--site-pad:16px}}
+/* Team cards: footer is a plain row (count + Follow), not the dark link pill */
+html body .page div.xp-card .xp-foot{display:flex!important;width:100%;align-self:stretch;justify-content:space-between;background:none!important;border-radius:0!important;padding:14px 0 0!important;border-top:1px solid rgba(45,26,48,.1)!important;color:#6B5270!important;-webkit-text-fill-color:#6B5270!important;font:500 14px Inter,sans-serif!important}
+html body .page div.xp-card .xp-foot .ui-btn{color:#2D1A30!important;-webkit-text-fill-color:#2D1A30!important;background:#FFFAF0!important;border:1px solid rgba(45,26,48,.28)!important}
+html body .page div.xp-card .xp-foot .ui-btn[aria-pressed=true]{background:#2D1A30!important;color:#F7EEDC!important;-webkit-text-fill-color:#F7EEDC!important}
