@@ -754,3 +754,35 @@ html body main.side{padding:64px 48px!important}
   html body aside.sidebar nav > p, html body aside.sidebar .navgroup > p{justify-content:flex-start!important;text-align:left!important;padding-left:12px!important;border:0!important}
   html body aside.sidebar .navgroup{border:0!important}
 }
+/* loader: logo alone on night, larger, spinning like a record */
+html.aijm-first::after{background:url(/assets/images/logo-mark.svg) center/contain no-repeat!important;width:120px!important;height:120px!important;margin:-60px 0 0 -60px!important;animation:aijmLogo .4s ease both,aijmSpin 1.6s linear infinite!important}
+@media (max-width:640px){html.aijm-first::after{width:140px!important;height:140px!important;margin:-70px 0 0 -70px!important}}
+@keyframes aijmSpin{to{rotate:360deg}}
+
+/* phones: drawer head shows logo + name on the left; items have room */
+@media (max-width:900px){
+  html body:is(.rail,.x,:not(.rail)) aside.sidebar.sidebar#sidebar{padding:20px 16px 24px!important;box-sizing:border-box}
+  html body:is(.rail,.x,:not(.rail)) aside.sidebar.sidebar .side-top{display:flex!important;justify-content:flex-start!important;align-items:center!important;padding:0 4px 16px!important;width:100%!important;text-align:left!important}
+  html body:is(.rail,.x,:not(.rail)) aside.sidebar.sidebar .side-top .wm{margin-right:auto!important}
+  html body:is(.rail,.x,:not(.rail)) aside.sidebar.sidebar .side-top .wm{display:flex!important;align-items:center!important;gap:10px!important;margin:0!important}
+  html body:is(.rail,.x,:not(.rail)) aside.sidebar.sidebar .side-top .wm .wm-t{display:inline!important;opacity:1!important;visibility:visible!important;width:auto!important;font-size:18px!important;color:#F7EEDC!important;white-space:nowrap}
+  html body:is(.rail,.x,:not(.rail)) aside.sidebar.sidebar .my-record{display:flex!important;width:100%!important}
+  html body:is(.rail,.x,:not(.rail)) aside.sidebar.sidebar .lbl{display:inline!important;opacity:1!important;width:auto!important}
+  html body:is(.rail,.x,:not(.rail)) aside.sidebar.sidebar nav li a{padding:10px 12px!important;gap:12px!important;border-radius:12px!important}
+  html body:is(.rail,.x,:not(.rail)) aside.sidebar.sidebar .navgroup > p{display:flex!important;align-items:center!important;gap:8px!important;margin:18px 0 6px!important}
+  html body:is(.rail,.x,:not(.rail)) aside.sidebar.sidebar .navgroup > p i{display:grid!important;place-items:center;width:20px!important;height:20px!important;border-radius:999px!important;background:#CEB6D6!important;color:#2D1A30!important;font:700 11px Inter,sans-serif!important;font-style:normal!important;-webkit-text-stroke:0!important}
+  html body:is(.rail,.x,:not(.rail)) aside.sidebar.sidebar .navgroup > p i::before{content:none!important}
+  /* menu button: always a 40px circle */
+  html body .topbar [data-menu], html body [data-menu].menu-btn{width:40px!important;height:40px!important;min-width:40px!important;max-width:40px!important;padding:0!important;flex:none!important;border-radius:999px!important;display:grid!important;place-items:center!important;aspect-ratio:1}
+}
+@media (max-width:900px){
+  html body:is(.rail,.x,:not(.rail)) aside.sidebar.sidebar .side-top{flex-direction:row!important;align-items:center!important}
+}
+/* phones: Studio tab bar with breathing room */
+@media (max-width:900px){
+  html body .st .ptabs{padding:10px 12px!important;gap:6px!important;border-bottom:1px solid rgba(45,26,48,.1)!important;background:#F7EEDC!important;box-sizing:border-box}
+  html body .st .ptabs button{height:56px!important;border-radius:14px!important;gap:4px!important;font-size:12px!important;letter-spacing:-.01em;padding:0 2px!important;margin:0!important}
+  html body .st .ptabs button [class*="hgi-"]{font-size:20px!important}
+  html body .st-top{padding:10px 12px!important;gap:8px!important}
+  html body .st .pbody{padding:20px 16px 32px!important}
+}
