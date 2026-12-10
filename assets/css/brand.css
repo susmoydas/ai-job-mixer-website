@@ -482,3 +482,26 @@ html body main.pad > *{margin-left:0!important}
 html body .page div.xp-card .xp-foot{display:flex!important;width:100%;align-self:stretch;justify-content:space-between;background:none!important;border-radius:0!important;padding:14px 0 0!important;border-top:1px solid rgba(45,26,48,.1)!important;color:#6B5270!important;-webkit-text-fill-color:#6B5270!important;font:500 14px Inter,sans-serif!important}
 html body .page div.xp-card .xp-foot .ui-btn{color:#2D1A30!important;-webkit-text-fill-color:#2D1A30!important;background:#FFFAF0!important;border:1px solid rgba(45,26,48,.28)!important}
 html body .page div.xp-card .xp-foot .ui-btn[aria-pressed=true]{background:#2D1A30!important;color:#F7EEDC!important;-webkit-text-fill-color:#F7EEDC!important}
+/* Studio preview toolbar: small centred device switch, like a design tool */
+html body .st .cbar{display:flex!important;align-items:center!important;justify-content:center!important;position:relative;gap:12px;padding:12px 16px!important}
+html body .st .cbar .seg{display:inline-flex!important;width:auto!important;flex:none!important;gap:2px;padding:3px!important;border-radius:999px!important;background:rgba(247,238,220,.08)!important;border:1px solid rgba(247,238,220,.12)!important}
+html body .st .cbar .seg button{flex:none!important;width:auto!important;display:inline-flex!important;align-items:center;gap:6px;height:32px;padding:0 14px!important;border-radius:999px!important;font:600 13px Inter,sans-serif!important;color:rgba(247,238,220,.7)!important;background:none!important;border:0!important;transition:background .2s,color .2s}
+html body .st .cbar .seg button[aria-pressed=true]{background:#F7EEDC!important;color:#2D1A30!important}
+html body .st .cbar .seg button .hgi-stroke{font-size:16px}
+html body .st .cbar small{position:absolute;right:16px;white-space:nowrap;font:500 13px Inter,sans-serif;color:rgba(247,238,220,.55)}
+@media (max-width:900px){html body .st .cbar small{display:none}}
+/* Page to page: one calm crossfade. Sidebar and top bar hold still, only the page content moves. */
+@view-transition{navigation:auto}
+aside.sidebar{view-transition-name:aijm-side}
+.topbar{view-transition-name:aijm-top}
+body:not(:has(.proto-stage)) main.page{view-transition-name:aijm-page}
+::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.22,.8,.22,1)}
+::view-transition-old(root){animation:.22s cubic-bezier(.4,0,1,1) both aijmFadeOut}
+::view-transition-new(root){animation:.42s cubic-bezier(.22,.8,.22,1) both aijmFadeIn}
+::view-transition-old(aijm-side),::view-transition-new(aijm-side),::view-transition-old(aijm-top),::view-transition-new(aijm-top){animation:none;mix-blend-mode:normal}
+::view-transition-old(aijm-page){animation:.2s cubic-bezier(.4,0,1,1) both aijmFadeOut}
+::view-transition-new(aijm-page){animation:.45s cubic-bezier(.22,.8,.22,1) .06s both aijmPageIn}
+@keyframes aijmFadeOut{to{opacity:0}}
+@keyframes aijmFadeIn{from{opacity:0}}
+@keyframes aijmPageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
