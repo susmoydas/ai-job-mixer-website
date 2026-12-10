@@ -822,3 +822,32 @@ html.aijm-first::after{background:url(/assets/images/logo-mark.svg) center/conta
   html body:not(.signed) header.nav a.n[data-route="/portfolios"]{display:inline-flex!important;align-items:center;margin-left:auto!important;margin-right:14px!important;font-size:14px!important;white-space:nowrap}
   html body:not(.signed) header.nav a.n[data-route="/portfolios"] ~ a.n.so{margin-left:0!important}
 }
+
+/* Card footers that hold their own button are a row, not a pill: no dark fill on hover */
+html body .page .xp-card .xp-foot:has(button,.ui-btn),html body .page .xp-card:hover .xp-foot:has(button,.ui-btn){background:transparent!important;border-color:rgba(45,26,48,.08)!important;border-width:1px 0 0!important;border-radius:0!important;color:#6B5270!important;-webkit-text-fill-color:#6B5270!important;display:flex!important;align-self:stretch!important;padding:14px 0 0!important}
+html body .page .xp-foot:has(button,.ui-btn) .ui-btn{color:#2D1A30!important;-webkit-text-fill-color:#2D1A30!important}
+
+/* Remote jobs cards: tag back in the top row, roomy facts, button below with space */
+html body .page a.xp-card[data-reach] .xp-top{display:flex!important;align-items:center!important;justify-content:space-between!important}
+html body .page a.xp-card[data-reach] .xp-top .ui-chip{display:inline-flex!important;align-items:center;height:28px;padding:0 12px;border-radius:999px;font:500 12.5px/1 Inter,sans-serif;background:rgba(45,26,48,.06);color:#2D1A30;border:0}
+html body .page a.xp-card[data-reach] .rj-facts{grid-template-columns:minmax(0,1fr) auto!important;gap:16px!important;padding-top:14px!important;margin:4px 0 0!important}
+html body .page a.xp-card[data-reach] .rj-facts dd{display:flex;align-items:flex-start;gap:6px;margin:4px 0 0}
+html body .page a.xp-card[data-reach] .rj-facts dd i{flex:none;width:8px;height:8px;border-radius:50%;margin-top:5px}
+html body .page a.xp-card[data-reach] .xp-foot{margin-top:18px!important;border-top:0!important}
+
+/* Progress cards: status line sits left, in line with the button */
+html body .page .pg-job .pg-row{align-items:flex-start!important;justify-content:flex-start!important;text-align:left!important}
+html body .page .pg-job .pg-when{align-self:flex-start!important;justify-content:flex-start!important;text-align:left!important;margin:0!important}
+
+/* Offer & salary: more breathing room inside its blocks */
+html body main.page .offer-ctx{padding:20px!important;gap:14px!important}
+html body main.page .offer-ctx b{display:block;margin-bottom:6px}
+html body main.page .offer-ctx small{display:block;line-height:1.5}
+html body main.page .sal-grid{gap:20px!important;margin-top:20px!important}
+html body main.page .sal-grid > .card{padding:24px 20px!important}
+html body main.page .sal-grid .sec-h{margin:0 0 18px!important}
+html body main.page .sal-fields{display:grid;gap:18px!important}
+html body main.page .sal-fields .fld label{display:block;margin-bottom:8px!important}
+html body main.page .trackpick .flabel{margin-bottom:10px!important}
+html body main.page .xp a.xp-card[data-reach] .rj-facts{margin-bottom:20px!important}
+html body main.page .xp a.xp-card[data-reach] .rj-facts dd{text-align:left}
