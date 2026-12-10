@@ -672,6 +672,55 @@ body .phadd:hover{background:#FFFAF0}
 #pf .flip .lab{min-width:0;overflow:hidden}
 #pf .flip .lab small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @container pf (max-width:620px){#pf .flip button small{display:none}#pf .flip button{gap:8px;font-size:14px}}
+
+/* tracklist v2: clear project hierarchy, works without images */
+#pf .tracks{display:flex;flex-direction:column;gap:10px;border:0!important}
+#pf .tracks>li{border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--ink) 3%,transparent);overflow:hidden;transition:background .2s}
+#pf .tracks>li.on{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+#pf .trk{grid-template-columns:34px 64px minmax(0,1fr) 44px;gap:18px;padding:16px 18px;align-items:center;border-radius:0}
+#pf .trk:hover{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+#pf .trk .n{font:500 15px var(--fb);color:var(--muted)}
+#pf .trk .th{width:64px;height:64px;border-radius:14px;display:grid;place-items:center;overflow:hidden;flex:none}
+#pf .trk .th img,#pf .notes .art img{width:100%;height:100%;object-fit:cover;display:block}
+#pf .trk .th i{font:700 20px var(--fh);font-style:normal;letter-spacing:-.02em}
+#pf .trk .tx{display:flex;flex-direction:column;gap:4px;min-width:0}
+#pf .trk .meta,#pf .notes .meta{font:600 12px var(--fb);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+#pf .trk b{font-size:clamp(17px,2cqi,22px);line-height:1.2;overflow-wrap:anywhere}
+#pf .trk small{margin:0;font-size:14.5px;line-height:1.5;color:var(--muted)}
+#pf .trk .tg{justify-content:flex-start;margin-top:6px;gap:6px}
+#pf .trk .tg span{font:600 12px var(--fb);padding:4px 10px}
+#pf .trk .pl{width:44px;height:44px}
+#pf .notes{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;padding:4px 18px 22px 134px}
+#pf .notes .art{display:grid;place-items:center}
+#pf .notes .art .big{font:700 clamp(40px,6cqi,72px) var(--fh);letter-spacing:-.03em}
+#pf .notes .nt{display:flex;flex-direction:column;gap:10px}
+#pf .notes p{margin:0;font-size:15.5px;line-height:1.6}
+@container pf (max-width:620px){
+  #pf .trk{grid-template-columns:52px minmax(0,1fr) 38px;gap:14px;padding:14px;align-items:start}
+  #pf .trk .n{display:none}
+  #pf .trk .th{width:52px;height:52px;border-radius:12px}
+  #pf .trk .th i{font-size:16px}
+  #pf .trk .tg{display:flex!important}
+  #pf .trk .pl{width:38px;height:38px;margin-top:6px}
+  #pf .trk{row-gap:6px}
+  #pf .trk .tx{display:contents}
+  #pf .trk .th{grid-column:1;grid-row:1/3;align-self:start}
+  #pf .trk .meta{grid-column:2;grid-row:1;align-self:end}
+  #pf .trk b{grid-column:2;grid-row:2;align-self:start}
+  #pf .trk .pl{grid-column:3;grid-row:1/3;align-self:center;margin:0}
+  #pf .trk small{grid-column:1/-1;margin-top:6px}
+  #pf .trk .tg{grid-column:1/-1;margin-top:2px}
+  #pf .notes{grid-template-columns:1fr;padding:0 14px 18px}
+}
+/* studio project editor */
+#projList .ed .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#projList .ed .pimg{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#projList .ed .pimg .pv{width:56px;height:56px;border-radius:12px;overflow:hidden;display:grid;place-items:center;font:700 16px "Inter Tight",sans-serif;flex:none}
+#projList .ed .pimg .pv img{width:100%;height:100%;object-fit:cover}
+#projList .ed .sw{display:flex;gap:6px;flex-wrap:wrap}
+#projList .ed .sw button{width:28px;height:28px;border-radius:50%;border:1px solid rgba(45,26,48,.2);cursor:pointer}
+#projList .ed .sw button[aria-pressed="true"]{outline:2px solid #2D1A30;outline-offset:2px}
+#projList .ed .lab{font:600 13px Inter,sans-serif;color:#2D1A30;margin-top:4px}
 </style>
 
 </head><body><header class="st-top">
@@ -834,11 +883,11 @@ const D = {
   song: 'Add the song on repeat this month', off: ['Painting', 'Street art walks', 'Civic tech meetups'], ask: ['Smart cities', 'Digital twins', 'Civic safety', 'Human-centred AI'], sig: 'Sne',
   skills: ['Smart cities', 'Policy analysis & advice', 'Digital marketing', 'Product strategy', 'UX', 'Stakeholder management', 'Campaign execution'],
   projects: [
-    { t: 'Bånded, Civic Safety Platform', d: 'Founded and launched Bånded, a civic technology platform focused on street safety and community reporting. Led product strategy, positioning, and pilot deployment, reaching 500 plus users across two cities while working closely with local partners and institutions.', tags: ['Founder', '500+ users'], link: 'View project', g: 4 },
-    { t: 'METACITIES, Sustainable Business Models for Digital Twins', d: 'Co developed sustainable business models for government owned digital twins as part of the METACITIES project. Focused on long term value creation, public sector adoption, and aligning digital infrastructure with climate, energy, and governance objectives.', tags: ['EU project', 'Digital twins'], g: 0 },
-    { t: 'AI Job Mixer', d: 'Co created AI Job Mixer, a career platform designed to help people navigate algorithm driven hiring. Led product positioning, narrative strategy, and human centric framing to ensure AI augments individuality rather than erases it.', tags: ['Co-founder'], g: 2 },
-    { t: 'Social Media Strategy & Brand Campaign', d: 'Led a diversity focused brand and video campaign at Lightyear, used in investor relations and recruitment. Developed messaging and visual direction to reflect inclusive culture, sustainability, and long term mission.', tags: ['Lightyear', 'Campaign'], g: 6 },
-    { t: '2x Patent: OTA Mobility Services Platform', d: 'An Over-The-Air Mobility Services Platform designed to deliver software and firmware updates, connectivity, remote control and monitoring to vehicles and IoT devices, plus a follow-up patent building on the same framework.', tags: ['Patent ×2'], link: 'View patent', g: 1 }
+    { role: 'Founder', t: 'Bånded, Civic Safety Platform', d: 'Founded and launched Bånded, a civic technology platform focused on street safety and community reporting. Led product strategy, positioning, and pilot deployment, reaching 500 plus users across two cities while working closely with local partners and institutions.', tags: ['Founder', '500+ users'], link: 'View project', g: 4 },
+    { role: 'Co-developer', t: 'METACITIES, Sustainable Business Models for Digital Twins', d: 'Co developed sustainable business models for government owned digital twins as part of the METACITIES project. Focused on long term value creation, public sector adoption, and aligning digital infrastructure with climate, energy, and governance objectives.', tags: ['EU project', 'Digital twins'], g: 0 },
+    { role: 'Co-founder', t: 'AI Job Mixer', d: 'Co created AI Job Mixer, a career platform designed to help people navigate algorithm driven hiring. Led product positioning, narrative strategy, and human centric framing to ensure AI augments individuality rather than erases it.', tags: ['Co-founder'], g: 2 },
+    { role: 'Campaign lead', t: 'Social Media Strategy & Brand Campaign', d: 'Led a diversity focused brand and video campaign at Lightyear, used in investor relations and recruitment. Developed messaging and visual direction to reflect inclusive culture, sustainability, and long term mission.', tags: ['Lightyear', 'Campaign'], g: 6 },
+    { role: 'Inventor', t: '2x Patent: OTA Mobility Services Platform', d: 'An Over-The-Air Mobility Services Platform designed to deliver software and firmware updates, connectivity, remote control and monitoring to vehicles and IoT devices, plus a follow-up patent building on the same framework.', tags: ['Patent ×2'], link: 'View patent', g: 1 }
   ],
   experience: [
     { role: 'Director of Strategy & Marketing', org: 'SmartAvatar B.V.', date: 'Aug 2024 – Present', yr: '2024', d: 'Designed the sustainable business model for METACITIES, an EU-funded digital twin platform. Co-founded and launched Bånded. Led investor storytelling, UX messaging, branding and marketing strategy, and built partnerships across municipalities, universities and industry.', g: 0 },
@@ -966,7 +1015,7 @@ function renderSec(s) {
   if (!s.on || !count(s.k)) return '';
   const id = `id="s-${s.k}"`;
   switch (s.k) {
-    case 'projects': return `<section class="sec" ${id}>${secHead(s, `${D.projects.length} projects`)}<ol class="tracks">${D.projects.map((p, i) => `<li><button class="trk" type="button" data-act="track" data-i="${i}" aria-expanded="${S.open === i}"><span class="n"><span class="num">${String(i + 1).padStart(2, '0')}</span>${EQ}</span><span><b>${esc(p.t)}</b><small>${esc(p.d.split('. ')[0])}.</small></span><span class="tg">${p.tags.map(x => `<span>${esc(x)}</span>`).join('')}</span><span class="pl" aria-hidden="true">${PLAY}</span></button>${S.open === i ? `<div class="notes"><div class="art" style="background:${ART[p.g]}"><span class="ph">${CAM}Project image</span></div><div><p>${esc(p.d)}</p>${p.link ? `<a class="lnk" href="#" data-act="toast" data-m="Opens the project link">${p.link} →</a>` : ''}</div></div>` : ''}</li>`).join('')}</ol></section>`;
+    case 'projects': return `<section class="sec" ${id}>${secHead(s, `${D.projects.length} projects`)}<ol class="tracks">${D.projects.map((p, i) => { const n = String(i + 1).padStart(2, '0'), bg = ART[p.g % ART.length], ink = lum(bg) > .45 ? '#2D1A30' : '#F7EEDC', ini = esc(p.t.replace(/[^A-Za-zÀ-ÿ0-9 ]/g, '').split(' ').filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase()), sum = esc(p.d.split('. ')[0].replace(/\.$/, '')) + '.'; return `<li class="${S.open === i ? 'on' : ''}"><button class="trk" type="button" data-act="track" data-i="${i}" aria-expanded="${S.open === i}"><span class="n"><span class="num">${n}</span>${EQ}</span><span class="th" style="background:${bg};color:${ink}">${p.img ? `<img src="${p.img}" alt="">` : `<i>${ini}</i>`}</span><span class="tx">${p.role || p.yr ? `<span class="meta">${[p.role, p.yr].filter(Boolean).map(esc).join(' · ')}</span>` : ''}<b>${esc(p.t)}</b><small>${sum}</small>${p.tags.length ? `<span class="tg">${p.tags.map(x => `<span>${esc(x)}</span>`).join('')}</span>` : ''}</span><span class="pl" aria-hidden="true">${PLAY}</span></button>${S.open === i ? `<div class="notes"><div class="art" style="background:${bg};color:${ink}">${p.img ? `<img src="${p.img}" alt="${esc(p.t)}">` : `<span class="big">${ini}</span>`}</div><div class="nt"><span class="meta">Track ${n}${p.role ? ' · ' + esc(p.role) : ''}</span><p>${esc(p.d)}</p>${p.url || p.link ? `<a class="lnk" href="${esc(p.url || '#')}" ${p.url ? 'target="_blank" rel="noopener"' : 'data-act="toast" data-m="Add a link in the studio"'}>${esc(p.link || 'View project')} ↗</a>` : ''}</div></div>` : ''}</li>`; }).join('')}</ol></section>`;
     case 'experience': return `<section class="sec" ${id}>${secHead(s)}<div class="albums">${D.experience.map((e, i) => `<button class="album" type="button" data-act="album" data-i="${i}" aria-expanded="${!!e.openA}"><span class="cov" style="background:${ART[e.g]};color:${lum(ART[e.g]) > .45 ? '#2D1A30' : '#F7EEDC'}"><span class="rec"></span><span class="yr">${e.yr}</span><span class="org">${esc(e.org)}</span></span><b>${esc(e.role)}</b><small>${esc(e.org)} · ${esc(e.date)}</small>${e.openA ? `<span class="desc">${esc(e.d)}</span>` : ''}</button>`).join('')}</div></section>`;
     case 'skills': return `<section class="sec" ${id}>${secHead(s)}<div class="genres">${D.skills.map((k, i) => `<span style="--r:${[-2, 1.5, -1, 2, -1.5, 1, 0][i % 7]}deg">${esc(k)}</span>`).join('')}</div></section>`;
     case 'education': return `<section class="sec" ${id}>${secHead(s)}<ul class="press">${D.education.map(e => `<li><span class="y">${e.y}</span><div><b>${esc(e.deg)}</b><small>${esc(e.sch)}</small><p>${esc(e.d)}</p></div></li>`).join('')}</ul></section>`;
@@ -1222,10 +1271,11 @@ $('#secList').addEventListener('click', e => {
 });
 $('#secList').addEventListener('input', e => { const i = e.target.dataset.ren; if (i === undefined) return; S.sections[+i].label = e.target.value; renderPF(); applyTheme(); saved(); $('#projH').textContent = label(S.sections.find(s => s.k === 'projects')); });
 function drawProjects() {
-  $('#projList').innerHTML = D.projects.map((p, i) => `<li><div class="h"><b>${String(i + 1).padStart(2, '0')} · ${esc(p.t)}</b><span class="mv"><button class="textbtn" type="button" data-pe="${i}">${p.ed ? 'Done' : 'Edit'}</button></span></div>${p.ed ? `<div class="ed"><input value="${esc(p.t)}" data-pt="${i}" aria-label="Title"><textarea rows="4" data-pd="${i}" aria-label="Description">${esc(p.d)}</textarea><input value="${esc(p.tags.join(', '))}" data-pg="${i}" aria-label="Tags, comma separated"><span class="note">Image, link and tags show when a visitor plays the track.</span></div>` : ''}</li>`).join('');
+  $('#projList').innerHTML = D.projects.map((p, i) => { const bg = ART[p.g % ART.length]; return `<li><div class="h"><b>${String(i + 1).padStart(2, '0')} · ${esc(p.t)}</b><span class="mv"><button class="textbtn" type="button" data-pe="${i}">${p.ed ? 'Done' : 'Edit'}</button></span></div>${p.ed ? `<div class="ed"><span class="lab">Title</span><input value="${esc(p.t)}" data-pt="${i}" aria-label="Title"><div class="row2"><input value="${esc(p.role || '')}" data-pr="${i}" placeholder="Your role" aria-label="Your role"><input value="${esc(p.yr || '')}" data-py="${i}" placeholder="Year" aria-label="Year"></div><span class="lab">Description</span><textarea rows="4" data-pd="${i}" aria-label="Description">${esc(p.d)}</textarea><span class="lab">Tags</span><input value="${esc(p.tags.join(', '))}" data-pg="${i}" aria-label="Tags, comma separated" placeholder="Comma separated"><span class="lab">Link</span><input value="${esc(p.url || '')}" data-pu="${i}" placeholder="https://" aria-label="Project link"><span class="lab">Image</span><div class="pimg"><span class="pv" style="background:${bg};color:${lum(bg) > .45 ? '#2D1A30' : '#F7EEDC'}">${p.img ? `<img src="${p.img}" alt="">` : 'Aa'}</span><label class="ui-btn ui-btn--ghost" style="cursor:pointer">${p.img ? 'Change image' : 'Choose image'}<input type="file" accept="image/*" data-pimg="${i}" hidden></label>${p.img ? `<button class="textbtn" type="button" data-prm="${i}">Remove</button>` : ''}</div><span class="lab">Cover colour (used when there is no image)</span><div class="sw">${ART.map((c, k) => `<button type="button" style="background:${c}" data-pc="${i}:${k}" aria-label="Colour ${k + 1}" aria-pressed="${p.g % ART.length === k}"></button>`).join('')}</div></div>` : ''}</li>`; }).join('');
 }
-$('#projList').addEventListener('click', e => { const b = e.target.closest('[data-pe]'); if (!b) return; const p = D.projects[+b.dataset.pe]; p.ed = !p.ed; drawProjects(); });
-$('#projList').addEventListener('input', e => { const d = e.target.dataset; if (d.pt) D.projects[+d.pt].t = e.target.value; else if (d.pd) D.projects[+d.pd].d = e.target.value; else if (d.pg) D.projects[+d.pg].tags = e.target.value.split(',').map(x => x.trim()).filter(Boolean); else return; renderPF(); applyTheme(); saved(); });
+$('#projList').addEventListener('click', e => { const c = e.target.closest('[data-pc]'); if (c) { const [i, k] = c.dataset.pc.split(':').map(Number); D.projects[i].g = k; drawProjects(); renderPF(); applyTheme(); saved(); return; } const r = e.target.closest('[data-prm]'); if (r) { D.projects[+r.dataset.prm].img = ''; drawProjects(); renderPF(); applyTheme(); saved(); return; } const b = e.target.closest('[data-pe]'); if (!b) return; const p = D.projects[+b.dataset.pe]; p.ed = !p.ed; drawProjects(); });
+$('#projList').addEventListener('input', e => { const d = e.target.dataset; if (d.pt) D.projects[+d.pt].t = e.target.value; else if (d.pd) D.projects[+d.pd].d = e.target.value; else if (d.pg) D.projects[+d.pg].tags = e.target.value.split(',').map(x => x.trim()).filter(Boolean); else if (d.pr) D.projects[+d.pr].role = e.target.value; else if (d.py) D.projects[+d.py].yr = e.target.value; else if (d.pu) D.projects[+d.pu].url = e.target.value; else return; renderPF(); applyTheme(); saved(); });
+$('#projList').addEventListener('change', e => { const i = e.target.dataset.pimg; if (i === undefined || !e.target.files[0]) return; const fr = new FileReader(); fr.onload = () => { D.projects[+i].img = fr.result; drawProjects(); renderPF(); applyTheme(); saved(); }; fr.readAsDataURL(e.target.files[0]); });
 $('#addProj').addEventListener('click', () => { D.projects.push({ t: 'New project', d: 'What you did and what changed because of it.', tags: [], g: D.projects.length % 8, ed: true }); drawProjects(); drawSections(); renderPF(); applyTheme(); saved(); });
 function drawChips() {
   const ch = (id, arr, key) => $(id).innerHTML = arr.map((x, i) => `<span class="chipx">${esc(x)}<button type="button" data-${key}="${i}" aria-label="Remove ${esc(x)}">×</button></span>`).join('');
