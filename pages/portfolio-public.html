@@ -371,6 +371,72 @@
 @media (prefers-reduced-motion:reduce){
   .pf *,.sides,.disc-in,.wcard{transition:none!important;animation:none!important}
 }
+
+.socials a{border:0!important;background:color-mix(in srgb,currentColor 12%,transparent)}
+.socials a:hover{background:color-mix(in srgb,currentColor 22%,transparent)}
+.genres span{border:0!important;background:color-mix(in srgb,var(--ink) 8%,var(--surface))}
+.pf-share,.pfb.line{border-color:transparent!important;background:color-mix(in srgb,currentColor 10%,transparent)!important}
+/* ---- polish (Dec 2026) ---- */
+/* Experience covers: company name never runs into the record */
+.album .cov .org{right:auto;max-width:58%;font-size:clamp(17px,1.9cqi,22px);line-height:1.08;letter-spacing:-.02em;word-break:normal;hyphens:auto}
+.album .cov .rec{right:-26%}
+.album b{margin-top:14px;font-size:16px;line-height:1.3}
+.album small{margin-top:4px;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.albums{gap:24px}
+/* Contact pass: cream card, plum top, no outlines */
+.pass{background:#FFFAF0!important;color:#2D1A30;border:0!important;padding:0!important;gap:0!important;border-radius:24px}
+.pass::before{display:none!important}
+.pass-top{background:#2D1A30;color:#F7EEDC;padding:18px 20px 20px;display:flex;flex-direction:column;gap:18px}
+.pass-main{justify-content:flex-start;align-items:center;gap:14px}
+.pass .pass-name{font-size:21px!important;line-height:1.15}
+.pass-role{font-size:15px;margin-top:2px}
+.pass-av{width:46px;height:46px}
+.pass-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:16px}
+.pass-row{border-top:0!important;padding-top:0!important}
+.pass .pass-l{color:#6B5270}
+.pass .pass-v{color:#2D1A30}
+.pass-qr{flex-direction:row!important;align-items:center!important;gap:14px!important;padding:12px!important;border-radius:16px!important;background:#F7EEDC!important;text-align:left}
+.pass-q{width:104px!important;height:104px!important;flex:none;border-radius:10px;overflow:hidden}
+.pass-qt{display:flex;flex-direction:column;gap:4px;min-width:0}
+.pass-qt b{font:600 14px/1.3 Inter,sans-serif;color:#2D1A30}
+.pass-qt span{font:500 12.5px/1.35 Inter,sans-serif;color:#6B5270;word-break:break-all}
+.wsheet .pass{background:#FFFAF0!important}
+.wmore button{border:0!important;background:rgba(247,238,220,.1)!important}
+/* Share buttons on the dark section: filled, no outlines, readable */
+.encore .ui-share__btn{border:0!important;background:rgba(247,238,220,.08)!important;color:#F7EEDC!important}
+.encore .ui-share__btn:hover{background:rgba(247,238,220,.16)!important}
+.encore .ui-share__btn [class*="hgi-"]{color:#CEB6D6!important}
+.encore .ui-share__title{color:#F7EEDC!important}
+.encore .pfb.line{border:0!important;background:rgba(247,238,220,.1)!important;color:#F7EEDC!important}
+.encore .note{color:rgba(247,238,220,.7)!important;opacity:1!important}
+.encore .loc{color:#CEB6D6}
+.encore h2{line-height:.95}
+.encore .wrap{align-items:start}
+.pass-wrap{gap:12px}
+.wbtn.g{border:0!important}
+.pass-top{background:#CEB6D6!important;color:#2D1A30!important}
+.pass-top .pass-brand{color:#2D1A30}
+.pass-top .pass-k{color:#6B5270}
+.pass-top .pass-name{color:#2D1A30!important}
+.pass-top .pass-role{color:#6B5270}
+.pass-top .pass-av{background:#2D1A30;color:#F7EEDC}
+.pass-qt span{word-break:normal;overflow-wrap:anywhere}
+/* Footer */
+.pf-foot{display:block!important;padding:0!important;border-top:0!important;background:#2D1A30!important}
+.pf-foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding:32px clamp(18px,5cqi,56px)}
+.pf-foot-id{display:flex;flex-direction:column;gap:4px}
+.pf-foot-id b{font:700 18px/1.2 'Inter Tight',sans-serif;color:#F7EEDC}
+.pf-foot-id span{font:500 13.5px/1.4 Inter,sans-serif;color:rgba(247,238,220,.65)}
+.pf-foot-nav{display:flex;flex-wrap:wrap;gap:8px}
+.pf-foot-nav a{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:999px;background:rgba(247,238,220,.08);color:#F7EEDC!important;font:500 13.5px/1 Inter,sans-serif!important;text-decoration:none}
+.pf-foot-nav a:hover{background:rgba(247,238,220,.16)}
+.pf-foot-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:16px clamp(18px,5cqi,56px) 22px;background:#120a14;font:500 12.5px/1.5 Inter,sans-serif;color:rgba(247,238,220,.6)}
+.pf-foot-bar a{color:#F7EEDC!important;font-weight:600}
+@media (max-width:640px){
+  .album{background:none!important;padding:0!important}
+  .album .cov .org{max-width:100%;font-size:12px}
+  .pf-foot-in{flex-direction:column;align-items:flex-start}
+}
 </style>
 <style>
 /* ---------- page-level additions ---------- */
@@ -579,7 +645,10 @@ function renderPF() {
       <p class="note">Example address</p>
       <div class="ui-share ui-share--inherit shareto"><p class="ui-share__title">Share this record</p>${['LinkedIn', 'WhatsApp', 'X', 'Facebook'].map(x => `<button class="ui-share__btn" type="button" data-act="share" data-to="${x}"><span class="hgi-stroke ${{LinkedIn:'hgi-linkedin-01',WhatsApp:'hgi-whatsapp',X:'hgi-new-twitter',Facebook:'hgi-facebook-01'}[x]}" aria-hidden="true"></span>${x}</button>`).join('')}<button class="ui-share__btn" type="button" data-act="copy"><span class="hgi-stroke hgi-link-01" aria-hidden="true"></span>Copy link</button></div></div>
     <div class="pass-wrap">${passHtml()}<div class="wl"><button class="wbtn apple" type="button" data-act="apple"><span class="hgi-stroke hgi-wallet-01" aria-hidden="true"></span>Add to Apple Wallet</button><button class="wbtn g" type="button" data-act="google"><span class="hgi-stroke hgi-wallet-02" aria-hidden="true"></span>Save to Google Wallet</button></div></div></div></section>
-  <footer class="pf-foot"><span>© 2026 ${esc(D.name)} · Example portfolio · <a href="portfolios.html"><span class="hgi-stroke hgi-arrow-left-02" aria-hidden="true"></span> All portfolios</a></span><span>Made with <a href="../home.html">AI Job Mixer</a> · <a href="#" data-act="build">Build yours</a></span></footer>`;
+  <footer class="pf-foot"><div class="pf-foot-in">
+    <div class="pf-foot-id"><b>${esc(D.name)}</b><span>${esc(D.title)} · ${esc(D.loc)}</span></div>
+    <nav class="pf-foot-nav" aria-label="Portfolio"><a href="#pf">Back to top</a><a href="#contact" data-act="jump" data-to="contact">Contact</a><a href="portfolios.html">All portfolios</a></nav>
+  </div><div class="pf-foot-bar"><span>© 2026 ${esc(D.name)} · Example portfolio</span><span>Made with <a href="../home.html">AI Job Mixer</a> · <a href="#" data-act="build">Build yours</a></span></div></footer>`;
   if (!S.sideB) S.side = 'A';
   pf.dataset.side = S.side;
   bindDisc();
@@ -657,8 +726,18 @@ function copyLink() {
 
 /* ---------------- QR ---------------- */
 function qrSvg(t) {
-  try { const q = qrcode(0, 'M'); q.addData(t); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }
-  catch (e) { let r = ''; for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) if (((x * 7 + y * 13) % 5 < 2) || (x < 7 && y < 7) || (x > 13 && y < 7) || (x < 7 && y > 13)) r += `<rect x="${x}" y="${y}" width="1" height="1"/>`; return `<svg viewBox="0 0 21 21">${r}</svg>`; }
+  /* Example QR (visual placeholder): real finder, timing and alignment marks, data from the link */
+  const N = 29, m = Array.from({ length: N }, () => Array(N).fill(-1));
+  const put = (x, y, v) => { if (x >= 0 && y >= 0 && x < N && y < N) m[y][x] = v; };
+  const finder = (ox, oy) => { for (let y = -1; y < 8; y++) for (let x = -1; x < 8; x++) { const e = x < 0 || y < 0 || x > 6 || y > 6 ? 0 : (x === 0 || y === 0 || x === 6 || y === 6 || (x > 1 && x < 5 && y > 1 && y < 5)) ? 1 : 0; put(ox + x, oy + y, e); } };
+  finder(0, 0); finder(N - 7, 0); finder(0, N - 7);
+  for (let i = 8; i < N - 8; i++) { put(i, 6, i % 2 ? 0 : 1); put(6, i, i % 2 ? 0 : 1); }
+  for (let y = -2; y <= 2; y++) for (let x = -2; x <= 2; x++) put(N - 7 + x, N - 7 + y, Math.max(Math.abs(x), Math.abs(y)) === 1 ? 0 : 1);
+  let h = 2166136261; for (const c of String(t)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
+  const rnd = () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return (h >>> 0) / 4294967296; };
+  let r = '';
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let v = m[y][x]; if (v === -1) v = rnd() < .48 ? 1 : 0; if (v) r += `M${x} ${y}h1v1h-1z`; }
+  return `<svg viewBox="-2 -2 ${N + 4} ${N + 4}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QR code for ${esc(t)}" shape-rendering="crispEdges"><rect x="-2" y="-2" width="${N + 4}" height="${N + 4}" fill="#fff"/><path d="${r}" fill="#120a14"/></svg>`;
 }
 
 /* ---------------- overlays ---------------- */
@@ -681,10 +760,14 @@ function lightbox(i) {
 function passHtml() {
   const init = D.name.split(/\s+/).map(w => w[0]).join('').slice(0, 2);
   return `<article class="pass" aria-label="Digital card for ${esc(D.name)}">
-    <header class="pass-h"><span class="pass-brand"><img src="../assets/images/logo-mark.svg" alt="" width="22" height="22">AI Job Mixer</span><span class="pass-k">Portfolio</span></header>
-    <div class="pass-main"><div><span class="pass-l">Name</span><b class="pass-name">${esc(D.name)}</b><span class="pass-role">${esc(D.title)}</span></div><span class="pass-av" aria-hidden="true">${esc(init)}</span></div>
-    <div class="pass-row"><div><span class="pass-l">Based in</span><span class="pass-v">${esc(D.loc)}</span></div><div><span class="pass-l">Open to</span><span class="pass-v">Talks · Projects</span></div></div>
-    <div class="pass-qr"><div class="pass-q">${qrSvg('https://' + url())}</div><span class="pass-url">${url()}</span><span class="pass-hint">Scan to open the full portfolio</span></div>
+    <div class="pass-top">
+      <div class="pass-h"><span class="pass-brand"><img src="../assets/images/logo-mark.svg" alt="" width="22" height="22">AI Job Mixer</span><span class="pass-k">Digital card</span></div>
+      <div class="pass-main"><span class="pass-av" aria-hidden="true">${esc(init)}</span><div><b class="pass-name">${esc(D.name)}</b><span class="pass-role">${esc(D.title)}</span></div></div>
+    </div>
+    <div class="pass-body">
+      <div class="pass-row"><div><span class="pass-l">Based in</span><span class="pass-v">${esc(D.loc)}</span></div><div><span class="pass-l">Open to</span><span class="pass-v">Talks, projects</span></div></div>
+      <div class="pass-qr"><div class="pass-q">${qrSvg('https://' + url())}</div><div class="pass-qt"><b>Scan to open my portfolio</b><span>${url()}</span></div></div>
+    </div>
   </article>`;
 }
 function wallet() {
