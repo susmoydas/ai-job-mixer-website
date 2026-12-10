@@ -1,0 +1,383 @@
+<!doctype html><html lang="en"><head>
+<script>try{localStorage.setItem("aijm_signed","1")}catch(e){}</script><script>setTimeout(function(){document.documentElement.classList.add("aijm-ready")},1200)</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Profile · AI Job Mixer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,400;1,6..72,500&display=swap">
+<link rel="stylesheet" href="../assets/css/tokens.css?v=20261210"><link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.hugeicons.com/font/hgi-stroke-rounded.css">
+<link rel="stylesheet" href="../assets/css/app-shell.css">
+<link rel="stylesheet" href="../assets/css/app-page-shared.css">
+<link rel="stylesheet" href="../assets/css/app-page-common.css">
+<style>
+/* profile on components */
+.pmain .ui-h2{font:600 22px/1.2 var(--f-display)!important;margin:0!important;color:var(--ink)!important}
+.pmain .ui-card,.pside .ui-card{background:#fff!important;border:1px solid var(--line)!important}
+.pmain .sec{margin:0 0 40px}
+.pmain .head-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.pmain .ui-card{margin-bottom:12px}
+.pmain .exp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:12px}
+.pmain .exp-tools{display:flex;align-items:center;gap:8px;flex:none}
+.pmain .exp-co{margin:4px 0 0}
+.pmain .exp-list{margin:0;padding-left:18px;display:grid;gap:6px;color:var(--ink-2);font-size:15px;line-height:1.55}
+.pmain .rec-text{margin:0;font-size:16px;line-height:1.6;color:var(--ink)}
+.pmain .skills{display:flex;flex-wrap:wrap;gap:8px}
+.ptabs{padding:0 24px!important;margin-top:20px;border-top:1px solid var(--line);border-bottom:0!important}
+.ptabs a{padding:14px 14px 14px!important}
+.pside .ui-card{padding:20px}
+.phero .ui-btn [class*="hgi-"]{font-size:18px}
+
+.plinks li{display:flex!important;align-items:center;gap:12px!important;padding:10px 0!important;font-size:14.5px!important}
+.plinks [class*="hgi-"]{font-size:22px!important;width:22px;color:var(--plum)!important;flex:none}
+</style>
+</head>
+<body class="signed">
+<script>(function(){try{if(localStorage.getItem('aijm_signed')!=='1')location.replace('sign-in.html');}catch(e){}})();</script>
+
+<div class="ws ws-side">
+  <aside class="sidebar" id="sidebar" aria-label="Your workspace">
+    <div class="side-top">
+      <a class="wm" href="../home.html"><img class="wm-mark" src="../assets/images/logo-mark.svg" alt="" width="30" height="30"><span class="wm-t">AI Job <em>Mixer</em></span></a>
+      <button class="collapse" type="button" id="collapseBtn" aria-label="Collapse sidebar" aria-pressed="false" title="Collapse sidebar"><span class="hgi-stroke hgi-arrow-left-01" aria-hidden="true"></span></button>
+    </div>
+    <button class="my-record" type="button" onclick="location.href='../home.html'" aria-label="Open My record, your listening room" title="My record">
+      <span class="mini" aria-hidden="true"><span class="vinyl"><span class="rot"><span class="disc"></span><span class="lb"></span></span><span class="sheen"></span></span></span>
+      <span class="txt"><b>My record</b><small>7 tracks · 1 playing</small></span>
+    </button>
+    <nav class="navgroup" aria-label="Home">
+      <ul><li><a href="../home.html#home" title="Home"><span class="ic hgi-stroke hgi-home-01" aria-hidden="true"></span><span class="lbl">Home</span></a></li><li><a href="../pages/overview.html" title="Quick overview"><span class="ic hgi-stroke hgi-dashboard-square-02" aria-hidden="true"></span><span class="lbl">Quick overview</span></a></li><li><a href="../pages/progress.html" title="Progress"><span class="ic hgi-stroke hgi-chart-increase" aria-hidden="true"></span><span class="lbl">Progress</span></a></li></ul>
+    </nav>
+    <nav class="navgroup" aria-label="Side A, Get hired">
+      <p><i>A</i><span>Get hired</span></p>
+      <ul>
+        <li><a href="../home.html#find" title="Find jobs"><span class="ic hgi-stroke hgi-job-search" aria-hidden="true"></span><span class="lbl">Find jobs</span></a></li>
+        <li><a href="../home.html#improve" title="CV &amp; letters"><span class="ic hgi-stroke hgi-file-edit" aria-hidden="true"></span><span class="lbl">CV &amp; letters</span><small>3</small></a></li>
+        <li><a href="../home.html#my-record" title="Applications"><span class="ic hgi-stroke hgi-check-list" aria-hidden="true"></span><span class="lbl">Applications</span><small>7</small></a></li>
+        <li><a href="../home.html#interview" title="Interview prep"><span class="ic hgi-stroke hgi-bubble-chat" aria-hidden="true"></span><span class="lbl">Interview prep</span></a></li>
+        <li><a href="../home.html#salary" title="Offer &amp; salary"><span class="ic hgi-stroke hgi-dollar-circle" aria-hidden="true"></span><span class="lbl">Offer &amp; salary</span></a></li>
+      <li><a href="../pages/remote-jobs.html" title="Remote jobs"><span class="ic hgi-stroke hgi-globe-02" aria-hidden="true"></span><span class="lbl">Remote jobs</span></a></li><li><a href="../pages/marketplace.html" title="Talent marketplace"><span class="ic hgi-stroke hgi-store-01" aria-hidden="true"></span><span class="lbl">Talent marketplace</span></a></li></ul>
+    </nav>
+    <nav class="navgroup" aria-label="Side B, Build identity">
+      <p><i>B</i><span>Build identity</span></p>
+      <ul>
+        <li><a href="../pages/profile.html" title="Profile" aria-current="page"><span class="ic hgi-stroke hgi-user" aria-hidden="true"></span><span class="lbl">Profile</span></a></li>
+        <li><a href="../pages/linkedin.html" title="LinkedIn"><span class="ic hgi-stroke hgi-linkedin-01" aria-hidden="true"></span><span class="lbl">LinkedIn</span></a></li>
+        <li><a href="../pages/studio.html" title="Portfolio Studio"><span class="ic hgi-stroke hgi-album-02" aria-hidden="true"></span><span class="lbl">Portfolio Studio</span></a></li><li><a href="../pages/portfolios.html" title="Portfolios"><span class="ic hgi-stroke hgi-image-02" aria-hidden="true"></span><span class="lbl">Portfolios</span></a></li>
+      </ul>
+    </nav>
+    <nav class="navgroup" aria-label="Learning">
+      <p><i>L</i><span>Learning</span></p>
+      <ul>
+        <li><a href="../pages/courses.html" title="Courses"><span class="ic hgi-stroke hgi-mortarboard-02" aria-hidden="true"></span><span class="lbl">Courses</span></a></li>
+        <li><a href="../pages/career-news.html" title="Career news"><span class="ic hgi-stroke hgi-news" aria-hidden="true"></span><span class="lbl">Career news</span></a></li>
+      </ul>
+    </nav>
+    <nav class="navgroup" aria-label="Account and support"><p><span>Account and support</span></p><ul><li><a href="../pages/pricing.html" title="Pricing"><span class="ic hgi-stroke hgi-credit-card" aria-hidden="true"></span><span class="lbl">Pricing</span></a></li><li><a href="../pages/purchases.html" title="Purchase history"><span class="ic hgi-stroke hgi-invoice-01" aria-hidden="true"></span><span class="lbl">Purchase history</span></a></li><li><a href="../pages/settings.html" title="Settings"><span class="ic hgi-stroke hgi-settings-02" aria-hidden="true"></span><span class="lbl">Settings</span></a></li><li><a href="../pages/contact.html" title="Contact us"><span class="ic hgi-stroke hgi-mail-01" aria-hidden="true"></span><span class="lbl">Contact us</span></a></li><li><a href="../pages/faq.html" title="FAQ"><span class="ic hgi-stroke hgi-help-square" aria-hidden="true"></span><span class="lbl">FAQ</span></a></li></ul></nav> <div class="side-foot navgroup">
+      <ul><li><a href="../pages/quiz.html" title="Find my next step"><span class="ic hgi-stroke hgi-help-circle" aria-hidden="true"></span><span class="lbl">Find my next step</span></a></li></ul>
+    </div>
+  </aside>
+</div>
+<div class="side-scrim" id="sideScrim"></div>
+
+<div class="content">
+  <div class="ws">
+    <div class="main">
+      <header class="topbar">
+        <button class="btn btn-ghost btn-sm menu-btn" id="menuBtn" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="Open menu"><span class="hgi-stroke hgi-menu-01" aria-hidden="true"></span></button>
+        <p class="crumbs">Side B / <b>Profile</b></p>
+        
+        <span class="avatar" aria-label="Signed in as Mira de Vries (example)">MV</span>
+      </header>
+
+      <main class="page">
+        <header class="phero">
+          <div class="cover" aria-hidden="true"><svg viewBox="0 0 1200 200" preserveAspectRatio="xMidYMid slice"><rect width="1200" height="200" fill="#2D1A30"/><g fill="none" stroke="#CEB6D6" stroke-opacity=".10" stroke-width="1"><circle cx="1060" cy="100" r="40"/><circle cx="1060" cy="100" r="54"/><circle cx="1060" cy="100" r="68"/><circle cx="1060" cy="100" r="82"/><circle cx="1060" cy="100" r="96"/><circle cx="1060" cy="100" r="110"/><circle cx="1060" cy="100" r="124"/><circle cx="1060" cy="100" r="138"/><circle cx="1060" cy="100" r="152"/><circle cx="1060" cy="100" r="166"/><circle cx="1060" cy="100" r="180"/><circle cx="1060" cy="100" r="194"/><circle cx="1060" cy="100" r="208"/><circle cx="1060" cy="100" r="222"/><circle cx="1060" cy="100" r="236"/><circle cx="1060" cy="100" r="250"/><circle cx="1060" cy="100" r="264"/><circle cx="1060" cy="100" r="278"/><circle cx="1060" cy="100" r="292"/><circle cx="1060" cy="100" r="306"/><circle cx="1060" cy="100" r="320"/><circle cx="1060" cy="100" r="334"/><circle cx="1060" cy="100" r="348"/><circle cx="1060" cy="100" r="362"/><circle cx="1060" cy="100" r="376"/><circle cx="1060" cy="100" r="390"/><circle cx="1060" cy="100" r="404"/><circle cx="1060" cy="100" r="418"/><circle cx="1060" cy="100" r="432"/><circle cx="1060" cy="100" r="446"/><circle cx="1060" cy="100" r="460"/><circle cx="1060" cy="100" r="474"/><circle cx="1060" cy="100" r="488"/><circle cx="1060" cy="100" r="502"/><circle cx="1060" cy="100" r="516"/><circle cx="1060" cy="100" r="530"/><circle cx="1060" cy="100" r="544"/><circle cx="1060" cy="100" r="558"/><circle cx="1060" cy="100" r="572"/><circle cx="1060" cy="100" r="586"/><circle cx="1060" cy="100" r="600"/><circle cx="1060" cy="100" r="614"/></g><circle cx="1060" cy="100" r="34" fill="#CEB6D6" fill-opacity=".18"/><circle cx="1060" cy="100" r="4" fill="#F7EEDC" fill-opacity=".5"/></svg></div>
+          <div class="pid">
+            <div class="pav" aria-hidden="true"><span>MV</span></div>
+            <div class="who">
+              <h1>Mira de Vries</h1>
+              <p class="meta"><span>Product strategist</span><span class="dot" aria-hidden="true"></span><span>Amsterdam</span></p><span class="open"><i aria-hidden="true"></i>Open to work</span>
+            </div>
+            <div class="acts">
+              <a class="ui-btn ui-btn--secondary" href="portfolio-public.html"><span class="hgi-stroke hgi-link-square-02" aria-hidden="true"></span>Public portfolio</a>
+              <button class="ui-btn ui-btn--primary" type="button" onclick="document.getElementById('sumH').scrollIntoView({behavior:'smooth'})"><span class="hgi-stroke hgi-pencil-edit-02" aria-hidden="true"></span>Edit profile</button>
+            </div>
+          </div>
+          <nav class="ui-tabs ptabs" aria-label="Profile sections"><a href="#sumH">Summary</a><a href="#expH">Experience</a><a href="#skH">Skills</a><a href="#edH">Education</a><a href="#flH">Files</a><a href="#shH">Sharing</a></nav>
+        </header>
+        <div class="pgrid"><div class="pmain">
+
+        <!-- 1 · Summary -->
+        <section class="sec" aria-labelledby="sumH">
+          <div class="head-row">
+            <h2 class="ui-h2 sub-h" id="sumH">Summary</h2>
+            <p class="ui-meta">1 paragraph</p>
+          </div>
+          <div class="ui-card card">
+            <div class="exp-head">
+              <p class="ui-meta">Your words</p>
+              <div class="exp-tools">
+                <span class="ui-chip ui-status status" style="--dot:var(--ok)">Approved</span>
+                <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-edit="sumText">Edit</button>
+              </div>
+            </div>
+            <p class="rec-text" id="sumText" spellcheck="false">Product strategist who turns user research into roadmaps teams can ship. Four years across civic services and internal tools, running the workshops that get clients and engineers in the same room.</p>
+          </div>
+        </section>
+
+        <!-- 2 · Experience -->
+        <section class="sec" aria-labelledby="expH">
+          <div class="head-row">
+            <h2 class="ui-h2 sub-h" id="expH">Experience</h2>
+            <p class="ui-meta">3 roles · Example</p>
+          </div>
+
+          <div class="ui-card card">
+            <div class="exp-head">
+              <div>
+                <h3 class="ui-card__title exp-role">Product Strategist</h3>
+                <p class="ui-meta exp-co">North Studio · Amsterdam, hybrid · <span data-dates>2024 – now</span> · part-time contract</p>
+              </div>
+              <div class="exp-tools">
+                <span class="ui-chip ui-status status" style="--dot:var(--ok)">Approved</span>
+                <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-edit="exp1">Edit</button>
+              </div>
+            </div>
+            <ul class="exp-list" id="exp1" spellcheck="false">
+              <li>Ran discovery workshops for two client teams and turned them into one shared roadmap.</li>
+              <li>Set the research practice the studio now uses at the start of every pitch.</li>
+            </ul>
+          </div>
+
+          <div class="ui-card card">
+            <div class="exp-head">
+              <div>
+                <h3 class="ui-card__title exp-role">Project Lead</h3>
+                <p class="ui-meta exp-co">Fieldnote Labs · <span data-dates>2023 – now</span></p>
+              </div>
+              <div class="exp-tools">
+                <span class="ui-chip ui-status status" style="--dot:var(--ok)">Approved</span>
+                <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-edit="exp2">Edit</button>
+              </div>
+            </div>
+            <ul class="exp-list" id="exp2" spellcheck="false">
+              <li>Led product discovery for three internal tools, from user interviews to a roadmap the team could ship.</li>
+              <li>Ran fortnightly workshops with operations and engineering leads.</li>
+            </ul>
+          </div>
+
+          <div class="ui-card card">
+            <div class="exp-head">
+              <div>
+                <h3 class="ui-card__title exp-role">Strategy Analyst</h3>
+                <p class="ui-meta exp-co">Common Ground · <span data-dates>2021 – 2023</span></p>
+              </div>
+              <div class="exp-tools">
+                <span class="ui-chip ui-status status" style="--dot:var(--warn)">Needs review</span>
+                <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-edit="exp3">Edit</button>
+              </div>
+            </div>
+            <ul class="exp-list" id="exp3" spellcheck="false">
+              <li>Interviewed 40+ public-sector users for a civic services redesign.</li>
+              <li>Wrote the research summary used in the 2023 funding bid.</li>
+            </ul>
+            <div class="flag"><b>This date still conflicts with CV_2023_design.pdf. Pick one.</b>
+              <span class="flag-opts">
+                <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-resolve="2021 – 2023">Keep 2021 – 2023</button>
+                <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-resolve="2021 – 2022">Use 2021 – 2022</button>
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3 · Skills -->
+        <section class="sec" aria-labelledby="skH">
+          <div class="head-row">
+            <h2 class="ui-h2 sub-h" id="skH">Skills</h2>
+            <p class="ui-meta">7 in your record</p>
+          </div>
+          <div class="ui-card card">
+            <div class="skills">
+              <span class="ui-chip">Product discovery</span>
+              <span class="ui-chip">Roadmaps</span>
+              <span class="ui-chip">Workshop facilitation</span>
+              <span class="ui-chip">Service blueprinting</span>
+              <span class="ui-chip">User research</span>
+              <span class="ui-chip">Stakeholder management</span>
+              <span class="ui-chip">Figma</span>
+              <button class="pill" type="button" id="addSkill">+ Add skill</button>
+            </div>
+            <p class="note">Example · every skill should point at a role, project or file.</p>
+          </div>
+        </section>
+
+        <!-- 4 · Education -->
+        <section class="sec" aria-labelledby="edH">
+          <div class="head-row">
+            <h2 class="ui-h2 sub-h" id="edH">Education</h2>
+            <p class="ui-meta">2 items · Example</p>
+          </div>
+          <div class="ui-card card">
+            <div class="ed-item">
+              <div>
+                <p id="ed1">MSc Strategic Product Design · TU Delft</p>
+                <small><span data-dates>2021</span> · Graduated with distinction</small>
+              </div>
+              <div class="exp-tools">
+                <span class="ui-chip ui-status status" style="--dot:var(--ok)">Approved</span>
+                <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-edit="ed1">Edit</button>
+              </div>
+            </div>
+          </div>
+          <div class="ui-card card">
+            <div class="ed-item">
+              <div>
+                <p id="ed2">BA Communication Design · Rotterdam University of Applied Sciences</p>
+                <small><span data-dates>2019</span> · Minor in social research</small>
+              </div>
+              <div class="exp-tools">
+                <span class="ui-chip ui-status status" style="--dot:var(--ok)">Approved</span>
+                <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-edit="ed2">Edit</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5 · Files -->
+        <section class="sec" aria-labelledby="flH">
+          <div class="head-row">
+            <h2 class="ui-h2 sub-h" id="flH">Files</h2>
+            <p class="ui-meta">3 files</p>
+          </div>
+          <div class="ui-card card">
+            <ul class="src-list">
+              <li><b>CV_2026.pdf</b><span class="t">CV · uploaded 2 Oct 2026 · 3 roles, 12 skills</span><span class="ui-chip ui-status status" style="--dot:var(--ok)">Used</span></li>
+              <li><b>CV_2023_design.pdf</b><span class="t">Older CV · uploaded Mar 2023 · 2 roles, 9 skills</span><span class="ui-chip ui-status status" style="--dot:var(--ok)">Used</span></li>
+              <li><b>linkedin-export.zip</b><span class="t">Export · imported Oct 2026 · roles, education</span><span class="ui-chip ui-status status" style="--dot:var(--ok)">Used</span></li>
+              <li class="add"><button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" id="addFile"><span class="hgi-stroke hgi-add-01" aria-hidden="true"></span> Add a file</button><span class="t">Every upload is kept in your profile, not replaced.</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 6 · What is shared where -->
+        <section class="sec" aria-labelledby="shH">
+          <div class="head-row">
+            <h2 class="ui-h2 sub-h" id="shH">What is shared where</h2>
+            <p class="ui-meta">5 destinations</p>
+          </div>
+          <div class="card list-view">
+            <div class="list-scroll">
+              <table>
+                <thead><tr><th scope="col">Destination</th><th scope="col">Draws from</th><th scope="col">You approve</th></tr></thead>
+                <tbody>
+                  <tr><td><b>CV &amp; letters</b></td><td>your whole profile</td><td>Every change</td></tr>
+                  <tr><td><b>Portfolio Studio</b></td><td>approved items only</td><td>Before it is published</td></tr>
+                  <tr><td><b>LinkedIn drafts</b></td><td>approved items only</td><td>Every draft you copy</td></tr>
+                  <tr><td><b>Public portfolio</b></td><td>nothing until you publish</td><td>The publish itself</td></tr>
+                  <tr><td><b>Applications</b></td><td>private, never shared</td><td>Never leaves your account</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p class="close-line">Nothing is published without you.</p>
+        </section></div>
+        <aside class="pside">
+          <div class="ui-card pcard"><h3>Profile strength</h3><div class="meter"><i style="width:82%"></i></div><p><b>82%</b> complete. Resolve 1 date conflict to reach 90%.</p></div>
+          <div class="ui-card pcard"><h3>Details</h3><dl><dt>Email</dt><dd>mira@example.com</dd><dt>Location</dt><dd>Amsterdam, NL</dd><dt>Work</dt><dd>Hybrid or remote</dd></dl></div>
+          <div class="ui-card pcard"><h3>Links</h3><ul class="plinks"><li><span class="hgi-stroke hgi-linkedin-01" aria-hidden="true"></span>linkedin.com/in/mira</li><li><span class="hgi-stroke hgi-globe-02" aria-hidden="true"></span>aijobmixer.com/mira</li></ul></div>
+        </aside></div>
+      </main>
+    </div>
+
+    <div class="authbar" role="group" aria-label="Prototype: sign-in state"><span>Prototype</span><button type="button" id="authToggle" aria-pressed="true">Signed in</button><button type="button" id="authOut" aria-pressed="false">Signed out</button></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" id="toastUndo" hidden>Undo</button></div>
+  </div>
+</div>
+
+<script>
+/* ---------- sidebar (spec §3) ---------- */
+(function(){
+  var sb=document.getElementById('sidebar'),scrim=document.getElementById('sideScrim'),opener=null;
+  function closeSide(){if(!sb.classList.contains('open'))return;sb.classList.remove('open');scrim.classList.remove('open');document.body.classList.remove('side-open');document.querySelectorAll('[data-menu]').forEach(function(b){b.setAttribute('aria-expanded','false');});if(opener)opener.focus();}
+  document.querySelectorAll('[data-menu]').forEach(function(b){b.addEventListener('click',function(){opener=b;sb.classList.add('open');scrim.classList.add('open');document.body.classList.add('side-open');b.setAttribute('aria-expanded','true');});});
+  scrim.addEventListener('click',closeSide);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSide();});
+  var cb=document.getElementById('collapseBtn');
+  cb.addEventListener('click',function(){var on=!document.body.classList.contains('rail');document.body.classList.toggle('rail',on);cb.setAttribute('aria-pressed',String(on));});
+})();
+
+/* ---------- authbar (spec §5, signed-in variant) ---------- */
+(function(){
+  var t=document.getElementById('authToggle'),o=document.getElementById('authOut');
+  function set(on){
+    document.body.classList.toggle('signed',on);
+    t.setAttribute('aria-pressed',String(on));o.setAttribute('aria-pressed',String(!on));
+    try{localStorage.setItem('aijm_signed',on?'1':'0');}catch(e){}
+  }
+  o.addEventListener('click',function(){set(false);location.replace('sign-in.html');});
+  t.addEventListener('click',function(){set(true);});
+  set(true);
+  window.aijmSetSigned=set;
+})();
+
+/* ---------- toast (spec §6) ---------- */
+var _tt;
+function say(html){var t=document.getElementById('toast');document.getElementById('toastMsg').innerHTML=html;
+  t.classList.add('show');clearTimeout(_tt);_tt=setTimeout(function(){t.classList.remove('show');},2600);}
+
+/* ---------- edit / approve ---------- */
+(function(){
+  function badgeOf(btn){var c=btn.closest('.card');return c?c.querySelector('.status'):null;}
+  document.querySelectorAll('[data-edit]').forEach(function(btn){
+    var target=document.getElementById(btn.getAttribute('data-edit'));
+    if(!target)return;
+    var editing=false;
+    btn.addEventListener('click',function(){
+      editing=!editing;
+      var badge=badgeOf(btn);
+      target.setAttribute('contenteditable',editing?'true':'false');
+      btn.textContent=editing?'Save':'Edit';
+      if(editing){
+        if(badge){badge.textContent='Unsaved changes';badge.style.setProperty('--dot','var(--warn)');}
+        target.focus();
+      }else{
+        var card=btn.closest('.card');
+        var flagged=card&&card.querySelector('.flag');
+        if(badge){
+          badge.textContent=flagged?'Needs review':'Approved';
+          badge.style.setProperty('--dot',flagged?'var(--warn)':'var(--ok)');
+        }
+        say(flagged?'Saved to your record. One date still needs you.':'Saved to your record.');
+      }
+    });
+  });
+
+  /* date conflict */
+  document.querySelectorAll('[data-resolve]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var card=b.closest('.card');if(!card)return;
+      var v=b.getAttribute('data-resolve');
+      var dates=card.querySelector('[data-dates]');
+      if(dates)dates.textContent=v;
+      var badge=card.querySelector('.status');
+      if(badge){badge.textContent='Approved';badge.style.setProperty('--dot','var(--ok)');}
+      var flag=card.querySelector('.flag');
+      if(flag)flag.parentNode.removeChild(flag);
+      say('Saved to your record. Common Ground now reads '+v+'.');
+    });
+  });
+
+  /* toasts for prototype-only actions */
+  var addSkill=document.getElementById('addSkill');
+  if(addSkill)addSkill.addEventListener('click',function(){say('Prototype link. In production: <code>add a skill</code>');});
+  var addFile=document.getElementById('addFile');
+  if(addFile)addFile.addEventListener('click',function(){say('Prototype link. In production: <code>upload to your Files library</code>');});
+})();
+</script>
+</body></html>
+<link rel="stylesheet" href="../assets/css/brand.css?v=20261212x">
+<link rel="stylesheet" href="../assets/css/ui.css?v=20261210">
+<script src="../assets/js/auth.js?v=20261210g"></script>
