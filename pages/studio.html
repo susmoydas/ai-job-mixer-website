@@ -651,7 +651,18 @@ body .phadd .hgi-stroke{font-size:22px}
 body .phadd b{display:block;font:600 14px Inter,sans-serif}
 body .phadd small{font:400 12.5px Inter,sans-serif;color:#6B5270}
 body .phadd:hover{background:#FFFAF0}
+
+/* narrow portfolio (phone): no turntable, just the sleeve with skills */
+@container (max-width:600px){
+  #pf .deck .disc,#pf .deck .arm,#pf .deck .pf-hint{display:none!important}
+  #pf .deck{height:auto!important;min-height:0!important;width:100%!important;max-width:none!important}
+  #pf .deck .sleeve{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;aspect-ratio:16/9;transform:none!important}
+  #pf .album .cov{aspect-ratio:2/1!important;height:auto!important}
+  #pf .album .cov .rec{width:44%!important;right:-12%!important}
+  #pf .album .cov .org{max-width:58%!important}
+}
 </style>
+
 </head><body><header class="st-top">
   <a class="back" href="../home.html#home" target="_top" aria-label="Back to your workspace"><span class="hgi-stroke hgi-arrow-left-01" aria-hidden="true"></span></a>
   <nav class="crumb" aria-label="Breadcrumb"><a href="dashboard.html" target="_top">Build identity</a><span aria-hidden="true">/</span><b>Portfolio Studio</b></nav>
@@ -1253,7 +1264,7 @@ if (location.hash === '#visitor') visitor(true);
 })();
 </script>
 </body></html>
-<link rel="stylesheet" href="../assets/css/brand.css?v=20261211c">
+<link rel="stylesheet" href="../assets/css/brand.css?v=20261211i">
 <link rel="stylesheet" href="../assets/css/ui.css?v=20261210">
 <style>.st-top .back .wm-mark{width:26px;height:26px}.st-top .back{border-radius:var(--r-sm);color:inherit}
 /* round 13: steady panel — no jumps between tabs */
