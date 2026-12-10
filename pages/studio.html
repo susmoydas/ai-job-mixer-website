@@ -721,6 +721,22 @@ body .phadd:hover{background:#FFFAF0}
 #projList .ed .sw button{width:28px;height:28px;border-radius:50%;border:1px solid rgba(45,26,48,.2);cursor:pointer}
 #projList .ed .sw button[aria-pressed="true"]{outline:2px solid #2D1A30;outline-offset:2px}
 #projList .ed .lab{font:600 13px Inter,sans-serif;color:#2D1A30;margin-top:4px}
+
+/* tracklist v3: flat, no gradients; purple stroke, green play; number on a flat disc */
+#pf .tracks>li{background:color-mix(in srgb,var(--ink) 4%,var(--bg))!important;border:1.5px solid #CEB6D6!important;background-image:none!important}
+#pf .tracks>li.on{background:color-mix(in srgb,#CEB6D6 22%,var(--bg))!important}
+#pf .trk,#pf .trk:hover{background:transparent!important;background-image:none!important}
+#pf .trk{grid-template-columns:64px minmax(0,1fr) 44px!important}
+#pf .trk>.n{display:none!important}
+#pf .trk .th{border-radius:50%!important;position:relative;background-image:none!important}
+#pf .trk .th i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#F7EEDC;color:#2D1A30;font:700 12px var(--fb)!important;letter-spacing:0;font-variant-numeric:tabular-nums}
+#pf .trk .th:has(img) i{display:none}
+#pf .trk .pl{background:#9BBEB6!important;color:#2D1A30!important}
+#pf .trk[aria-expanded="true"] .pl{background:#2D1A30!important;color:#9BBEB6!important}
+#pf .notes{padding-left:100px!important}
+#pf .notes .art{background-image:none!important}
+#pf .notes .art .big{font:700 clamp(48px,7cqi,84px) var(--fh);font-variant-numeric:tabular-nums}
+@container pf (max-width:620px){#pf .trk{grid-template-columns:52px minmax(0,1fr) 38px!important}#pf .trk .th i{width:24px;height:24px;font-size:10px!important}#pf .notes{padding-left:14px!important}}
 </style>
 
 </head><body><header class="st-top">
@@ -931,12 +947,12 @@ const CATS = {
 };
 const TPL = {
   studio: { n: 'Studio', s: 'Cream, plum, lavender', bg: '#F7EEDC', sf: '#FFFAF0', ink: '#2D1A30', mu: '#6b5a6d', acc: '#CEB6D6', acc2: '#E1E58A', font: 'modern', vinyl: 'black' },
-  sunset: { n: 'Dusk', s: 'Plum to lavender, after hours', bg: '#F7EEDC', sf: '#FFFAF0', ink: '#2D1A30', mu: '#6B5270', acc: '#CEB6D6', acc2: '#E1E58A', font: 'modern', vinyl: 'colour', hero: { g: 'linear', angle: 120, stops: ['#2D1A30', '#6B5270'] } },
+  sunset: { n: 'Dusk', s: 'Plum to lavender, after hours', bg: '#F7EEDC', sf: '#FFFAF0', ink: '#2D1A30', mu: '#6B5270', acc: '#CEB6D6', acc2: '#E1E58A', font: 'modern', vinyl: 'colour', hero: { g: 'linear', angle: 120, stops: ['#2D1A30', '#2D1A30'] } },
   terminal: { n: 'Terminal', s: 'Dark, mono, green', bg: '#0E1311', sf: '#151d19', ink: '#DDF5E6', mu: '#8FA89A', acc: '#9BBEB6', acc2: '#E1E58A', font: 'mono', vinyl: 'colour' },
   clinic: { n: 'Clinic', s: 'Calm white and teal', bg: '#F3F7F6', sf: '#ffffff', ink: '#12343B', mu: '#5a7378', acc: '#8FD1C4', acc2: '#F6C9B5', font: 'editorial', vinyl: 'black' },
   gallery: { n: 'Gallery', s: 'Loud type, white walls', bg: '#F1EFEA', sf: '#ffffff', ink: '#111111', mu: '#666666', acc: '#D9694F', acc2: '#2D1A30', font: 'loud', vinyl: 'splatter' },
   workshop: { n: 'Workshop', s: 'Warm wood and sage', bg: '#EFE4D2', sf: '#F8F0E3', ink: '#3A2A1C', mu: '#7a6450', acc: '#D98C3F', acc2: '#A8C5A0', font: 'warm', vinyl: 'colour' },
-  darkroom: { n: 'Darkroom', s: 'Black, gold, full-bleed', bg: '#0C0C0D', sf: '#17171a', ink: '#F1EDE6', mu: '#9a958c', acc: '#E4C46B', acc2: '#E0705B', font: 'modern', vinyl: 'picture', hero: { g: 'radial', angle: 0, stops: ['#3a3020', '#0c0c0d'] } },
+  darkroom: { n: 'Darkroom', s: 'Black, gold, full-bleed', bg: '#0C0C0D', sf: '#17171a', ink: '#F1EDE6', mu: '#9a958c', acc: '#E4C46B', acc2: '#E0705B', font: 'modern', vinyl: 'picture', hero: { g: 'radial', angle: 0, stops: ['#3a3020', '#3a3020'] } },
   classroom: { n: 'Classroom', s: 'Chalk green and sunshine', bg: '#E9EFE6', sf: '#F7FAF5', ink: '#1F3A2E', mu: '#5b7065', acc: '#F2C94C', acc2: '#9CC3E6', font: 'warm', vinyl: 'colour' }
 };
 const FONTS = {
@@ -1015,7 +1031,7 @@ function renderSec(s) {
   if (!s.on || !count(s.k)) return '';
   const id = `id="s-${s.k}"`;
   switch (s.k) {
-    case 'projects': return `<section class="sec" ${id}>${secHead(s, `${D.projects.length} projects`)}<ol class="tracks">${D.projects.map((p, i) => { const n = String(i + 1).padStart(2, '0'), bg = ART[p.g % ART.length], ink = lum(bg) > .45 ? '#2D1A30' : '#F7EEDC', ini = esc(p.t.replace(/[^A-Za-zÀ-ÿ0-9 ]/g, '').split(' ').filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase()), sum = esc(p.d.split('. ')[0].replace(/\.$/, '')) + '.'; return `<li class="${S.open === i ? 'on' : ''}"><button class="trk" type="button" data-act="track" data-i="${i}" aria-expanded="${S.open === i}"><span class="n"><span class="num">${n}</span>${EQ}</span><span class="th" style="background:${bg};color:${ink}">${p.img ? `<img src="${p.img}" alt="">` : `<i>${ini}</i>`}</span><span class="tx">${p.role || p.yr ? `<span class="meta">${[p.role, p.yr].filter(Boolean).map(esc).join(' · ')}</span>` : ''}<b>${esc(p.t)}</b><small>${sum}</small>${p.tags.length ? `<span class="tg">${p.tags.map(x => `<span>${esc(x)}</span>`).join('')}</span>` : ''}</span><span class="pl" aria-hidden="true">${PLAY}</span></button>${S.open === i ? `<div class="notes"><div class="art" style="background:${bg};color:${ink}">${p.img ? `<img src="${p.img}" alt="${esc(p.t)}">` : `<span class="big">${ini}</span>`}</div><div class="nt"><span class="meta">Track ${n}${p.role ? ' · ' + esc(p.role) : ''}</span><p>${esc(p.d)}</p>${p.url || p.link ? `<a class="lnk" href="${esc(p.url || '#')}" ${p.url ? 'target="_blank" rel="noopener"' : 'data-act="toast" data-m="Add a link in the studio"'}>${esc(p.link || 'View project')} ↗</a>` : ''}</div></div>` : ''}</li>`; }).join('')}</ol></section>`;
+    case 'projects': return `<section class="sec" ${id}>${secHead(s, `${D.projects.length} projects`)}<ol class="tracks">${D.projects.map((p, i) => { const n = String(i + 1).padStart(2, '0'), bg = ART[p.g % ART.length], ink = lum(bg) > .45 ? '#2D1A30' : '#F7EEDC', ini = esc(p.t.replace(/[^A-Za-zÀ-ÿ0-9 ]/g, '').split(' ').filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase()), sum = esc(p.d.split('. ')[0].replace(/\.$/, '')) + '.'; return `<li class="${S.open === i ? 'on' : ''}"><button class="trk" type="button" data-act="track" data-i="${i}" aria-expanded="${S.open === i}"><span class="n"><span class="num">${n}</span>${EQ}</span><span class="th" style="background:${bg};color:${ink}">${p.img ? `<img src="${p.img}" alt="">` : `<i>${n}</i>`}</span><span class="tx">${p.role || p.yr ? `<span class="meta">${[p.role, p.yr].filter(Boolean).map(esc).join(' · ')}</span>` : ''}<b>${esc(p.t)}</b><small>${sum}</small>${p.tags.length ? `<span class="tg">${p.tags.map(x => `<span>${esc(x)}</span>`).join('')}</span>` : ''}</span><span class="pl" aria-hidden="true">${PLAY}</span></button>${S.open === i ? `<div class="notes"><div class="art" style="background:${bg};color:${ink}">${p.img ? `<img src="${p.img}" alt="${esc(p.t)}">` : `<span class="big">${n}</span>`}</div><div class="nt"><span class="meta">Track ${n}${p.role ? ' · ' + esc(p.role) : ''}</span><p>${esc(p.d)}</p>${p.url || p.link ? `<a class="lnk" href="${esc(p.url || '#')}" ${p.url ? 'target="_blank" rel="noopener"' : 'data-act="toast" data-m="Add a link in the studio"'}>${esc(p.link || 'View project')} ↗</a>` : ''}</div></div>` : ''}</li>`; }).join('')}</ol></section>`;
     case 'experience': return `<section class="sec" ${id}>${secHead(s)}<div class="albums">${D.experience.map((e, i) => `<button class="album" type="button" data-act="album" data-i="${i}" aria-expanded="${!!e.openA}"><span class="cov" style="background:${ART[e.g]};color:${lum(ART[e.g]) > .45 ? '#2D1A30' : '#F7EEDC'}"><span class="rec"></span><span class="yr">${e.yr}</span><span class="org">${esc(e.org)}</span></span><b>${esc(e.role)}</b><small>${esc(e.org)} · ${esc(e.date)}</small>${e.openA ? `<span class="desc">${esc(e.d)}</span>` : ''}</button>`).join('')}</div></section>`;
     case 'skills': return `<section class="sec" ${id}>${secHead(s)}<div class="genres">${D.skills.map((k, i) => `<span style="--r:${[-2, 1.5, -1, 2, -1.5, 1, 0][i % 7]}deg">${esc(k)}</span>`).join('')}</div></section>`;
     case 'education': return `<section class="sec" ${id}>${secHead(s)}<ul class="press">${D.education.map(e => `<li><span class="y">${e.y}</span><div><b>${esc(e.deg)}</b><small>${esc(e.sch)}</small><p>${esc(e.d)}</p></div></li>`).join('')}</ul></section>`;

@@ -199,3 +199,5 @@ html body .bcards a.bcard{display:block!important;text-decoration:none!important
 html body .bcards a.bcard:hover{transform:translateY(-2px)}
 html body .bcards a.bcard:focus-visible{outline:2px solid #CEB6D6;outline-offset:3px}
 html body .bcards .bcard p.eyb{color:#6B5270!important;font-weight:700!important;font-size:15px!important}
+html body .bcards a.bcard b{color:#2D1A30!important;font-weight:700!important}
+html body .bcards a.bcard>p:not(.eyb){color:#4a3a4e!important}
