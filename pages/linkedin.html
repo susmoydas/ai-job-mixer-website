@@ -93,166 +93,110 @@
         <span class="avatar" aria-label="Signed in as Mira de Vries (example)">MV</span>
       </header>
 
-      <main class="page">
-        <div class="tool-head cx-head">
-          <div>
-            
-            <h1 class="ui-h1">LinkedIn. <em>Better lines for your profile.</em></h1>
-            
+      <main class="page lk">
+        <header class="lk-head">
+          <h1 class="ui-h1">You have the talent. <em>We have the technology.</em></h1>
+          <p class="lk-sub">Paste your LinkedIn profile. We read it the way recruiters do, score it, and rewrite it for you.</p>
+        </header>
+
+        <form class="lk-form" id="lkForm" novalidate>
+          <label for="lkUrl">LinkedIn profile URL</label>
+          <div class="lk-row">
+            <span class="hgi-stroke hgi-linkedin-01 lk-in-ic" aria-hidden="true"></span>
+            <input id="lkUrl" type="url" inputmode="url" autocomplete="url" placeholder="https://www.linkedin.com/in/your-name" required>
+            <button class="ui-btn ui-btn--primary lk-go" type="submit"><span class="hgi-stroke hgi-flash" aria-hidden="true"></span>Analyse</button>
           </div>
-          <span class="ui-chip ui-status status" style="--dot:var(--yellow)">Example</span>
+          <p class="lk-note" id="lkNote">Uses 3 credits · Example data in this prototype</p>
+        </form>
+
+        <!-- ================= INTRO (before analysis) ================= -->
+        <div id="lkIntro">
+          <section class="lk-sec">
+            <h2 class="lk-h2">Stand out from <em>the crowd.</em></h2>
+            <p class="lk-lead">Your profile is your first impression. We look at what recruiters, hiring managers and industry leaders see when they find you, then show you how to become unforgettable.</p>
+            <div class="lk-feats">
+              <article class="lk-feat"><span class="hgi-stroke hgi-target-02" aria-hidden="true"></span><h3>Brand analysis</h3><p>How clearly your profile shows expertise and credibility.</p></article>
+              <article class="lk-feat"><span class="hgi-stroke hgi-share-08" aria-hidden="true"></span><h3>Network intelligence</h3><p>Whether you are connected to the people who can move your career.</p></article>
+              <article class="lk-feat"><span class="hgi-stroke hgi-idea-01" aria-hidden="true"></span><h3>Engagement insights</h3><p>How your voice and posts position you in your field.</p></article>
+              <article class="lk-feat"><span class="hgi-stroke hgi-rocket-01" aria-hidden="true"></span><h3>Growth strategy</h3><p>Clear next steps that raise your visibility where it matters.</p></article>
+            </div>
+          </section>
+          <section class="lk-sec lk-how">
+            <h2 class="lk-h2">How it <em>works.</em></h2>
+            <ol>
+              <li><b>1</b><strong>Connect</strong><span>Paste your profile link.</span></li>
+              <li><b>2</b><strong>Analyse</strong><span>We score every part of your profile.</span></li>
+              <li><b>3</b><strong>Discover</strong><span>See what holds you back.</span></li>
+              <li><b>4</b><strong>Transform</strong><span>Copy the rewrite into LinkedIn.</span></li>
+            </ol>
+          </section>
+          <figure class="lk-quote">
+            <blockquote>“I never realised how invisible I was until I saw my analysis. Three weeks later, recruiters were reaching out to me.”</blockquote>
+            <figcaption>Sarah Chen · Product manager</figcaption>
+          </figure>
         </div>
 
-        <ol class="li-how" aria-label="How this works"><li><b>1</b><span><strong>Pick a headline</strong>Three options from your record</span></li><li><b>2</b><span><strong>Pick an About</strong>Accept the one that sounds like you</span></li><li><b>3</b><span><strong>Copy to LinkedIn</strong>Paste it into your profile</span></li></ol><div class="work">
-          <!-- ============ the drafts ============ -->
-          <div class="doc-col">
+        <!-- ================= RESULTS ================= -->
+        <div id="lkRes" data-keep-gradient hidden>
+          <section class="lk-score">
+            <div class="lk-ring" style="--v:68"><b>68</b><small>of 100</small></div>
+            <div class="lk-score-t">
+              <p class="lk-k">Profile score</p>
+              <h2>Good base. <em>Easy wins ahead.</em></h2>
+              <p>Mid level · 85% confidence. Fix the four red flags below and your score can reach 90.</p>
+              <span class="lk-grade">Grade C</span>
+            </div>
+          </section>
 
-            <section class="sec" aria-labelledby="hlH">
-              <div class="head-row">
-                <div>
-                  <h2 class="ui-h2 sec-h" id="hlH">1. Pick a headline</h2>
-                </div>
-                <span class="ui-chip ui-status status" style="--dot:var(--lavender)">3 suggestions</span>
-              </div>
-              <div class="stack">
+          <section class="lk-card">
+            <h3 class="lk-h3"><span class="hgi-stroke hgi-chart-histogram" aria-hidden="true"></span>Breakdown</h3>
+            <div class="lk-bars" id="lkBars"></div>
+          </section>
 
-                <article class="ui-card card sugg" data-kind="headline">
-                  <div class="where"><p class="ui-meta">Option 1</p></div>
-                  <div class="diff"><del>Product Strategist | Fieldnote Labs</del><ins>Product strategist turning research into roadmaps</ins></div>
-                  <span class="src">From CV_2026.pdf</span>
-                  <p class="why" hidden>Why this line: “turning research into roadmaps” comes from your Fieldnote Labs bullets — you ran discovery to a shipped roadmap.</p>
-                  <div class="acts">
-                    <button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-accept>Accept</button>
-                    <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-reject>Reject</button>
-                    <button class="ui-btn ui-btn--quiet ui-btn--sm textbtn" type="button" data-why aria-expanded="false">Why this line</button>
-                  </div>
-                </article>
-
-                <article class="ui-card card sugg" data-kind="headline">
-                  <div class="where"><p class="ui-meta">Option 2</p></div>
-                  <div class="diff"><del>Product Strategist | Fieldnote Labs</del><ins>Product strategist · research, workshops, roadmaps</ins></div>
-                  <span class="src">From your skills</span>
-                  <p class="why" hidden>Why this line: it names the three skills that appear most often in your record, and it still reads on a phone screen.</p>
-                  <div class="acts">
-                    <button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-accept>Accept</button>
-                    <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-reject>Reject</button>
-                    <button class="ui-btn ui-btn--quiet ui-btn--sm textbtn" type="button" data-why aria-expanded="false">Why this line</button>
-                  </div>
-                </article>
-
-                <article class="ui-card card sugg" data-kind="headline">
-                  <div class="where"><p class="ui-meta">Option 3</p></div>
-                  <div class="diff"><del>Product Strategist | Fieldnote Labs</del><ins>Product strategist for civic and internal tools · Amsterdam</ins></div>
-                  <span class="src">From your experience · 2 roles</span>
-                  <p class="why" hidden>Why this line: “civic services” comes from Common Ground and “internal tools” from Fieldnote Labs, so it reads like the range your record actually shows.</p>
-                  <div class="acts">
-                    <button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-accept>Accept</button>
-                    <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-reject>Reject</button>
-                    <button class="ui-btn ui-btn--quiet ui-btn--sm textbtn" type="button" data-why aria-expanded="false">Why this line</button>
-                  </div>
-                </article>
-
-              </div>
+          <div class="lk-two">
+            <section class="lk-card">
+              <h3 class="lk-h3"><span class="hgi-stroke hgi-alert-02" aria-hidden="true"></span>Red flags <small>4</small></h3>
+              <ul class="lk-list flags" id="lkFlags"></ul>
             </section>
-
-            <section class="sec" aria-labelledby="abH">
-              <div class="head-row">
-                <div>
-                  <h2 class="ui-h2 sec-h" id="abH">2. Pick an About</h2>
-                </div>
-                <span class="ui-chip ui-status status" style="--dot:var(--teal)">2 suggestions</span>
-              </div>
-              <div class="stack">
-
-                <article class="ui-card card sugg" data-kind="about">
-                  <div class="where"><p class="ui-meta">Option 1</p></div>
-                  <div class="diff">
-                    <del>Product strategist at Fieldnote Labs. I like research, workshops and turning messy problems into plans.</del>
-                    <ins>I turn research into roadmaps teams can ship. Over four years I’ve worked across civic services and internal tools, from the first user interview to a plan the whole team commits to. I run the workshops that get clients and engineers in the same room.</ins>
-                  </div>
-                  <span class="src">From CV_2026.pdf + your experience</span>
-                  <p class="why" hidden>Why this text: the first line matches the headline you accepted, and the two sentences after it come straight from your Fieldnote Labs and Common Ground bullets.</p>
-                  <div class="acts">
-                    <button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-accept>Accept</button>
-                    <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-reject>Reject</button>
-                    <button class="ui-btn ui-btn--quiet ui-btn--sm textbtn" type="button" data-why aria-expanded="false">Why this line</button>
-                  </div>
-                </article>
-
-                <article class="ui-card card sugg" data-kind="about">
-                  <div class="where"><p class="ui-meta">Option 2</p></div>
-                  <div class="diff">
-                    <del>Product strategist at Fieldnote Labs. I like research, workshops and turning messy problems into plans.</del>
-                    <ins>I’ve shipped products used by millions and grown teams from three to twenty. My work has been featured in Fast Company and Wired.</ins>
-                  </div>
-                  <span class="src">Not in your record</span>
-                  <p class="flag"><b>This sentence mentions a result your record doesn’t have. We won’t add it.</b></p>
-                  <p class="why" hidden>Why this text: it is the kind of About that gets attention, but neither sentence can be checked against your files — so it stays a suggestion you cannot accept.</p>
-                  <div class="acts">
-                    <button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-accept disabled>Accept</button>
-                    <button class="ui-btn ui-btn--secondary ui-btn--sm" type="button" data-reject>Reject</button>
-                    <button class="ui-btn ui-btn--quiet ui-btn--sm textbtn" type="button" data-why aria-expanded="false">Why this line</button>
-                  </div>
-                </article>
-
-              </div>
+            <section class="lk-card">
+              <h3 class="lk-h3"><span class="hgi-stroke hgi-checkmark-circle-02" aria-hidden="true"></span>Strengths</h3>
+              <ul class="lk-list good">
+                <li><b>Active network footprint</b><span>1,000+ connections show strong industry reach.</span></li>
+                <li><b>Clear career path</b><span>Steady growth from designer to senior UX roles.</span></li>
+              </ul>
             </section>
-
-            <section class="sec" aria-labelledby="cpH">
-              <div class="head-row">
-                <div>
-                  <h2 class="ui-h2 sec-h" id="cpH">3. Copy to LinkedIn</h2>
-                </div>
-              </div>
-              <div class="ui-card card">
-                <p class="ui-meta">Your headline</p>
-                <p class="copy-text" id="curHead">Product Strategist | Fieldnote Labs</p>
-                <div class="acts-row">
-                  <button class="btn btn-ink" type="button" id="copyBtn">Copy headline</button>
-                </div>
-                <p class="note">Nothing is posted for you. Copy, then paste it on LinkedIn.</p>
-              </div>
-            </section>
-
           </div>
 
-          <!-- ============ the rail ============ -->
-          <aside class="rail" aria-label="Profile strength, versions and notes">
-            <div class="ui-card card">
-              <p class="ui-meta">Profile strength</p>
-              <div class="msh"><span>LinkedIn profile</span><b>68%</b></div>
-              <div class="mbar"><i style="width:68%"></i></div>
-              <p class="note">6 of 9 parts are complete. Example.</p>
-              <ul class="cl">
-                <li>Headline</li>
-                <li>About</li>
-                <li>Experience</li>
-                <li>Skills</li>
-                <li>Education</li>
-                <li>Contact details</li>
-              </ul>
-              <ul class="wl">
-                <li>Add a featured item</li>
-                <li>List your certifications</li>
-                <li>Add a portfolio link</li>
-              </ul>
-            </div>
+          <section class="lk-card">
+            <h3 class="lk-h3"><span class="hgi-stroke hgi-arrow-up-right-01" aria-hidden="true"></span>Top improvements</h3>
+            <ol class="lk-imp" id="lkImp"></ol>
+          </section>
 
-            <div class="ui-card card versions">
-              <p class="ui-meta">Versions</p>
+          <section class="lk-opt">
+            <div class="lk-opt-h">
+              <p class="lk-k">Optimised profile</p>
+              <h2>Ready to paste. <em>All improvements applied.</em></h2>
+            </div>
+            <div class="lk-trans">
+              <div><small>Before</small><b>68</b><span>Grade C</span></div>
+              <span class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></span>
+              <div class="after"><small>After</small><b>90</b><span>Grade A</span></div>
+            </div>
+            <div class="lk-blocks" id="lkBlocks"></div>
+            <div class="lk-check">
+              <h3 class="lk-h3"><span class="hgi-stroke hgi-task-done-01" aria-hidden="true"></span>Checklist</h3>
               <ul>
-                <li><b>v4 · North Studio</b><span>11 Nov</span></li>
-                <li><b>v3 · Current record</b><span>2 Oct</span></li>
-                <li><b>v2 · Imported</b><span>Oct 2026</span></li>
+                <li><b>Red flags resolved</b><span>All 4 fixed in the rewrite</span></li>
+                <li><b>Search optimised</b><span>Keywords recruiters search for</span></li>
+                <li><b>Ready to use</b><span>Copy each block straight in</span></li>
+                <li><b>Expected impact</b><span>More profile views and recruiter messages</span></li>
               </ul>
-              <p class="note">Example · older drafts are kept, never overwritten.</p>
             </div>
-
-            <div class="ui-card card">
-              <p class="ui-meta">How this works</p>
-              <p class="body-copy">Nothing is posted to LinkedIn from here. You copy and paste.</p>
+            <div class="lk-acts">
+              <button class="ui-btn ui-btn--primary" type="button" id="lkDl"><span class="hgi-stroke hgi-download-04" aria-hidden="true"></span>Download as PDF</button>
+              <button class="ui-btn ui-btn--secondary" type="button" id="lkAgain"><span class="hgi-stroke hgi-refresh" aria-hidden="true"></span>Analyse another</button>
             </div>
-          </aside>
+          </section>
         </div>
       </main>
     </div>
@@ -293,66 +237,166 @@ var _tt;
 function say(html){var t=document.getElementById('toast');document.getElementById('toastMsg').innerHTML=html;
   t.classList.add('show');clearTimeout(_tt);_tt=setTimeout(function(){t.classList.remove('show');},2600);}
 
-/* ---------- suggestions: why / accept / reject ---------- */
-(function(){
-  var cur=document.getElementById('curHead');
-  var current=cur?cur.textContent:'Product Strategist | Fieldnote Labs';
-
-  document.querySelectorAll('.card.sugg[data-kind]').forEach(function(card){
-    var why=card.querySelector('.why');
-    var whyBtn=card.querySelector('[data-why]');
-    var acts=card.querySelector('.acts');
-    var del=card.querySelector('del');
-    var ins=card.querySelector('ins');
-    var accept=card.querySelector('[data-accept]');
-    var reject=card.querySelector('[data-reject]');
-    var kind=card.getAttribute('data-kind');
-
-    if(whyBtn&&why){
-      whyBtn.addEventListener('click',function(){
-        var open=!why.hidden;
-        why.hidden=open;
-        whyBtn.setAttribute('aria-expanded',String(!open));
-      });
-    }
-    if(accept&&!accept.disabled){
-      accept.addEventListener('click',function(){
-        if(del&&ins)del.textContent=ins.textContent;
-        card.classList.add('done');
-        if(acts)acts.innerHTML='<span class="result">Accepted · source kept</span>';
-        if(kind==='headline'&&cur&&del){current=del.textContent;cur.textContent=current;say('Headline updated. Nothing is posted until you post it.');}
-        else say('About updated. Nothing is posted until you post it.');
-      });
-    }
-    if(reject){
-      reject.addEventListener('click',function(){
-        card.classList.add('done');
-        if(acts)acts.innerHTML='<span class="result" style="color:var(--ink-2)">Kept your original</span>';
-        say('Kept your original.');
-      });
-    }
-  });
-
-  /* ---------- copy the current headline ---------- */
-  var copyBtn=document.getElementById('copyBtn');
-  if(copyBtn&&cur){
-    copyBtn.addEventListener('click',function(){
-      function fallback(){
-        try{
-          var r=document.createRange();r.selectNodeContents(cur);
-          var s=window.getSelection();s.removeAllRanges();s.addRange(r);
-        }catch(e){}
-        say('Selected. Press Ctrl or Cmd + C to copy.');
-      }
-      var txt=cur.textContent;
-      if(navigator.clipboard&&navigator.clipboard.writeText){
-        navigator.clipboard.writeText(txt).then(function(){say('Copied.');},fallback);
-      }else{fallback();}
-    });
-  }
-})();
 </script>
 </body></html>
 <link rel="stylesheet" href="../assets/css/brand.css?v=20261213b">
 <link rel="stylesheet" href="../assets/css/ui.css?v=20261210">
+<style>
+.lk{max-width:1080px}
+.lk em{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.lk-head{margin:8px 0 22px}
+.lk-sub{margin:12px 0 0;font:400 17px/1.5 Inter,sans-serif;color:#6B5270;max-width:620px}
+.lk-form{background:#FFFAF0;border:1px solid rgba(45,26,48,.12);border-radius:24px;padding:22px}
+.lk-form label{display:block;margin-bottom:10px}
+.lk-row{display:flex;gap:10px;align-items:center;position:relative}
+.lk-in-ic{position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:20px;color:#6B5270;pointer-events:none}
+.lk-row input{flex:1;min-width:0;height:56px;border-radius:999px;border:1.5px solid rgba(45,26,48,.18);background:#fff;padding:0 20px 0 48px;font:500 16px Inter,sans-serif;color:#2D1A30}
+.lk-row input:focus{outline:none;border-color:#2D1A30}
+.lk-row input[aria-invalid=true]{border-color:#b4413a}
+.lk-go{height:56px!important;padding:0 28px!important;border-radius:999px!important;flex:none}
+.lk-note{margin:10px 4px 0;font:400 13px Inter,sans-serif;color:#6B5270}
+.lk-note.err{color:#b4413a;font-weight:600}
+.lk-sec{margin-top:56px}
+.lk-h2{margin:0;font:700 clamp(28px,3.2vw,40px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;color:#2D1A30}
+.lk-lead{margin:12px 0 24px;font:400 17px/1.55 Inter,sans-serif;color:#6B5270;max-width:680px}
+.lk-feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.lk-feat{background:#FFFAF0;border-radius:22px;padding:22px}
+.lk-feat>span{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#CEB6D6;color:#2D1A30;font-size:22px}
+.lk-feat:nth-child(2)>span{background:#9BBEB6}.lk-feat:nth-child(3)>span{background:#E1E58A}.lk-feat:nth-child(4)>span{background:#F7EEDC;border:1px solid rgba(45,26,48,.12)}
+.lk-feat h3{margin:16px 0 6px;font:700 17px "Inter Tight",Inter,sans-serif;color:#2D1A30}
+.lk-feat p{margin:0;font:400 14.5px/1.5 Inter,sans-serif;color:#6B5270}
+.lk-how ol{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.lk-how li{display:flex;flex-direction:column;gap:4px;padding:20px;border-radius:22px;background:#2D1A30;color:#F7EEDC}
+.lk-how b{display:grid;place-items:center;width:36px;height:36px;border-radius:999px;background:#E1E58A;color:#2D1A30;font:700 15px Inter,sans-serif;margin-bottom:10px}
+.lk-how strong{font:700 17px "Inter Tight",Inter,sans-serif}
+.lk-how span{font:400 14px/1.45 Inter,sans-serif;color:rgba(247,238,220,.75)}
+.lk-quote{margin:56px 0 8px;padding:32px;border-radius:24px;background:#CEB6D6}
+.lk-quote blockquote{margin:0;font:italic 400 clamp(20px,2.2vw,28px)/1.35 Newsreader,Georgia,serif;color:#2D1A30}
+.lk-quote figcaption{margin-top:14px;font:600 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#2D1A30}
+/* results */
+#lkRes{margin-top:28px;display:flex;flex-direction:column;gap:16px}
+#lkRes[hidden]{display:none}
+.lk-score{display:flex;gap:28px;align-items:center;padding:28px;border-radius:28px;background:#2D1A30;color:#F7EEDC}
+.lk-ring{--p:calc(var(--v)*1%);flex:none;width:150px;height:150px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,#2D1A30 80%,transparent 81%),conic-gradient(#E1E58A var(--p),rgba(247,238,220,.14) 0)}
+.lk-ring b{font:800 48px/1 "Inter Tight",Inter,sans-serif}
+.lk-ring small{font:500 12px Inter,sans-serif;opacity:.7}
+.lk-k{margin:0 0 6px;font:600 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.lk-score h2,.lk-opt-h h2{margin:0;font:700 clamp(24px,2.6vw,34px)/1.1 "Inter Tight",Inter,sans-serif;letter-spacing:-.025em}
+.lk-score p:not(.lk-k){margin:10px 0 14px;font:400 15px/1.5 Inter,sans-serif;color:rgba(247,238,220,.8)}
+.lk-grade{display:inline-flex;padding:6px 14px;border-radius:999px;background:#E1E58A;color:#2D1A30;font:700 13px Inter,sans-serif}
+.lk-card{background:#FFFAF0;border-radius:24px;padding:24px}
+.lk-h3{display:flex;align-items:center;gap:10px;margin:0 0 16px;font:700 18px "Inter Tight",Inter,sans-serif;color:#2D1A30}
+.lk-h3 .hgi-stroke{font-size:20px}
+.lk-h3 small{padding:2px 9px;border-radius:999px;background:#2D1A30;color:#F7EEDC;font:600 12px Inter,sans-serif}
+.lk-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px}
+.lk-bar>div{display:flex;justify-content:space-between;font:600 14px Inter,sans-serif;color:#2D1A30;margin-bottom:6px}
+.lk-bar i{display:block;height:8px;border-radius:999px;background:rgba(45,26,48,.1);overflow:hidden}
+.lk-bar i::after{content:"";display:block;height:100%;width:var(--w);border-radius:999px;background:var(--c)}
+.lk-two{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.lk-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.lk-list li{display:flex;flex-direction:column;gap:3px;padding:14px 16px 14px 44px;border-radius:16px;background:#fff;position:relative}
+.lk-list li::before{content:"";position:absolute;left:16px;top:17px;width:14px;height:14px;border-radius:50%;background:#e8a59c}
+.lk-list.good li::before{background:#9BBEB6}
+.lk-list b{font:600 15px Inter,sans-serif;color:#2D1A30}
+.lk-list span{font:400 14px/1.45 Inter,sans-serif;color:#6B5270}
+.lk-list .tag{align-self:flex-start;margin-top:4px;padding:2px 10px;border-radius:999px;background:#F7EEDC;font:600 12px Inter,sans-serif;color:#2D1A30}
+.lk-imp{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:i}
+.lk-imp li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;padding:16px;border-radius:18px;background:#fff;counter-increment:i}
+.lk-imp li::before{content:counter(i);display:grid;place-items:center;width:36px;height:36px;border-radius:999px;background:#2D1A30;color:#F7EEDC;font:700 14px Inter,sans-serif}
+.lk-imp b{display:block;font:600 15.5px/1.35 Inter,sans-serif;color:#2D1A30}
+.lk-imp .meta{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.lk-imp .meta span{padding:2px 10px;border-radius:999px;font:600 12px Inter,sans-serif;background:#F7EEDC;color:#2D1A30}
+.lk-imp .meta .hi{background:#e8a59c}.lk-imp .meta .md{background:#E1E58A}
+.lk-imp .ex{display:grid;gap:6px;font:400 14px/1.45 Inter,sans-serif}
+.lk-imp .ex p{margin:0;padding:10px 12px;border-radius:12px;background:#FFFAF0;color:#6B5270}
+.lk-imp .ex p.new{background:rgba(155,190,182,.3);color:#2D1A30}
+.lk-imp .ex small{display:block;font:700 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
+.lk-opt{padding:28px;border-radius:28px;background:#F7EEDC;border:1px solid rgba(45,26,48,.1);display:flex;flex-direction:column;gap:16px}
+.lk-opt-h h2{color:#2D1A30}.lk-opt-h .lk-k{color:#6B5270;opacity:1}
+.lk-trans{display:flex;align-items:center;gap:16px}
+.lk-trans>div{flex:1;padding:18px;border-radius:20px;background:#fff;text-align:center}
+.lk-trans>div.after{background:#2D1A30;color:#F7EEDC}
+.lk-trans small{display:block;font:600 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.lk-trans b{display:block;font:800 44px/1.1 "Inter Tight",Inter,sans-serif}
+.lk-trans span:not(.hgi-stroke){font:600 13px Inter,sans-serif}
+.lk-trans>.hgi-stroke{font-size:26px;color:#6B5270}
+.lk-blocks{display:flex;flex-direction:column;gap:12px}
+.lk-blk{background:#FFFAF0;border-radius:20px;padding:20px}
+.lk-blk header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.lk-blk h4{margin:0;font:700 16px "Inter Tight",Inter,sans-serif;color:#2D1A30;display:flex;gap:8px;align-items:center}
+.lk-copy{height:36px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(45,26,48,.2);background:transparent;font:600 13px Inter,sans-serif;color:#2D1A30;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.lk-copy:hover{background:#fff}
+.lk-blk p,.lk-blk li{font:400 15px/1.6 Inter,sans-serif;color:#2D1A30}
+.lk-blk p{margin:0 0 10px}
+.lk-blk .hl{font:600 17px/1.45 Inter,sans-serif}
+.lk-blk ul{margin:0;padding-left:18px}
+.lk-job{padding:12px 0;border-top:1px solid rgba(45,26,48,.1)}
+.lk-job:first-of-type{border-top:0;padding-top:0}
+.lk-job b{display:block;font:600 15px Inter,sans-serif}
+.lk-job small{display:block;font:400 13px Inter,sans-serif;color:#6B5270;margin-bottom:6px}
+.lk-chips{display:flex;flex-wrap:wrap;gap:8px}
+.lk-chips span{padding:6px 12px;border-radius:999px;background:#9BBEB6;font:500 13.5px Inter,sans-serif;color:#2D1A30}
+.lk-chips span:nth-child(3n+2){background:#CEB6D6}.lk-chips span:nth-child(3n){background:#E1E58A}
+.lk-check{background:#2D1A30;color:#F7EEDC;border-radius:20px;padding:20px}
+.lk-check .lk-h3{color:#F7EEDC}
+.lk-check ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.lk-check li{display:flex;flex-direction:column;gap:3px;padding-left:26px;position:relative}
+.lk-check li::before{content:"\2713";position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:#E1E58A;color:#2D1A30;font:700 11px/18px Inter,sans-serif;text-align:center}
+.lk-check b{font:600 14px Inter,sans-serif}.lk-check span{font:400 13px/1.4 Inter,sans-serif;color:rgba(247,238,220,.7)}
+.lk-acts{display:flex;gap:10px;flex-wrap:wrap}
+.lk-acts .ui-btn{border-radius:999px!important}
+.lk-load{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:lkspin .7s linear infinite}
+
+html body .lk .lk-row input#lkUrl{height:56px!important;border-radius:999px!important;padding:0 20px 0 50px!important;font-size:16px!important}
+html body .lk .lk-feat>span{display:grid!important;width:44px!important;height:44px!important;font-size:22px!important}
+html body .lk .lk-in-ic{display:block!important}
+html body .lk .lk-list li{display:flex!important;flex-direction:column!important;align-items:flex-start!important}
+html body .lk .lk-list li>b,html body .lk .lk-list li>span:not(.tag){display:block!important;width:100%}
+html body .lk .lk-list .tag{position:static!important;display:inline-flex!important;margin-top:6px!important;font-size:12px!important}
+html body .lk .lk-h3 small{color:#F7EEDC!important;font-size:12px!important;line-height:18px!important}
+@keyframes lkspin{to{transform:rotate(360deg)}}
+@media (max-width:900px){.lk-feats,.lk-how ol,.lk-check ul{grid-template-columns:repeat(2,minmax(0,1fr))}.lk-two{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .lk-row{flex-direction:column;align-items:stretch}.lk-in-ic{top:28px}.lk-go{width:100%}
+  .lk-feats,.lk-how ol,.lk-check ul,.lk-bars{grid-template-columns:1fr}
+  .lk-score{flex-direction:column;align-items:flex-start;padding:22px}.lk-ring{width:120px;height:120px}.lk-ring b{font-size:38px}
+  .lk-card,.lk-opt{padding:18px}.lk-trans{gap:8px}.lk-trans b{font-size:34px}
+  .lk-blk header{flex-wrap:wrap}.lk-quote{padding:24px}
+}
+</style>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var form=$('#lkForm'),url=$('#lkUrl'),note=$('#lkNote'),btn=form.querySelector('.lk-go'),intro=$('#lkIntro'),res=$('#lkRes');
+  var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var bars=[['Headline',40,'#e8a59c'],['About',70,'#E1E58A'],['Experience',72,'#9BBEB6'],['Skills',75,'#9BBEB6'],['Education',60,'#E1E58A'],['Keywords',62,'#E1E58A'],['Projects',30,'#e8a59c'],['Network',85,'#9BBEB6']];
+  $('#lkBars').innerHTML=bars.map(function(b){return '<div class="lk-bar"><div><span>'+b[0]+'</span><span>'+b[1]+'</span></div><i style="--w:'+b[1]+'%;--c:'+b[2]+'"></i></div>'}).join('');
+  var flags=[['Generic, keyword-light headline','Your headline lists job titles but no outcomes or tools recruiters search for.','Headline'],['Missing projects section','No case studies or links, so your impact is hard to verify.','Projects'],['Few quantified achievements','Most experience bullets describe tasks, not results with numbers.','Experience'],['Incomplete education details','Degree and dates are listed without focus areas or honours.','Education']];
+  $('#lkFlags').innerHTML=flags.map(function(f){return '<li><b>'+f[0]+'</b><span>'+f[1]+'</span><em class="tag">'+f[2]+'</em></li>'}).join('').replace(/<em class="tag">/g,'<span class="tag">').replace(/<\/em><\/li>/g,'</span></li>');
+  var imp=[['Rewrite your headline with outcomes, tools and audience','High','Headline · 5 min','UX Designer at SmartAvatar','UX/UX Designer | SaaS & Mobile | Turning complex workflows into intuitive experiences | Figma & User Research'],['Add 2–3 case studies to a Projects section','High','Projects · 30 min','No projects listed','Case study: redesigning a data dashboard, 40% faster task completion'],['Add numbers to your experience bullets','Medium','Experience · 20 min','Designed onboarding screens','Redesigned onboarding, raising activation by 18% in 3 months'],['Open your About with a clear value line','Medium','About · 10 min','I am a passionate designer…','I help SaaS teams turn complex products into experiences people enjoy using.'],['Add focus areas to Education','Low','Education · 5 min','BSc Computer Science','BSc Computer Science · Human–computer interaction focus']];
+  $('#lkImp').innerHTML=imp.map(function(i){var c=i[1]==='High'?'hi':i[1]==='Medium'?'md':'';return '<li><div><b>'+i[0]+'</b><div class="meta"><span class="'+c+'">'+i[1]+' impact</span><span>'+i[2]+'</span></div><div class="ex"><p><small>Before</small>'+esc(i[3])+'</p><p class="new"><small>After</small>'+esc(i[4])+'</p></div></div></li>'}).join('');
+  var cp='<button class="lk-copy" type="button" data-copy><span class="hgi-stroke hgi-copy-01" aria-hidden="true"></span>Copy</button>';
+  var blk=function(ic,t,body){return '<article class="lk-blk"><header><h4><span class="hgi-stroke '+ic+'" aria-hidden="true"></span>'+t+'</h4>'+cp+'</header><div class="lk-body">'+body+'</div></article>'};
+  $('#lkBlocks').innerHTML=[
+    blk('hgi-text','Headline','<p class="hl">UI/UX Designer | SaaS & Mobile App Specialist | Transforming complex workflows into intuitive experiences | Figma & User Research</p>'),
+    blk('hgi-user','About','<p>I design SaaS and mobile products that make complex work feel simple. Over five years I have led research, prototyping and interface design for teams in fintech, health and logistics.</p><p>I turn user research into clear flows, build design systems that scale, and work closely with engineers so ideas ship as intended.</p><ul><li>End-to-end UX for web and mobile</li><li>Design systems and accessibility</li><li>User research and usability testing</li></ul>'),
+    blk('hgi-briefcase-01','Experience','<div class="lk-job"><b>UI/UX Designer · SmartAvatar B.V.</b><small>Dec 2020 – Present</small><ul><li>Redesigned the core dashboard, cutting task time by 40%.</li><li>Built a design system used across 4 product teams.</li></ul></div><div class="lk-job"><b>Interface Specialist · Onprint</b><small>Dec 2020</small><ul><li>Designed checkout flows that lifted conversion by 12%.</li></ul></div><div class="lk-job"><b>UI/UX Designer · Designnest Studio</b><small>Sep 2014 – Jul 2020</small><ul><li>Delivered 30+ client products from research to launch.</li></ul></div>'),
+    blk('hgi-star','Skills','<div class="lk-chips"><span>User research</span><span>Wireframing & prototyping</span><span>Interaction design</span><span>Information architecture</span><span>Figma</span><span>Design systems</span><span>Usability testing</span><span>UX writing</span><span>Accessibility</span><span>Agile</span></div>'),
+    blk('hgi-mortarboard-02','Education','<p>Daffodil International University · BSc Computer Science and Engineering · 2011 – 2015 · Human–computer interaction focus</p>'),
+    blk('hgi-idea-01','Content ideas','<ul><li>Case study: how I redesigned a data dashboard</li><li>5 Figma habits that save hours every week</li><li>What user research taught me about onboarding</li><li>Before and after: a checkout flow teardown</li></ul>'),
+    blk('hgi-award-01','Accomplishments','<ul><li>Figma Advanced Prototyping certificate</li><li>Featured designer on Dribbble</li><li>Google UX Design professional certificate</li></ul>')
+  ].join('');
+  res.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;var t=b.closest('.lk-blk').querySelector('.lk-body').innerText;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){say('Copied to clipboard')},function(){say('Select the text to copy')});});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();var v=url.value.trim();
+    if(!/^(https?:\/\/)?([a-z]{2,3}\.)?linkedin\.com\/in\/[^\s/]+/i.test(v)){url.setAttribute('aria-invalid','true');note.textContent='Paste a LinkedIn profile link, like linkedin.com/in/your-name';note.classList.add('err');url.focus();return;}
+    url.removeAttribute('aria-invalid');note.classList.remove('err');note.textContent='Reading your profile…';
+    btn.disabled=true;btn.innerHTML='<span class="lk-load" aria-hidden="true"></span>Analysing';
+    setTimeout(function(){btn.disabled=false;btn.innerHTML='<span class="hgi-stroke hgi-flash" aria-hidden="true"></span>Analyse';note.textContent='Analysed · Example data in this prototype';intro.hidden=true;res.hidden=false;res.scrollIntoView({behavior:'smooth',block:'start'});},1400);
+  });
+  url.addEventListener('input',function(){url.removeAttribute('aria-invalid');note.classList.remove('err');});
+  $('#lkAgain').addEventListener('click',function(){res.hidden=true;intro.hidden=false;url.value='';url.focus();window.scrollTo({top:0,behavior:'smooth'});});
+  $('#lkDl').addEventListener('click',function(){window.print();});
+})();
+</script>
 <script src="../assets/js/auth.js?v=20261210g"></script>
