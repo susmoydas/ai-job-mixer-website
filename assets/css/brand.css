@@ -532,3 +532,7 @@ html body .st .fontopt{display:flex!important;flex-direction:column!important;al
 html body .st .fontopt .fo-s{font-size:22px!important;line-height:1.15!important;color:#2D1A30;grid-row:auto!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 html body .st .fontopt .fo-k{font:400 13px Inter,sans-serif!important;color:#6B5270}
 html body main .xp-grid[style*="background"],html body main .xp-grid.dark{border-radius:var(--card-r)!important}
+/* Icons: square box, no inherited letter-spacing, slightly heavier line so they sit with our type */
+html body [class^="hgi-"],html body [class*=" hgi-"]{display:inline-flex;align-items:center;justify-content:center;width:1em;height:1em;line-height:1!important;letter-spacing:0!important;font-style:normal!important;flex:none;vertical-align:middle}
+html body [class^="hgi-"]::before,html body [class*=" hgi-"]::before{line-height:1!important;letter-spacing:0!important;-webkit-text-stroke:.45px currentColor;paint-order:stroke fill}
+html body [class^="hgi-"]:where(:not([style*="font-size"])){min-width:1em}
