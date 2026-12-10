@@ -1565,7 +1565,24 @@ body.signed .authbar{--sgn:1}
           <div class="pills" role="group" aria-label="Visa sponsorship">
             <button class="pill" type="button" aria-pressed="true" data-f="visa" data-v="any">Any</button>
             <button class="pill" type="button" aria-pressed="false" data-f="visa" data-v="friendly">Likely to sponsor</button>
-          </div></div>
+          </div>
+          <div class="visa-where" id="visaWhere" hidden>
+            <label for="visaCountry" class="flabel">Sponsor in which country?</label>
+            <select id="visaCountry" name="visaCountry">
+              <option value="nl" selected>Netherlands (IND recognised sponsor)</option>
+              <option value="de">Germany (EU Blue Card)</option>
+              <option value="uk">United Kingdom (Skilled Worker)</option>
+              <option value="ie">Ireland (Critical Skills permit)</option>
+              <option value="se">Sweden (work permit)</option>
+              <option value="dk">Denmark (Pay Limit Scheme)</option>
+              <option value="be">Belgium (single permit)</option>
+              <option value="ca">Canada (Global Talent Stream)</option>
+              <option value="any">Any country that sponsors</option>
+            </select>
+          </div>
+          <style>.visa-where{margin-top:14px;display:flex;flex-direction:column;gap:8px;max-width:420px}.visa-where[hidden]{display:none}.visa-where select{width:100%;min-height:48px;border-radius:999px;padding:0 44px 0 18px;border:1px solid rgba(45,26,48,.2);background-color:#FFFAF0;color:#2D1A30;font:500 15px Inter,sans-serif}</style>
+          <script>(function(){var w=document.getElementById('visaWhere');document.addEventListener('click',function(e){var b=e.target.closest('[data-f="visa"]');if(!b)return;var on=b.getAttribute('data-v')==='friendly';w.hidden=!on;if(on)setTimeout(function(){document.getElementById('visaCountry').focus()},50)})})();</script>
+          </div>
         <div class="fld wide"><span class="flabel">Type of work</span>
           <div class="pills" role="group" aria-label="Type of work">
             <button class="pill" type="button" aria-pressed="true" data-f="type" data-v="any">Any</button>
