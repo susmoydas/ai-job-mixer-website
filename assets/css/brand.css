@@ -786,3 +786,10 @@ html.aijm-first::after{background:url(/assets/images/logo-mark.svg) center/conta
   html body .st-top{padding:10px 12px!important;gap:8px!important}
   html body .st .pbody{padding:20px 16px 32px!important}
 }
+/* phones: Studio tabs as one segmented bar, items centred with even inner space */
+@media (max-width:900px){
+  html body .st .ptabs.ptabs{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;overflow:hidden!important;gap:2px!important;margin:10px 12px!important;padding:4px!important;background:#FFFAF0!important;border:1px solid rgba(45,26,48,.1)!important;border-radius:18px!important;width:calc(100% - 24px)!important;max-width:calc(100% - 24px)!important;box-sizing:border-box!important;box-shadow:none!important}
+  html body .st .ptabs.ptabs button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;height:58px!important;min-width:0!important;padding:8px 2px!important;border-radius:14px!important;line-height:1!important;overflow:visible!important}
+  html body .st .ptabs.ptabs button [class*="hgi-"]{font-size:19px!important;line-height:1!important;margin:0!important}
+  html body .st .ptabs.ptabs button span:not([class*="hgi-"]){font-size:11.5px!important;line-height:1.1!important}
+}
