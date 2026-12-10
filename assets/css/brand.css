@@ -472,3 +472,9 @@ img,video,svg,canvas{max-width:100%}
   .ui-seg.topics,.ui-seg.cfilters{display:flex;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;max-width:100%}
   .ui-seg.topics button,.ui-seg.cfilters button{flex:none}
 }
+/* One site width: the top nav and page content share the same edges */
+:root{--site-max:1240px;--site-pad:24px}
+html body .nav-in{max-width:var(--site-max)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important;box-sizing:border-box!important;margin-left:auto!important;margin-right:auto!important}
+html body main.pad{max-width:var(--site-max)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important;box-sizing:border-box!important;margin-left:auto!important;margin-right:auto!important}
+html body main.pad > *{margin-left:0!important}
+@media (max-width:760px){:root{--site-pad:16px}}
