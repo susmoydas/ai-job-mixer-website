@@ -854,3 +854,39 @@ html body main.page .xp a.xp-card[data-reach] .rj-facts dd{text-align:left}
 
 /* Shelf drop target */
 html body .ws .plank.over{background:rgba(206,182,214,.18);border-radius:8px 8px 0 0}
+
+/* Record detail sheet: tidy header, actions follow the content, calmer buttons */
+html body .ws .drawer{padding:20px 22px 28px!important;overflow-y:auto}
+html body .ws .drawer .cover{width:72px!important;height:72px!important;font-size:26px!important;border-radius:14px!important;margin-top:-20px!important}
+html body .ws .drawer h2{font-size:26px!important;margin-top:16px!important}
+html body .ws .drawer .next{padding:14px 16px!important;border-radius:16px!important}
+html body .ws .drawer .next .eyb{display:block;font:500 12.5px/1.2 Inter,sans-serif;color:#6B5270;margin-bottom:4px}
+html body .ws .drawer .hist{margin-top:18px!important}
+html body .ws .drawer .acts{margin-top:28px!important;padding-top:20px!important;border-top:1px solid rgba(45,26,48,.1);gap:10px!important}
+html body .ws .drawer .acts .btn{height:46px!important;min-height:0!important;padding:0 18px!important;font:600 14.5px/1 Inter,sans-serif!important;border-radius:999px!important;justify-content:center}
+html body .ws .drawer .acts .btn-ink{background:#2D1A30!important;color:#F7EEDC!important;border:0!important}
+html body .ws .drawer .acts .btn-ghost{background:transparent!important;color:#2D1A30!important;border:1px solid rgba(45,26,48,.22)!important}
+html body .ws .drawer .acts .btn-ghost:hover{background:#F7EEDC!important;border-color:#2D1A30!important}
+html body .ws .drawer .acts .btn-ink:hover{background:#120a14!important}
+html body .ws .drawer .acts #dTrash{color:#8a3b3b!important}
+html body .ws .drawer .acts .note{font-size:13px!important;line-height:1.5;color:#6B5270;margin-top:4px}
+
+/* Up next card on phone: icon beside the text, text sits lower and calmer */
+@media (max-width:900px){
+  html body .upnext .un-in{grid-template-columns:44px 1fr 1fr!important;column-gap:12px!important;row-gap:16px!important;padding:20px 18px!important;margin:0 16px!important;border-radius:22px!important;align-items:start!important}
+  html body .upnext .un-in > .un-ic{grid-column:1!important;width:44px!important;height:44px!important;border-radius:12px!important;margin:0!important;align-self:start}
+  html body .upnext .un-in > .un-t{grid-column:2/-1!important;padding-top:2px}
+  html body .upnext .un-t .un-k{font-size:12.5px!important;margin:0 0 6px!important;color:#6B5270}
+  html body .upnext .un-t .un-m{font-size:17px!important;line-height:1.25!important;margin:0 0 6px!important}
+  html body .upnext .un-t .un-d{font-size:13px!important;margin:0!important}
+  html body .upnext .un-in > a.un-btn.ghost{grid-column:1/3!important}
+  html body .upnext .un-in > a.un-btn:not(.ghost){grid-column:3!important}
+}
+@media (max-width:900px){
+  html body .upnext .un-in{grid-template-columns:1fr 1fr!important;position:relative!important;margin:0 16px!important;width:auto!important}
+  html body .upnext .un-in > .un-ic{position:absolute!important;left:18px;top:20px}
+  html body .upnext .un-in > .un-t{grid-column:1/-1!important;padding-left:56px!important;min-height:44px}
+  html body .upnext .un-in > a.un-btn.ghost{grid-column:1!important}
+  html body .upnext .un-in > a.un-btn:not(.ghost){grid-column:2!important}
+}
+@media (max-width:900px){html body .upnext .un-in > .un-ic{margin:0!important;transform:none!important;translate:none!important;inset:20px auto auto 0!important;border-radius:12px!important}}
