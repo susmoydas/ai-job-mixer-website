@@ -520,7 +520,7 @@ html body main .pg-col{border-radius:var(--card-r)!important}
 html body main :is(.pg-sum,.xp-card.dark){border-radius:var(--card-r)!important}
 /* fonts: headings and body share one set everywhere outside the portfolio preview */
 html body :is(main,aside,header,nav) :is(h1,h2,h3,h4):not(#pf *){font-family:"Inter Tight",Inter,sans-serif!important}
-html body :is(main,aside,header,nav) :is(p,li,span,a,button,label,input,select,textarea,small,dd,dt,td,th):not(#pf *):not(em):not(.hgi-stroke):not([class*="hgi-"]){font-family:Inter,sans-serif}
+html body :is(main,aside,header,nav) :is(p,li,span,a,button,label,input,select,textarea,small,dd,dt,td,th):not(#pf *):not(em):not(.serif):not(.hgi-stroke):not([class*="hgi-"]){font-family:Inter,sans-serif}
 html body :is(main,aside,header,nav) :is(h1,h2) em:not(#pf *){font-family:Newsreader,Georgia,serif!important}
 html body code{font-family:Inter,sans-serif!important}
 /* no glassmorphism anywhere */
