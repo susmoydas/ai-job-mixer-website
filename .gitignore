@@ -16,3 +16,4 @@ npm-debug.log*
 # Temp
 *.tmp
 *.swp
+.env*

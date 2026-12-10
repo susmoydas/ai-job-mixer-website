@@ -650,9 +650,10 @@ html body .topbar{background:#F7EEDC!important;-webkit-backdrop-filter:none!impo
 }
 /* phones: decorative records off, content first */
 @media (max-width:900px){
-  html body #home :is(.hero-rec,.hs-rec,.s-close .vinyl){display:none!important}
+  html body #home :is(.hs-rec,.s-close .vinyl){display:none!important}
+  html body #home .hero-rec{display:block!important;position:relative!important;inset:auto!important;width:min(72vw,300px)!important;height:auto!important;aspect-ratio:1;margin:32px auto 0!important;transform:none!important;left:auto!important;bottom:auto!important}
   html body #home .scene{height:auto!important;min-height:0!important}
-  html body #home .scene .stick{position:relative!important;height:auto!important;min-height:calc(100svh - 56px);display:flex;align-items:center;justify-content:center}
+  html body #home .scene .stick{position:relative!important;height:auto!important;min-height:calc(100svh - 56px);display:flex!important;flex-direction:column!important;align-items:center;justify-content:center;padding:32px 0 40px}
 }
 /* phones: "ten tabs" become a calm wrapped list instead of flying chips */
 @media (max-width:900px){
