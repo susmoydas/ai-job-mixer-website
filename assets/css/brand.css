@@ -569,9 +569,8 @@ html body [class^="hgi-"]:where(:not([style*="font-size"])){min-width:1em}
 /* founder story on the landing page is plain text, not a card */
 html body main .hs-main .story{background:none!important;border:0!important;border-radius:0!important;padding:0!important}
 /* sign-in / dark auth pages keep their dark card */
-html body main.side.side.side .card.card.card{background:#1d1220!important;border:1px solid rgba(247,238,220,.12)!important}
+html body main.side.side.side .card.card.card{background:transparent!important;border:0!important;padding:0!important;max-width:440px;width:100%}
 @media (max-width:640px){
-  html body main.side.side.side .card.card.card{padding:24px 20px!important;border-radius:24px!important}
   html body main.side{padding:20px 16px 32px!important}
 }
 /* ===== Landing on phones ===== */
@@ -664,4 +663,38 @@ html body .topbar{background:#F7EEDC!important;-webkit-backdrop-filter:none!impo
 @media (max-width:900px){
   html body .page .ui-seg.ui-seg{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;max-width:100%;width:auto!important;border-radius:999px!important}
   html body .page .ui-seg.ui-seg > *{flex:none!important;white-space:nowrap!important}
+}
+
+/* sign-in: back button top-left of the form side, form centred with room around it */
+html body main.side{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;padding:96px 48px 64px!important;box-sizing:border-box}
+html body main.side .side-back{position:absolute!important;top:28px;left:32px;width:44px;height:44px;border-radius:999px;display:grid;place-items:center;background:#F7EEDC;color:#2D1A30;font-size:20px;text-decoration:none}
+@media (max-width:900px){
+  html body main.side{padding:80px 20px 40px!important;justify-content:flex-start!important}
+  html body main.side .side-back{top:20px;left:20px}
+}
+/* phone drawer: plain full-height panel above everything, readable */
+@media (max-width:900px){
+  html body aside.sidebar#sidebar{border-radius:0!important;top:0!important;bottom:0!important;height:100dvh!important;z-index:80!important;width:min(86vw,320px)!important;overflow-y:auto!important}
+  html body aside.sidebar .my-record b{color:#F7EEDC!important}
+  html body aside.sidebar .collapse{display:none!important}
+  html body .side-scrim{z-index:70!important}
+  html body.side-open .topbar [data-menu]{visibility:hidden}
+}
+@media (max-width:900px){
+  html body aside.sidebar nav ul{padding:0!important;margin:0!important;list-style:none}
+  html body aside.sidebar nav li a{padding-left:12px!important;margin-left:0!important}
+  html body .side-scrim.open{opacity:1!important;background:rgba(18,10,20,.5)!important}
+}
+/* settings on phones: no jump-nav (sections are stacked anyway), roomier cards, equal buttons */
+@media (max-width:900px){
+  html body .xp-set{display:block!important}
+  html body .xp-set > nav{display:none!important}
+  html body .xp-set .xp-card{padding:20px 16px!important}
+  html body .xp-set .xp-form{display:flex!important;flex-direction:column!important;gap:16px!important}
+  html body .xp-set .xp-form .full{display:flex!important;gap:10px!important}
+  html body .xp-set .xp-form .full .ui-btn{flex:1 1 0!important;width:auto!important}
+  html body .xp-set .xp-card[style*="row"]{flex-direction:column!important;align-items:stretch!important}
+  html body .xp-set .xp-card[style*="row"] > div{min-width:0!important}
+  html body .xp-toggle{gap:16px!important;align-items:center!important}
+  html body .xp-toggle .xp-sw{flex:none!important}
 }
