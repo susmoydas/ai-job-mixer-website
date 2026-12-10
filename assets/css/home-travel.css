@@ -142,3 +142,16 @@ body.h-host .record .label text.t,body.h-host .record .label text:first-of-type{
 #viewInterview .ivmore > .ivfield{margin-top:14px}
 #viewInterview .ivsteps button{font-size:15px}
 #viewInterview .ivh3{margin-top:28px}
+@media (max-width:760px){
+  #viewFind .fopts{grid-template-columns:1fr!important}
+  #viewFind .fmore > summary small{display:none}
+  #viewFind .ask-foot{flex-direction:column;align-items:stretch}
+  #viewFind .ask-foot .pills{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+  #viewFind .ask-foot .pill{flex:none}
+  #viewFind .fgrid{grid-template-columns:1fr!important}
+  #viewFind .job .jtop{flex-wrap:wrap;gap:8px}
+  #viewInterview .ivsteps{display:flex;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+  #viewInterview .ivsteps li{flex:none}
+  #viewInterview .ivrow,#viewInterview .optcards.four,#viewInterview .rgrid,#viewInterview .sgrid{grid-template-columns:1fr!important}
+  #viewInterview .ivmore > summary small{display:none}
+}
