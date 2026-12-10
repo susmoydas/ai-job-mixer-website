@@ -566,3 +566,5 @@ html body [class^="hgi-"]:where(:not([style*="font-size"])){min-width:1em}
   html body:has(.st[data-pane="edit"]) .st-top .mobswitch .pill[data-pane="edit"],
   html body:has(.st[data-pane="preview"]) .st-top .mobswitch .pill[data-pane="preview"]{background:#2D1A30!important;color:#F7EEDC!important}
 }
+/* founder story on the landing page is plain text, not a card */
+html body main .hs-main .story{background:none!important;border:0!important;border-radius:0!important;padding:0!important}
