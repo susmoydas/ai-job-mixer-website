@@ -569,7 +569,7 @@ html body [class^="hgi-"]:where(:not([style*="font-size"])){min-width:1em}
 /* founder story on the landing page is plain text, not a card */
 html body main .hs-main .story{background:none!important;border:0!important;border-radius:0!important;padding:0!important}
 /* sign-in / dark auth pages keep their dark card */
-html body main.side.side.side .card.card.card{background:transparent!important;border:0!important;padding:0!important;max-width:440px;width:100%}
+html body main.side.side.side .card.card.card{background:#1d1220!important;border:1px solid rgba(247,238,220,.12)!important;padding:40px 36px!important;border-radius:28px!important;max-width:480px;width:100%;box-sizing:border-box}
 @media (max-width:640px){
   html body main.side{padding:20px 16px 32px!important}
 }
@@ -697,4 +697,14 @@ html body main.side .side-back{position:absolute!important;top:28px;left:32px;wi
   html body .xp-set .xp-card[style*="row"] > div{min-width:0!important}
   html body .xp-toggle{gap:16px!important;align-items:center!important}
   html body .xp-toggle .xp-sw{flex:none!important}
+}
+
+html body .stage .stage-back{position:relative;flex:none;align-self:flex-start;width:44px;height:44px;border-radius:999px;display:grid;place-items:center;background:#F7EEDC;color:#2D1A30;font-size:20px;text-decoration:none;z-index:2}
+html body main.side .card .card-logo{display:flex!important;visibility:visible!important;align-items:center;justify-content:center;gap:10px;margin:0 auto 24px;color:#F7EEDC;text-decoration:none;font:600 18px "Inter Tight",sans-serif}
+html body main.side .card .card-logo em{font-family:Newsreader,serif;font-style:italic;font-weight:400}
+html body main.side{padding:64px 48px!important}
+@media (max-width:900px){
+  html body main.side{padding:24px 16px 40px!important}
+  html body main.side.side.side .card.card.card{padding:28px 20px!important;border-radius:24px!important}
+  html body .stage .stage-back{position:relative!important;top:auto;left:auto;flex:none;margin-bottom:16px}
 }
