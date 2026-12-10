@@ -662,7 +662,7 @@ body .phadd:hover{background:#FFFAF0}
 }
 
 /* sleeve = reference design; two tweaks: stays visible on a same-colour background, name always fits */
-#pf .sleeve{background:color-mix(in srgb,var(--ink) 72%,var(--acc));width:64%;padding:6%}
+#pf .sleeve{background:color-mix(in srgb,var(--ink) 55%,var(--acc));background:oklch(from var(--acc) .4 clamp(.09,calc(c * 2.4),.2) h);width:64%;padding:6%}
 #pf .sleeve h3{font-size:clamp(18px,3.3cqi,36px);overflow-wrap:anywhere}
 
 /* flip bar never overflows on phones */
