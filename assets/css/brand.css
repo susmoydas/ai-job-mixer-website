@@ -514,7 +514,7 @@ body:not(:has(.proto-stage)) main.page{view-transition-name:aijm-page}
    Headings Inter Tight · body Inter · accent italic Newsreader
    No glass blur, no shadows. */
 :root{--card:#FFFAF0;--card-line:rgba(45,26,48,.12);--card-r:20px}
-html body main :is(.card,.ui-card,.job,.xp-card,.cx-card,.pg-job,.pplan,.cmp-wrap,.phero,.fdetail,.story,.tc,.mk-prev,.rcard):not(.dark):not(.xp-stat):not(.pg-sum){background:var(--card)!important;border:1px solid var(--card-line)!important;border-radius:var(--card-r)!important}
+html body main :is(.card,.ui-card,.job,.xp-card,.cx-card,.pg-job,.pplan,.cmp-wrap,.phero,.fdetail,.tc,.mk-prev,.rcard):not(.dark):not(.xp-stat):not(.pg-sum){background:var(--card)!important;border:1px solid var(--card-line)!important;border-radius:var(--card-r)!important}
 html body main .ui-card--cream{background:var(--card)!important}
 html body main .pg-col{border-radius:var(--card-r)!important}
 html body main :is(.pg-sum,.xp-card.dark){border-radius:var(--card-r)!important}
