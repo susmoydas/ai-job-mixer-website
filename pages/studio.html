@@ -737,6 +737,21 @@ body .phadd:hover{background:#FFFAF0}
 #pf .notes .art{background-image:none!important}
 #pf .notes .art .big{font:700 clamp(48px,7cqi,84px) var(--fh);font-variant-numeric:tabular-nums}
 @container pf (max-width:620px){#pf .trk{grid-template-columns:52px minmax(0,1fr) 38px!important}#pf .trk .th i{width:24px;height:24px;font-size:10px!important}#pf .notes{padding-left:14px!important}}
+
+/* v4: square number tiles, calmer experience cards on desktop, fully round share pills */
+#pf .trk .th{border-radius:16px!important}
+#pf .trk .th i{border-radius:9px!important}
+@container pf (max-width:620px){#pf .trk .th{border-radius:13px!important}#pf .trk .th i{border-radius:7px!important}}
+#pf .albums{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))!important;gap:20px!important;align-items:start}
+#pf .album{border:1.5px solid #CEB6D6!important;border-radius:20px!important;padding:14px 14px 18px!important;background:color-mix(in srgb,var(--ink) 4%,var(--bg))!important}
+#pf .album .cov{aspect-ratio:16/10!important;border-radius:14px!important;box-shadow:none!important}
+#pf .album:hover .cov{transform:none!important}
+#pf .album .cov .rec{width:52%!important;top:12%!important}
+#pf .album b{margin:14px 4px 0!important;font-size:17px!important}
+#pf .album small{margin:4px 4px 0!important}
+#pf .album .desc{margin:10px 4px 0!important;font-size:14.5px!important;line-height:1.55}
+#pf .encore .ui-share__btn{border-radius:999px!important;padding:0 18px!important;min-height:44px}
+#pf .socials a{border-radius:50%!important}
 </style>
 
 </head><body><header class="st-top">
@@ -1341,7 +1356,7 @@ if (location.hash === '#visitor') visitor(true);
 })();
 </script>
 </body></html>
-<link rel="stylesheet" href="../assets/css/brand.css?v=20261213h">
+<link rel="stylesheet" href="../assets/css/brand.css?v=20261213i">
 <link rel="stylesheet" href="../assets/css/ui.css?v=20261210">
 <style>.st-top .back .wm-mark{width:26px;height:26px}.st-top .back{border-radius:var(--r-sm);color:inherit}
 /* round 13: steady panel — no jumps between tabs */

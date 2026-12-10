@@ -918,3 +918,11 @@ html.app body main .cx-top .ui-row__ic{display:grid!important;place-items:center
 /* ONE card icon everywhere = Courses style: 40px round cream disc, plum glyph */
 html.app body main :is(.xp-ic,.un-ic,.qic,.src-drop-ic,.cx-top .ui-row__ic){display:inline-grid!important;place-items:center!important;width:40px!important;height:40px!important;min-width:40px!important;border-radius:999px!important;background:#EEE3CE!important;color:#2D1A30!important;border:0!important;font-size:20px!important;flex:none!important}
 html.app body main :is(.xp-ic,.un-ic,.qic,.src-drop-ic)>*{color:#2D1A30!important;font-size:20px!important}
+/* quiz result: breathing room */
+html body .q-result{padding:28px 32px!important;margin-top:20px!important;border-radius:20px!important;display:flex!important;flex-direction:column;gap:14px}
+html body .q-result .q-h{margin:0!important}
+html body .q-result .q-why{margin:0!important;max-width:60ch}
+html body .q-result .q-acts{margin-top:6px!important}
+html body .q-nav{margin-top:28px!important;padding-top:24px!important;align-items:center}
+html body .q-dots,html body [class*="q-dot"]{align-items:center!important}
+@media (max-width:560px){html body .q-result{padding:20px!important}}
