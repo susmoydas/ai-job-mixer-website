@@ -888,3 +888,6 @@ html body .ws .drawer .acts .note{font-size:13px!important;line-height:1.5;color
   html body .upnext .un-in > a.un-btn:not(.ghost){grid-column:2!important}
 }
 @media (max-width:900px){html body .upnext .un-in > .un-ic{margin:0!important;transform:none!important;translate:none!important;inset:20px auto auto 0!important;border-radius:12px!important}}
+
+/* Hero "One record." and closing "starts here": same Newsreader italic treatment as "Find your next track." */
+html body .home-view .mega .serif,html body #home .mega .serif{font-family:Newsreader,Georgia,serif!important;font-style:italic!important;font-weight:400!important;letter-spacing:-.01em!important}
