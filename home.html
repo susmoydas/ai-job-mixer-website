@@ -11,7 +11,7 @@
 .un-btn [class*="hgi-"]{font-size:18px}
 @media (max-width:700px){.un-in{flex-wrap:wrap}.un-btn{flex:1;justify-content:center}}
 </style>
-<link rel="stylesheet" href="assets/css/home-travel.css?v=20261210"><link rel="stylesheet" href="assets/css/cv-letters.css?v=20261210"></head><body><title>My record · AI Job Mixer</title><link rel="stylesheet" href="assets/css/tokens.css?v=20261210"><link rel="stylesheet" href="https://cdn.hugeicons.com/font/hgi-stroke-rounded.css">
+<link rel="stylesheet" href="assets/css/home-travel.css?v=20261210"><link rel="stylesheet" href="assets/css/cv-letters.css?v=20261210"><style>#viewInterview .eu-q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:8px}#viewInterview .eu-q .rcard p:not(.rh){font-size:15px;line-height:1.5}@media(max-width:760px){#viewInterview .eu-q{grid-template-columns:1fr}}</style></head><body><title>My record · AI Job Mixer</title><link rel="stylesheet" href="assets/css/tokens.css?v=20261210"><link rel="stylesheet" href="https://cdn.hugeicons.com/font/hgi-stroke-rounded.css">
 <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1620,7 +1620,7 @@ body.signed .authbar{--sgn:1}
       <h2 class="ivh" id="iv0T">Which job are you preparing for?</h2>
       <p class="ivsub">Pick one of your saved jobs. We fill in the rest.</p>
       <div class="ivfield"><span class="flabel">Your saved jobs</span><div class="pills" role="radiogroup" aria-label="Saved role" id="ivTracks"></div></div>
-      <details class="ivmore"><summary>Check or change the details <small>Title, level, CV and job description</small></summary><div class="ivrow">
+      <div class="ivrow iv-eu"><div class="ivfield"><label class="flabel" for="ivCountry">Country of the job</label><select id="ivCountry"><option selected>Netherlands</option><option>Germany</option><option>Ireland</option><option>Sweden</option><option>Denmark</option><option>Belgium</option><option>Other in Europe</option></select></div><div class="ivfield"><span class="flabel">Interview language</span><div class="pills" role="group" aria-label="Interview language"><button class="pill" type="button" aria-pressed="true" onclick="this.parentNode.querySelectorAll('.pill').forEach(p=>p.setAttribute('aria-pressed',p===this))">English</button><button class="pill" type="button" aria-pressed="false" onclick="this.parentNode.querySelectorAll('.pill').forEach(p=>p.setAttribute('aria-pressed',p===this))">Local language</button><button class="pill" type="button" aria-pressed="false" onclick="this.parentNode.querySelectorAll('.pill').forEach(p=>p.setAttribute('aria-pressed',p===this))">Both</button></div></div></div><details class="ivmore"><summary>Check or change the details <small>Title, level, CV and job description</small></summary><div class="ivrow">
         <div class="ivfield"><label class="flabel" for="ivTitle">Job title <span class="req">required</span></label><input id="ivTitle" type="text" value="Product Strategist"></div>
         <div class="ivfield"><label class="flabel" for="ivCo">Company</label><input id="ivCo" type="text" value="North Studio"></div>
       </div>
@@ -1663,7 +1663,7 @@ body.signed .authbar{--sgn:1}
           <li>Your work is in-house; they’ll ask how you handle clients.</li>
           <li>Few numbers in your stories. Bring one result per story.</li></ul></div>
       </div>
-      <h3 class="ivh3">What they look for</h3><div class="rgrid">
+      <h3 class="ivh3">Questions you will likely get in the Netherlands</h3><div class="eu-q"><div class="rcard"><p class="rh">Right to work</p><p>“Do you need a visa to work here?” Say it in one line: what you need, and that the company can sponsor through the highly skilled migrant route.</p></div><div class="rcard"><p class="rh">Salary</p><p>Give a yearly gross range in euros, before tax, including 8% holiday pay. For this role: €58,000–€66,000.</p></div><div class="rcard"><p class="rh">Start date</p><p>Know your notice period. One month is normal here. If you need a visa, add 4–8 weeks.</p></div><div class="rcard"><p class="rh">Language</p><p>Most teams work in English. Expect a question about learning Dutch; an honest plan is enough.</p></div></div><h3 class="ivh3">What they look for</h3><div class="rgrid">
         <div class="rcard intent"><p class="rh">Hiring intent</p><p>A strategist who can start running client discovery straight away and turn it into roadmaps the studio can sell and build.</p></div>
         <div class="rcard risk"><p class="rh">Risk tolerance</p><p>Low to medium. A 40-person studio wants someone who has done this before, not someone learning on client time.</p></div>
         <div class="rcard fail"><p class="rh">Typical failure reasons</p><ul class="xl"><li>Talking about research without showing how it changed a decision.</li><li>No view on pricing, even a learning plan.</li><li>Generic answers about “stakeholders” with no named example.</li><li>Sounding like an in-house PM, not client-facing.</li></ul></div>
