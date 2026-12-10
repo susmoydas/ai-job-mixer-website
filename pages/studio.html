@@ -662,8 +662,16 @@ body .phadd:hover{background:#FFFAF0}
 }
 
 /* sleeve = reference design; two tweaks: stays visible on a same-colour background, name always fits */
-#pf .sleeve{background:color-mix(in srgb,var(--ink) 88%,var(--acc));width:64%;padding:6%}
+#pf .sleeve{background:color-mix(in srgb,var(--ink) 72%,var(--acc));width:64%;padding:6%}
 #pf .sleeve h3{font-size:clamp(18px,3.3cqi,36px);overflow-wrap:anywhere}
+
+/* flip bar never overflows on phones */
+#pf .flip{grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:100%}
+#pf .flip button{min-width:0;padding:0 10px}
+#pf .flip button b{flex:none}
+#pf .flip .lab{min-width:0;overflow:hidden}
+#pf .flip .lab small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@container pf (max-width:620px){#pf .flip button small{display:none}#pf .flip button{gap:8px;font-size:14px}}
 </style>
 
 </head><body><header class="st-top">
