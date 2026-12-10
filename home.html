@@ -1594,32 +1594,32 @@ body.signed .authbar{--sgn:1}
   <header class="topbar">
     <button class="btn btn-ghost btn-sm menu-btn" type="button" data-menu aria-controls="sidebar" aria-expanded="false">Menu</button>
     <p class="crumbs">Side A / <b>Interview prep</b></p>
-    <span class="save-state">Saved just now</span>
+    
     <span class="avatar" aria-label="Signed in as Mira de Vries (example)">MV</span>
   </header>
   <main class="page">
     <div class="tool-head">
       <div>
-        <p class="eyb">Side A · Interview prep · AI Interview Coach</p>
+        <p class="eyb">Side A · Interview prep</p>
         <h1>Interview prep. <em>Practise for the real one.</em></h1>
         
       </div>
     </div>
 
     <ol class="ivsteps" id="ivSteps" aria-label="Interview prep steps">
-      <li><button type="button" data-step="0"><b>01</b>Role context</button></li>
-      <li><button type="button" data-step="1"><b>02</b>Interview profile</button></li>
-      <li><button type="button" data-step="2"><b>03</b>Select tracks</button></li>
-      <li><button type="button" data-step="3"><b>04</b>Calibration</button></li>
-      <li><button type="button" data-step="4"><b>05</b>Practice</button></li>
-      <li><button type="button" data-step="5"><b>06</b>Final pack</button></li>
+      <li><button type="button" data-step="0"><b>01</b>The role</button></li>
+      <li><button type="button" data-step="1"><b>02</b>What they test</button></li>
+      <li><button type="button" data-step="2"><b>03</b>Topics</button></li>
+      <li><button type="button" data-step="3"><b>04</b>Warm-up</button></li>
+      <li><button type="button" data-step="4"><b>05</b>Practise</button></li>
+      <li><button type="button" data-step="5"><b>06</b>Your pack</button></li>
     </ol>
 
     <!-- 01 Role context -->
     <section class="card ivpanel" data-panel-step="0" aria-labelledby="iv0T">
       <h2 class="ivh" id="iv0T">Role and context</h2>
-      <p class="ivsub">Tell Sunil about the role. A saved role fills this in for you.</p>
-      <div class="ivfield"><span class="flabel">From your shelf</span><div class="pills" role="radiogroup" aria-label="Saved role" id="ivTracks"></div></div>
+      <p class="ivsub">Pick a saved job and everything below fills in.</p>
+      <div class="ivfield"><span class="flabel">Your saved jobs</span><div class="pills" role="radiogroup" aria-label="Saved role" id="ivTracks"></div></div>
       <div class="ivrow">
         <div class="ivfield"><label class="flabel" for="ivTitle">Job title <span class="req">required</span></label><input id="ivTitle" type="text" value="Product Strategist"></div>
         <div class="ivfield"><label class="flabel" for="ivCo">Company</label><input id="ivCo" type="text" value="North Studio"></div>
@@ -1631,7 +1631,7 @@ body.signed .authbar{--sgn:1}
           <button type="button" role="radio" aria-checked="false" data-o="lvl"><b>Senior</b><small>5–10 years</small></button>
           <button type="button" role="radio" aria-checked="false" data-o="lvl"><b>Lead / Expert</b><small>10+ years</small></button>
         </div></div>
-      <div class="ivfield"><label class="flabel" for="ivInd">Industry</label><input id="ivInd" type="text" value="Design studio · public services"></div>
+      <details class="ivmore"><summary>Job details <small>Industry, CV and job description, filled from your saved job</small></summary><div class="ivfield"><label class="flabel" for="ivInd">Industry</label><input id="ivInd" type="text" value="Design studio · public services"></div>
       <div class="ivfield"><span class="flabel">Your CV <span class="req">required</span></span>
         <div class="pills" role="radiogroup" aria-label="Your CV">
           <button class="pill" type="button" role="radio" aria-checked="true" data-ivsrc="profile">My whole profile</button>
@@ -1639,24 +1639,18 @@ body.signed .authbar{--sgn:1}
           <button class="pill" type="button" role="radio" aria-checked="false" data-ivsrc="cv2023" tabindex="-1">CV_2023_design.pdf</button>
           <button class="pill route" type="button" data-route="upload to your Files library">+ Upload</button>
         </div>
-        <p class="note">Saved CVs live in your profile, so there’s no limit of three.</p></div>
+        </div>
       <div class="ivfield"><label class="flabel" for="ivJD">Job description <span class="req">required</span></label>
         <textarea id="ivJD" rows="5">Shape product direction for a 40-person studio building tools for public services. You will run discovery with clients, turn research into roadmaps, facilitate workshops with design and engineering leads, and contribute to pricing for our B2B tools.</textarea>
         <p class="note" id="ivJDsrc">Filled from track 01 · saved from Find jobs on 10 Oct</p></div>
-      <div class="ivnav"><span class="grow"></span><button class="btn btn-ink" type="button" data-next>Generate interview profile <span class="hgi-stroke hgi-arrow-right-01" aria-hidden="true"></span></button></div>
+      </details><div class="ivnav"><span class="grow"></span><button class="btn btn-ink" type="button" data-next>Generate interview profile <span class="hgi-stroke hgi-arrow-right-01" aria-hidden="true"></span></button></div>
       <div class="recent"><p class="flabel">Recent sessions</p><ul id="ivRecent"><li><b>Innovation Lead, Common Ground</b><span>Practice · 6 questions · 12 Nov</span><button class="textbtn route" type="button" data-route="reopen a past session">Open</button></li></ul></div>
     </section>
 
     <!-- 02 Interview profile -->
     <section class="card ivpanel" data-panel-step="1" aria-labelledby="iv1T" hidden>
-      <h2 class="ivh" id="iv1T">Interview reality profile</h2>
-      <p class="ivsub">What this interview is really about, read from the posting and the company.</p>
-      <div class="rgrid">
-        <div class="rcard intent"><p class="rh">Hiring intent</p><p>A strategist who can start running client discovery straight away and turn it into roadmaps the studio can sell and build.</p></div>
-        <div class="rcard risk"><p class="rh">Risk tolerance</p><p>Low to medium. A 40-person studio wants someone who has done this before, not someone learning on client time.</p></div>
-        <div class="rcard fail"><p class="rh">Typical failure reasons</p><ul class="xl"><li>Talking about research without showing how it changed a decision.</li><li>No view on pricing, even a learning plan.</li><li>Generic answers about “stakeholders” with no named example.</li><li>Sounding like an in-house PM, not client-facing.</li></ul></div>
-        <div class="rcard test"><p class="rh">What interviewers really test</p><ul class="cl"><li>Turning research into a roadmap people commit to.</li><li>Running a room of clients and engineers.</li><li>Honest handling of gaps (pricing).</li><li>Clear, structured storytelling.</li></ul></div>
-      </div>
+      <h2 class="ivh" id="iv1T">What this interview tests</h2>
+      <p class="ivsub">Read from the job post and the company.</p>
       <h3 class="ivh3">Your CV against this role</h3>
       <div class="mscore"><div class="msh"><span>Match score</span><b id="ivScore">84%</b></div><div class="mbar"><i id="ivBar" style="width:84%"></i></div><p class="note" id="ivScoreNote">From your whole profile: covers 7 of 9 requirements, weighted by how central each is.</p></div>
       <div class="sgrid">
@@ -1669,22 +1663,28 @@ body.signed .authbar{--sgn:1}
           <li>Your work is in-house; they’ll ask how you handle clients.</li>
           <li>Few numbers in your stories. Bring one result per story.</li></ul></div>
       </div>
+      <h3 class="ivh3">What they look for</h3><div class="rgrid">
+        <div class="rcard intent"><p class="rh">Hiring intent</p><p>A strategist who can start running client discovery straight away and turn it into roadmaps the studio can sell and build.</p></div>
+        <div class="rcard risk"><p class="rh">Risk tolerance</p><p>Low to medium. A 40-person studio wants someone who has done this before, not someone learning on client time.</p></div>
+        <div class="rcard fail"><p class="rh">Typical failure reasons</p><ul class="xl"><li>Talking about research without showing how it changed a decision.</li><li>No view on pricing, even a learning plan.</li><li>Generic answers about “stakeholders” with no named example.</li><li>Sounding like an in-house PM, not client-facing.</li></ul></div>
+        <div class="rcard test"><p class="rh">What interviewers really test</p><ul class="cl"><li>Turning research into a roadmap people commit to.</li><li>Running a room of clients and engineers.</li><li>Honest handling of gaps (pricing).</li><li>Clear, structured storytelling.</li></ul></div>
+      </div>
       <div class="ivnav"><button class="btn btn-ghost" type="button" data-prev><span class="hgi-stroke hgi-arrow-left-01" aria-hidden="true"></span> Back</button><span class="grow"></span><button class="btn btn-ink" type="button" data-next>Select interview tracks <span class="hgi-stroke hgi-arrow-right-01" aria-hidden="true"></span></button></div>
     </section>
 
     <!-- 03 Select tracks -->
     <section class="card ivpanel" data-panel-step="2" aria-labelledby="iv2T" hidden>
-      <h2 class="ivh" id="iv2T">Select interview tracks</h2>
-      <p class="ivsub">Choose one or more. Tracks marked “Recommended” come from your areas to address.</p>
+      <h2 class="ivh" id="iv2T">Pick the topics to practise</h2>
+      <p class="ivsub">Recommended topics come from your gaps.</p>
       <ol class="tlist" id="ivTrackList"></ol>
       <p class="note" id="ivQCount"></p>
-      <div class="ivnav"><button class="btn btn-ghost" type="button" data-prev><span class="hgi-stroke hgi-arrow-left-01" aria-hidden="true"></span> Back</button><span class="grow"></span><button class="btn btn-ink" type="button" data-next id="ivToCal">Configure difficulty <span class="hgi-stroke hgi-arrow-right-01" aria-hidden="true"></span></button></div>
+      <div class="ivnav"><button class="btn btn-ghost" type="button" data-prev><span class="hgi-stroke hgi-arrow-left-01" aria-hidden="true"></span> Back</button><span class="grow"></span><button class="btn btn-ink" type="button" data-next id="ivToCal">Set the difficulty <span class="hgi-stroke hgi-arrow-right-01" aria-hidden="true"></span></button></div>
     </section>
 
     <!-- 04 Calibration -->
     <section class="card ivpanel" data-panel-step="3" aria-labelledby="iv3T" hidden>
-      <h2 class="ivh" id="iv3T">Difficulty and realism</h2>
-      <p class="ivsub">Set how the interview feels.</p>
+      <h2 class="ivh" id="iv3T">How hard should it be?</h2>
+      
       <div class="ivfield"><span class="flabel">Interview strictness</span><div class="optcards three" role="radiogroup" aria-label="Strictness">
         <button type="button" role="radio" aria-checked="false" data-o="strict"><b>Friendly</b><small>Supportive interviewer</small></button>
         <button type="button" role="radio" aria-checked="true" data-o="strict"><b>Neutral</b><small>Standard interview</small></button>
@@ -1723,7 +1723,7 @@ body.signed .authbar{--sgn:1}
               <button class="pill" type="button" role="tab" aria-selected="false" data-am="type" tabindex="-1">Type</button>
               <button class="pill" type="button" role="tab" aria-selected="false" data-am="bullets" tabindex="-1">Bullets</button>
             </div></div>
-          <div class="voicebox" id="ivVoice"><p><b>Voice answer.</b> Press start and answer out loud. Filler words are removed from the transcript automatically.</p><button class="btn btn-ink" type="button" id="ivRec">● Start recording</button></div>
+          <div class="voicebox" id="ivVoice"><p><b>Voice answer.</b> Press start and answer out loud. </p><button class="btn btn-ink" type="button" id="ivRec">● Start recording</button></div>
           <label class="sr-only" for="ivAns">Your answer</label>
           <textarea id="ivAns" rows="6" placeholder="Your transcribed answer appears here. You can edit it."></textarea>
           <div class="iv-acts">
@@ -1733,7 +1733,7 @@ body.signed .authbar{--sgn:1}
             <span class="grow"></span>
             <button class="btn btn-ink" type="button" id="ivSubmit">Evaluate answer</button>
           </div>
-          <p class="iv-err" id="ivErr" role="alert" hidden>Record, type or list your answer first, even a rough one.</p>
+          <p class="iv-err" id="ivErr" role="alert" hidden>Answer first, even roughly.</p>
           <div class="feedback" id="ivFb" hidden aria-live="polite"></div>
         </section>
         <aside class="iv-rail">
@@ -1755,7 +1755,7 @@ body.signed .authbar{--sgn:1}
         <div class="rcard"><p class="rh">Questions to ask them</p><ul class="cl"><li>What would success look like in the first six months?</li><li>How does client research reach your roadmap today?</li><li>Who owns pricing, and how would I contribute?</li></ul></div>
         <div class="rcard"><p class="rh">Before the interview</p><ul class="cl"><li>Add one number to the Rota story.</li><li>Prepare a two-sentence answer on pricing.</li><li>Reread the posting’s first paragraph.</li></ul></div>
       </div>
-      <div class="ivnav"><button class="btn btn-ghost" type="button" data-prev><span class="hgi-stroke hgi-arrow-left-01" aria-hidden="true"></span> Back to practice</button><span class="grow"></span><button class="btn btn-ghost route" type="button" data-route="download the final pack as PDF">Download PDF</button><button class="btn btn-ink" type="button" id="ivSavePack">Save pack to track 01</button></div>
+      <div class="ivnav"><button class="btn btn-ghost" type="button" data-prev><span class="hgi-stroke hgi-arrow-left-01" aria-hidden="true"></span> Back to practice</button><span class="grow"></span><button class="btn btn-ghost route" type="button" data-route="download the final pack as PDF">Download PDF</button><button class="btn btn-ink" type="button" id="ivSavePack">Save to this job</button></div>
     </section>
   </main>
 </div>

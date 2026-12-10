@@ -131,3 +131,14 @@ body.h-host .record .label text.t,body.h-host .record .label text:first-of-type{
 #viewFind .job .reason.weak{color:#6B5270}
 #viewFind .job .jfoot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 #viewFind .job .jfacts{font:400 14px Inter,sans-serif;color:#6B5270}
+
+/* Interview prep: saved job first, details folded */
+#viewInterview .ivmore{margin:8px 0 16px;border-top:1px solid rgba(45,26,48,.12);padding-top:14px}
+#viewInterview .ivmore > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;font:600 15px "Inter Tight",Inter,sans-serif;color:#2D1A30}
+#viewInterview .ivmore > summary::-webkit-details-marker{display:none}
+#viewInterview .ivmore > summary small{font:400 14px Inter,sans-serif;color:#6B5270;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#viewInterview .ivmore > summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid #2D1A30;border-bottom:2px solid #2D1A30;transform:rotate(45deg);transition:transform .2s;flex:none}
+#viewInterview .ivmore[open] > summary::after{transform:rotate(-135deg)}
+#viewInterview .ivmore > .ivfield{margin-top:14px}
+#viewInterview .ivsteps button{font-size:15px}
+#viewInterview .ivh3{margin-top:28px}
