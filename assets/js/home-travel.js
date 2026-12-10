@@ -21,8 +21,8 @@ function pinLayout(){ const vh=innerHeight, mob=innerWidth<=900;
     if(p.pt==null){ const cs=getComputedStyle(p.sec); p.pt=cs.paddingTop; p.pb=cs.paddingBottom; }
     p.sec.style.paddingTop='0'; p.sec.style.paddingBottom='0';
     p.inn.style.position='sticky'; p.inn.style.minHeight=vh+'px'; p.inn.style.alignContent='center'; p.inn.style.paddingTop='88px'; p.inn.style.paddingBottom='24px';
-    const h=p.inn.offsetHeight; p.inn.style.top=Math.min(0,vh-h)+'px'; p.stick=Math.min(0,vh-h);
-    p.sec.style.height=(h+p.extra*vh)+'px'; }); }
+    const h=p.inn.offsetHeight; const nt=Math.min(0,vh-h)+'px'; if(p.inn.style.top!==nt) p.inn.style.top=nt; p.stick=Math.min(0,vh-h);
+    const nh=Math.round(h+p.extra*vh)+'px'; if(p.sec.style.height!==nh) p.sec.style.height=nh; }); }
 function measure(){ pinLayout(); let S2,H2,S3,H3,o; const vh=innerHeight, vw=innerWidth, sy=scrollY, mob=vw<=900,
   top=e=>e.getBoundingClientRect().top+sy, mid=e=>{const r=e.getBoundingClientRect();return r.top+r.height/2+sy};
   const cA=top(secA), cB=top(secB);
@@ -49,15 +49,16 @@ function frame(now){ raf=0; if(!M||!onHome()) return; const dt=Math.min(64,now-l
   else if(!M.mob&&y<=M.H3){ if(a[1]===b[1]) P=at(a[1],true); else { const p=at(a[1],true), q=at(b[1],true); P={x:H(p.x,q.x,g),y:H(p.y,q.y,g),size:H(p.size,q.size,g)}; } }
   else { if(a[1]===b[1]) P=at(a[1],false); else { const p=at(a[1],false), q=at(b[1],false); P={x:H(p.x,q.x,g),y:H(p.y,q.y,t),size:H(p.size,q.size,g)}; } }
   const pc=(()=>{const A=M.pct; if(y<=A[0][0]) return A[0][1]; for(let r=0;r<A.length-1;r++) if(y<=A[r+1][0]) return H(A[r][1],A[r+1][1],V((y-A[r][0])/Math.max(1,A[r+1][0]-A[r][0]))); return 100})();
-  const T={rx:0,ry:0,rz:-16+(pc<=62?160*pc/62:pc<70?160:160+100*V((pc-70)/30)),flip:180*W(V((pc-62)/8))};
+  const T={rx:0,ry:0,rz:-16+(pc<=62?160*pc/62:pc<70?160:160+100*V((pc-70)/30)),flip:180*W(V((pc-60)/18))};
   const k=1-Math.exp(-dt/40); let moving=false;
   for(const key in T){ N[key]=H(N[key],T[key],k); if(Math.abs(N[key]-T[key])>.05) moving=true; }
   rec.style.transform=`translate3d(${(P.x-300).toFixed(2)}px,${(P.y-300).toFixed(2)}px,0) scale(${(P.size/600).toFixed(4)}) rotateX(${N.rx.toFixed(2)}deg) rotateY(${(N.ry+N.flip).toFixed(2)}deg)`;
   discs.forEach(d=>d.style.transform=`rotate(${N.rz.toFixed(2)}deg)`);
   slide(uiA,(M.mob?M.S2:M.cA)-.6*vh,vh); slide(uiB,(M.mob?M.S3:M.cB)-.6*vh,vh);
+  if(y!==frame.ly){ frame.ly=y; moving=true; }
   if(moving) raf=requestAnimationFrame(frame); }
 const kick=()=>{ if(!raf){ last=performance.now(); raf=requestAnimationFrame(frame);} }, re=()=>{ measure(); kick(); };
 measure(); kick(); addEventListener('scroll',kick,{passive:true}); addEventListener('resize',re);
-if(window.ResizeObserver) new ResizeObserver(re).observe(document.body);
+let roT=0, lastW=0, lastH=0; if(window.ResizeObserver) new ResizeObserver(()=>{ const w=document.body.offsetWidth, hh=document.body.offsetHeight; if(w===lastW&&Math.abs(hh-lastH)<2) return; lastW=w; lastH=hh; cancelAnimationFrame(roT); roT=requestAnimationFrame(re); }).observe(document.body);
 addEventListener('load',re); addEventListener('hashchange',()=>setTimeout(re,60)); document.addEventListener('click',()=>setTimeout(()=>{onHome();re()},120));
 })();

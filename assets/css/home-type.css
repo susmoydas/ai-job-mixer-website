@@ -190,3 +190,5 @@ html body #home .s-close .close-btn{border-radius:999px!important;min-height:56p
 html body #home .s-close .close-link{min-height:56px;padding:0 28px;border-radius:999px;background:rgba(247,238,220,.1);text-decoration:none!important;font-weight:600!important}
 html body #home .s-close .close-link:hover{background:rgba(247,238,220,.18)}
 html body #home .s-close .close-ctas{gap:12px!important}
+html body #home .s-close .close-link{background:transparent!important;box-shadow:inset 0 0 0 1.5px rgba(247,238,220,.55)}
+html body #home .s-close .close-link:hover{background:rgba(247,238,220,.08)!important;box-shadow:inset 0 0 0 1.5px #F7EEDC}
