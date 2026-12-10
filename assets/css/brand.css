@@ -900,3 +900,10 @@ html.app body main :is(label,.flabel,.ui-label,.ui-field__label,legend):not(.sr-
 /* Dropdowns: one clean chevron, never clipped (all pages) */
 html body select:not([multiple]):not([size]){-webkit-appearance:none!important;-moz-appearance:none!important;appearance:none!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%232D1A30' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 14px center!important;background-size:18px 18px!important;padding-right:44px!important;text-overflow:ellipsis}
 html body select:not([multiple]):not([size])::-ms-expand{display:none}
+/* One heading system on every page: "Sans part. Serif italic part." same size, gap and spacing */
+html.app body main h1:not(.mega):not(#pf *):not(.pf *){font-family:"Inter Tight",Inter,sans-serif!important;font-weight:700!important;font-size:clamp(37px,4.2vw,57px)!important;line-height:1.04!important;letter-spacing:-.035em!important;word-spacing:-.03em!important;margin:0 0 24px!important;padding:0!important;color:#2D1A30!important;text-wrap:balance}
+html.app body main h1:not(.mega):not(#pf *):not(.pf *) :is(em,.serif){font-family:Newsreader,Georgia,serif!important;font-style:italic!important;font-weight:400!important;font-size:1em!important;letter-spacing:-.015em!important;word-spacing:-.02em!important;color:#6B5270!important}
+/* every page title starts at the same height */
+html.app body main.page>.xp{padding-top:0!important}
+html.app body main.page .lk-head{margin-top:0!important}
+html.app body main.page>:first-child{margin-top:0!important}
