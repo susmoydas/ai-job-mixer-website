@@ -1136,7 +1136,16 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
 .linkbtn:hover{text-decoration:underline;text-underline-offset:3px}
 .story[hidden],.feat[hidden]{display:none!important}
 .savebtn[aria-pressed="true"]{background:var(--plum)!important;color:var(--cream)!important;border-color:var(--plum)!important}</style>
-</head>
+<style>
+.cn-lab{font:500 15px Inter,sans-serif;color:#6B5270;margin:0 0 8px}
+#stories{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:24px;align-items:stretch}
+#stories .story{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:12px;padding:20px;border-radius:20px;background:#FFFAF0;border:1px solid rgba(45,26,48,.12);height:100%;box-sizing:border-box}
+#stories .s-main{display:flex;flex-direction:column;gap:8px;width:100%}
+#stories .s-title{margin:0;font:600 18px/1.3 "Inter Tight",Inter,sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.s-take{margin:0;font:400 15px/1.45 Inter,sans-serif;color:#2D1A30;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.s-take b{font-weight:600}
+#stories .story > .savebtn{margin-top:auto}
+</style></head>
 <body class="signed">
 <script>(function(){try{if(localStorage.getItem('aijm_signed')!=='1')location.replace('sign-in.html');}catch(e){}})();</script>
 
@@ -1199,14 +1208,14 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
         <div class="tool-head cx-head">
           <div>
             <p class="ui-eyebrow">Learning · Career news</p>
-            <h1 class="ui-h1">Career news. <em>What’s changing.</em></h1>
+            <h1 class="ui-h1">Career news. <em>What it means for your search.</em></h1>
             
           </div>
         </div>
 
         <div id="feed">
-          <div class="ui-seg topics" role="group" aria-label="Filter stories by topic">
-            <button type="button" aria-pressed="true" data-topic="all">All</button>
+          <p class="cn-lab" id="cnLab">Show news about</p><div class="ui-seg topics" role="group" aria-labelledby="cnLab">
+            <button type="button" aria-pressed="true" data-topic="all">Everything</button>
             <button type="button" aria-pressed="false" data-topic="hiring">Hiring</button>
             <button type="button" aria-pressed="false" data-topic="salaries">Salaries</button>
             <button type="button" aria-pressed="false" data-topic="ai">AI at work</button>
@@ -1214,7 +1223,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
             <button type="button" aria-pressed="false" data-topic="freelance">Freelance</button>
           </div>
 
-          <p class="ui-meta feedlab">Example stories · sample data</p>
+          
 
           <article class="ui-card feat" data-topic="hiring">
             <div class="feat-band" aria-hidden="true"></div>
@@ -1222,7 +1231,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
               <p class="ui-eyebrow">Hiring</p>
               <h2><button class="linkbtn" type="button" data-open="0">Shorter job ads, longer screening</button></h2>
               <p class="stand">Postings are getting shorter while the process between first click and first call gets longer. Employers say they are filtering harder and earlier.</p>
-              <p class="fmeta">Work Weekly · 2 Dec 2026 · 6 min read</p>
+              <p class="s-take"><b>For you:</b> Make your CV pass a quick first filter.</p><p class="fmeta">Work Weekly · 2 Dec 2026 · 6 min read</p>
               <div class="facts">
                 <button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-open="0">Read the story</button>
                 <button class="ui-btn ui-btn--secondary ui-btn--sm savebtn" data-ic="1" type="button" data-save="0" aria-pressed="false"><span class="hgi-stroke hgi-bookmark-02" aria-hidden="true"></span><span class="lbl">Save</span></button>
@@ -1236,7 +1245,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
               <div class="s-main">
                 <span class="ui-chip tagp">Salaries</span>
                 <h2 class="s-title"><button class="linkbtn" type="button" data-open="1">Pay bands are showing up before the interview</button></h2>
-                <p class="ui-meta s-meta">The Hiring Report · 30 Nov 2026 · 4 min read</p>
+                <p class="s-take"><b>For you:</b> Ask for the range early; it is becoming normal.</p><p class="ui-meta s-meta">The Hiring Report · 30 Nov 2026 · 4 min read</p>
               </div>
               <button class="ui-btn ui-btn--secondary ui-btn--sm savebtn" data-ic="1" type="button" data-save="1" aria-pressed="false"><span class="hgi-stroke hgi-bookmark-02" aria-hidden="true"></span><span class="lbl">Save</span></button>
             </article>
@@ -1245,7 +1254,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
               <div class="s-main">
                 <span class="ui-chip tagp">AI at work</span>
                 <h2 class="s-title"><button class="linkbtn" type="button" data-open="2">Teams are writing their own AI rules now</button></h2>
-                <p class="ui-meta s-meta">Europe Labour Notes · 28 Nov 2026 · 5 min read</p>
+                <p class="s-take"><b>For you:</b> Know a team’s AI rules before your first week.</p><p class="ui-meta s-meta">Europe Labour Notes · 28 Nov 2026 · 5 min read</p>
               </div>
               <button class="ui-btn ui-btn--secondary ui-btn--sm savebtn" data-ic="1" type="button" data-save="2" aria-pressed="false"><span class="hgi-stroke hgi-bookmark-02" aria-hidden="true"></span><span class="lbl">Save</span></button>
             </article>
@@ -1254,7 +1263,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
               <div class="s-main">
                 <span class="ui-chip tagp">Visas</span>
                 <h2 class="s-title"><button class="linkbtn" type="button" data-open="3">What a sponsorship question really costs you</button></h2>
-                <p class="ui-meta s-meta">Work Weekly · 25 Nov 2026 · 7 min read</p>
+                <p class="s-take"><b>For you:</b> Raise sponsorship once, clearly, at the right step.</p><p class="ui-meta s-meta">Work Weekly · 25 Nov 2026 · 7 min read</p>
               </div>
               <button class="ui-btn ui-btn--secondary ui-btn--sm savebtn" data-ic="1" type="button" data-save="3" aria-pressed="false"><span class="hgi-stroke hgi-bookmark-02" aria-hidden="true"></span><span class="lbl">Save</span></button>
             </article>
@@ -1263,7 +1272,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
               <div class="s-main">
                 <span class="ui-chip tagp">Freelance</span>
                 <h2 class="s-title"><button class="linkbtn" type="button" data-open="4">Short contracts are filling the gap</button></h2>
-                <p class="ui-meta s-meta">Europe Labour Notes · 22 Nov 2026 · 4 min read</p>
+                <p class="s-take"><b>For you:</b> Short contracts can be a way in, not a step back.</p><p class="ui-meta s-meta">Europe Labour Notes · 22 Nov 2026 · 4 min read</p>
               </div>
               <button class="ui-btn ui-btn--secondary ui-btn--sm savebtn" data-ic="1" type="button" data-save="4" aria-pressed="false"><span class="hgi-stroke hgi-bookmark-02" aria-hidden="true"></span><span class="lbl">Save</span></button>
             </article>
@@ -1272,7 +1281,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
               <div class="s-main">
                 <span class="ui-chip tagp">Hiring</span>
                 <h2 class="s-title"><button class="linkbtn" type="button" data-open="5">Three interviews is now the average</button></h2>
-                <p class="ui-meta s-meta">The Hiring Report · 19 Nov 2026 · 5 min read</p>
+                <p class="s-take"><b>For you:</b> Plan your stories for three rounds, not one.</p><p class="ui-meta s-meta">The Hiring Report · 19 Nov 2026 · 5 min read</p>
               </div>
               <button class="ui-btn ui-btn--secondary ui-btn--sm savebtn" data-ic="1" type="button" data-save="5" aria-pressed="false"><span class="hgi-stroke hgi-bookmark-02" aria-hidden="true"></span><span class="lbl">Save</span></button>
             </article>
@@ -1281,7 +1290,7 @@ body.rail .ws .collapse .hgi-stroke{transform:rotate(180deg)}
               <div class="s-main">
                 <span class="ui-chip tagp">Salaries</span>
                 <h2 class="s-title"><button class="linkbtn" type="button" data-open="6">The quiet return of the annual review</button></h2>
-                <p class="ui-meta s-meta">Work Weekly · 15 Nov 2026 · 6 min read</p>
+                <p class="s-take"><b>For you:</b> Bring a clear record of wins to every review.</p><p class="ui-meta s-meta">Work Weekly · 15 Nov 2026 · 6 min read</p>
               </div>
               <button class="ui-btn ui-btn--secondary ui-btn--sm savebtn" data-ic="1" type="button" data-save="6" aria-pressed="false"><span class="hgi-stroke hgi-bookmark-02" aria-hidden="true"></span><span class="lbl">Save</span></button>
             </article>
