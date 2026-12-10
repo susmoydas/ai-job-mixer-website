@@ -1,0 +1,164 @@
+/* home.html only: keep the typography of the approved home design (aijm-signed-in-app) over brand.css */
+html body .mega > span{font-family:"Inter Tight", "Helvetica Neue", Arial, sans-serif!important;letter-spacing:-0.055em!important;line-height:0.920!important}
+html body .mega > span.serif.lav{letter-spacing:-0.025em!important;line-height:0.920!important}
+html body .hero-copy > p.sub{font-family:"Inter Tight", "Helvetica Neue", Arial, sans-serif!important;line-height:1.400!important}
+html body .hero-copy > p.si.welcome{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;line-height:1.400!important}
+html body .si > a{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;line-height:1.400!important}
+html body .si > span{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;text-transform:uppercase!important;font-size:12px!important;letter-spacing:0.140em!important}
+html body .stick > p.scroll-hint{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;text-transform:uppercase!important;font-size:12px!important;letter-spacing:0.200em!important;line-height:normal!important}
+html body .tabs-head > h2.big{font-family:"Inter Tight", "Helvetica Neue", Arial, sans-serif!important;letter-spacing:-0.050em!important;line-height:0.950!important}
+html body .tabs-head > p.big.serif.lav{line-height:0.950!important}
+html body .tabs-stage > div.tab{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important}
+html body .tabs-out > p.sub{font-family:"Inter Tight", "Helvetica Neue", Arial, sans-serif!important;line-height:1.400!important}
+html body .stick > p.tabs-count{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;text-transform:uppercase!important;letter-spacing:0.180em!important;line-height:1.000!important}
+html body .hs-main > p.side-tag{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;text-transform:uppercase!important;letter-spacing:0.240em!important;line-height:1.000!important}
+html body .side-tag > span.side-letter{font-family:"Inter Tight", "Helvetica Neue", Arial, sans-serif!important;text-transform:uppercase!important}
+html body .hs-main > h2.hs-title{font-family:"Inter Tight", "Helvetica Neue", Arial, sans-serif!important;letter-spacing:-0.050em!important;line-height:0.950!important}
+html body .hs-title > em{letter-spacing:-0.030em!important}
+html body .hcard > a.hbtn{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;line-height:normal!important}
+html body p.hs-note{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;text-transform:uppercase!important;font-size:12px!important;letter-spacing:0.160em!important}
+html body .hcard > p.co{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;text-transform:uppercase!important;font-size:11.5px!important;letter-spacing:0.140em!important}
+html body .hcard > p.m{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;line-height:1.500!important}
+html body .hcard > p.mm{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;line-height:1.500!important}
+html body .mm > span{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;line-height:1.500!important}
+html body .ft > span{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;line-height:1.500!important}
+html body .hcard > p.eyb{font-weight:600!important;text-transform:uppercase!important;font-size:11.5px!important;letter-spacing:0.200em!important;line-height:1.000!important}
+html body .hcard > p{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;line-height:1.500!important}
+html body .mity > span.mity-l{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;text-transform:uppercase!important;letter-spacing:0.160em!important}
+html body .pf-row1 > p.eyb{font-weight:600!important;text-transform:uppercase!important;font-size:11.5px!important;letter-spacing:0.200em!important;line-height:1.000!important}
+html body .pf-row1 > span.pfbadge{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;line-height:1.500!important}
+html body p.h{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;line-height:1.500!important}
+html body .chips > span{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;line-height:1.500!important}
+html body .chips > span.more{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;line-height:1.500!important}
+html body .pf-list > li{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;line-height:normal!important}
+html body .hs-main > p.kicker{font-family:"Inter Tight", "Helvetica Neue", Arial, sans-serif!important;line-height:1.000!important}
+html body .story > p{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;line-height:1.600!important}
+html body .hs-main > p.sign{font-family:Newsreader, Georgia, serif!important;line-height:normal!important}
+html body .cnt > span{font-family:"Inter Tight", "Helvetica Neue", Arial, sans-serif!important;line-height:0.900!important}
+html body .trust > p.cnt-l{font-family:Newsreader, Georgia, serif!important;line-height:1.200!important}
+html body .trust > p.cnt-s{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;line-height:1.500!important}
+html body .promises > li{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important}
+html body .s-close > h2.mega{font-family:"Inter Tight", "Helvetica Neue", Arial, sans-serif!important;letter-spacing:-0.055em!important;line-height:0.920!important}
+html body .tc > small{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;text-transform:uppercase!important;font-size:11px!important;letter-spacing:0.180em!important;line-height:1.000!important}
+html body .tc > span{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important}
+html body .topbar > p.crumbs{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:13.5px!important;line-height:1.500!important}
+html body .topbar > span.avatar{font-family:"Inter Tight", "Helvetica Neue", Arial, sans-serif!important}
+html body p.lead{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;line-height:1.500!important}
+html body .src-row > p.eyb{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;text-transform:uppercase!important;font-size:11.5px!important;letter-spacing:0.160em!important;line-height:1.200!important}
+html body .src-row > label{font-weight:400!important;font-size:14px!important;line-height:1.500!important}
+html body .card > p.src-note{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:14px!important;line-height:1.500!important}
+html body span.t{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:14px!important;line-height:1.500!important}
+html body span.status{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:12px!important}
+html body .add > span.t{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:14px!important;line-height:1.500!important}
+html body .doc-bar > p.file{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:13.5px!important;line-height:1.500!important}
+html body .file > b{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:13.5px!important;line-height:1.500!important}
+html body .file > span{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:13.5px!important;line-height:1.500!important}
+html body .doc-bar > span.status{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:12px!important}
+html body .card > h2.cv-name{font-family:"Inter Tight", "Helvetica Neue", Arial, sans-serif!important;font-weight:700!important;font-size:30px!important;letter-spacing:-0.035em!important;line-height:1.050!important}
+html body .card > p.cv-role{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:16px!important;line-height:1.500!important}
+html body .cv-sec > h3{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;text-transform:uppercase!important;font-size:11.5px!important;letter-spacing:0.160em!important;line-height:1.000!important}
+html body .cv-sec > p.target{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:16px!important;line-height:1.500!important}
+html body .cv-job > p.h{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-weight:600!important;font-size:16px!important;line-height:1.500!important}
+html body .h > span{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;line-height:1.500!important}
+html body li.target{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:16px!important;line-height:1.500!important}
+html body .skills > span{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;line-height:1.500!important}
+html body .cv-sec > p{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:16px!important;line-height:1.500!important}
+html body .rail-head > h2{font-family:"Inter Tight", "Helvetica Neue", Arial, sans-serif!important;letter-spacing:-0.025em!important;line-height:1.100!important}
+html body .rail-head > span{font-weight:400!important;letter-spacing:normal!important;line-height:1.500!important}
+html body .where > p.eyb{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;text-transform:uppercase!important;font-size:11.5px!important;letter-spacing:0.160em!important;line-height:1.200!important}
+html body .diff > del{line-height:1.500!important}
+html body .card > span.src{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:12.5px!important;line-height:1.500!important}
+html body .card > p.why{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:13.5px!important;line-height:1.500!important}
+html body .card > p.flag{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:13px!important;line-height:1.500!important}
+html body .flag > b{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:13px!important;line-height:1.500!important}
+html body .eyb > span.from{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;text-transform:uppercase!important;font-size:11px!important;letter-spacing:0.080em!important;line-height:1.200!important}
+html body .card > p.note{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:12.5px!important;line-height:1.500!important}
+html body .card > p.eyb{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;text-transform:uppercase!important;font-size:11.5px!important;letter-spacing:0.160em!important;line-height:1.200!important}
+html body .drop > p.eyb{font-weight:600!important;text-transform:uppercase!important;font-size:11.5px!important;letter-spacing:0.160em!important;line-height:1.200!important}
+html body .drop > h2{font-family:"Inter Tight", "Helvetica Neue", Arial, sans-serif!important;letter-spacing:-0.030em!important;line-height:1.100!important}
+html body .drop > p{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;line-height:1.500!important}
+html body span.ic{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:12px!important}
+html body .no > span.ic{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:12px!important}
+html body .no > span{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:14.5px!important;line-height:1.500!important}
+html body .rail > p.note{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:12.5px!important;line-height:1.500!important}
+html body span.s{font-family:Newsreader, Georgia, serif!important;font-size:17px!important;line-height:1.650!important}
+html body span.s.gen{font-family:Newsreader, Georgia, serif!important;font-size:17px!important;line-height:1.650!important}
+html body .legend > span{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:12.5px!important;line-height:1.500!important}
+html body .ask > label.flabel{font-weight:600!important;text-transform:uppercase!important;font-size:11px!important;letter-spacing:0.140em!important;line-height:1.000!important}
+html body span.req{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:11px!important;line-height:1.000!important}
+html body .fld > span.flabel{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;text-transform:uppercase!important;font-size:11px!important;letter-spacing:0.140em!important}
+html body .fsrc > span.flabel{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;text-transform:uppercase!important;font-size:11px!important;letter-spacing:0.140em!important}
+html body .fsrc > span.lnk{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;line-height:1.500!important}
+html body .lnk > span.status{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:12px!important}
+html body .card > p.urlchip{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:12.5px!important;line-height:1.500!important}
+html body .urlchip > code{font-family:monospace!important;font-size:12.5px!important;line-height:1.500!important}
+html body .fhead > b{font-family:"Inter Tight", "Helvetica Neue", Arial, sans-serif!important;font-weight:700!important}
+html body .fhead > span{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:13.5px!important;line-height:1.500!important}
+html body p.meta{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:13.5px!important;line-height:1.500!important}
+html body .jtop > span.mpct.hi{font-family:"Inter Tight", "Helvetica Neue", Arial, sans-serif!important}
+html body .job > p.excerpt{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;line-height:1.500!important}
+html body .job > p.reason{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-weight:400!important;font-size:14px!important;line-height:1.500!important}
+html body .reason > b{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:14px!important;line-height:1.500!important}
+html body .jfoot > span.visa.ok{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:12.5px!important}
+html body .jfoot > span.tagp{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:12.5px!important;line-height:1.500!important}
+html body .jfoot > span.jdate{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:12.5px!important;line-height:1.500!important}
+html body .jfoot > span.srcb{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:12.5px!important;line-height:1.500!important}
+html body .jfoot > span.visa.no{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:12.5px!important}
+html body .jtop > span.mpct.mid{font-family:"Inter Tight", "Helvetica Neue", Arial, sans-serif!important}
+html body .jfoot > span.visa{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:12.5px!important}
+html body .jfoot > span.status{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:12px!important}
+html body .jtop > p.eyb{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;text-transform:uppercase!important;font-size:11.5px!important;letter-spacing:0.160em!important;line-height:1.200!important}
+html body .card > p.meta{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:14px!important;line-height:1.500!important}
+html body .card > p.src-line{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;line-height:1.500!important}
+html body .card > p.desc{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:14.5px!important;line-height:1.500!important}
+html body .card > h3{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;text-transform:uppercase!important;font-size:11.5px!important;letter-spacing:0.160em!important;line-height:1.000!important}
+html body .card > p.how{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:13px!important;line-height:1.500!important}
+html body .reasons > li{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:14.5px!important;line-height:1.500!important}
+html body .visa-box > span.visa.ok{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:12.5px!important}
+html body .visa-box > p{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:14.5px!important;line-height:1.500!important}
+html body .visa-box > p.how{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:13px!important;line-height:1.500!important}
+html body .gaps > li{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:13.5px!important;line-height:1.500!important}
+html body .card > p.ats{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:13.5px!important;line-height:1.500!important}
+html body .ats > span.status{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:12px!important}
+html body .card > h2.ivh{font-family:"Inter Tight", "Helvetica Neue", Arial, sans-serif!important;font-weight:700!important;letter-spacing:-0.035em!important;line-height:1.100!important}
+html body .card > p.ivsub{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:16px!important;line-height:1.500!important}
+html body .ivfield > span.flabel{font-weight:600!important;text-transform:uppercase!important;font-size:11px!important;letter-spacing:0.140em!important;line-height:1.000!important}
+html body .ivfield > label.flabel{font-weight:600!important;text-transform:uppercase!important;font-size:11px!important;letter-spacing:0.140em!important;line-height:1.000!important}
+html body .flabel > span.req{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:11px!important;line-height:1.000!important}
+html body .ivfield > p.note{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:12.5px!important;line-height:1.500!important}
+html body .recent > p.flabel{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-weight:600!important;text-transform:uppercase!important;font-size:11px!important;letter-spacing:0.140em!important;line-height:1.000!important}
+html body .rcard > p.rh{text-transform:uppercase!important;font-size:11.5px!important;letter-spacing:0.160em!important}
+html body .rcard > p{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;line-height:1.500!important}
+html body .xl > li{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:14.5px!important;line-height:1.500!important}
+html body .cl > li{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:14.5px!important;line-height:1.500!important}
+html body .card > h3.ivh3{font-family:"Inter Tight", "Helvetica Neue", Arial, sans-serif!important;font-weight:700!important;font-size:18px!important;letter-spacing:-0.020em!important;line-height:1.200!important}
+html body .msh > span{font-family:"Inter Tight", "Helvetica Neue", Arial, sans-serif!important}
+html body .mscore > p.note{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:12.5px!important;line-height:1.500!important}
+html body .wl > li{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:14.5px!important;line-height:1.500!important}
+html body .qcard > span.coach-av{font-family:"Inter Tight", "Helvetica Neue", Arial, sans-serif!important}
+html body .amodes > h3.ivh3{font-family:"Inter Tight", "Helvetica Neue", Arial, sans-serif!important;font-weight:700!important;font-size:18px!important;letter-spacing:-0.020em!important;line-height:1.200!important}
+html body .voicebox > p{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:14.5px!important;line-height:1.500!important}
+html body .card > label.sr-only{font-weight:400!important;font-size:16px!important;line-height:1.500!important}
+html body .card > p.iv-err{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:14px!important;line-height:1.500!important}
+html body .trackpick > p.flabel{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;text-transform:uppercase!important;font-size:11px!important;letter-spacing:0.140em!important;line-height:1.000!important}
+html body .offer-ctx > span.cover-mini{font-family:"Inter Tight", "Helvetica Neue", Arial, sans-serif!important}
+html body .offer-ctx > span.status{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:12px!important}
+html body .card > h2.sec-h{font-family:"Inter Tight", "Helvetica Neue", Arial, sans-serif!important;font-weight:700!important;letter-spacing:-0.030em!important;line-height:1.100!important}
+html body .fld > label.flabel{font-weight:600!important;text-transform:uppercase!important;font-size:11px!important;letter-spacing:0.140em!important;line-height:1.000!important}
+html body .card > h3.sub-h{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;text-transform:uppercase!important;font-size:11.5px!important;letter-spacing:0.160em!important;line-height:1.000!important}
+html body .rmark > b{font-size:11.5px!important}
+html body .rscale > span{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:12px!important;line-height:1.500!important}
+html body .card > p.range-note{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;line-height:1.500!important}
+html body .range-note > b{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;line-height:1.500!important}
+html body .ask-row > label.sr-only{font-weight:400!important;font-size:16px!important;line-height:1.500!important}
+html body .lev > li{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:14px!important;line-height:1.500!important}
+html body .room-top > h1{font-family:"Inter Tight", "Helvetica Neue", Arial, sans-serif!important;letter-spacing:-0.030em!important;line-height:1.000!important}
+html body .poster > p.eyb{text-transform:uppercase!important;letter-spacing:0.140em!important}
+html body .poster > strong{line-height:0.900!important}
+html body .shelf > p.shelf-label{text-transform:uppercase!important;letter-spacing:0.140em!important}
+html body span.sr-only{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;text-transform:uppercase!important;font-size:11px!important;letter-spacing:0.140em!important}
+html body .next > span.eyb{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-weight:600!important;text-transform:uppercase!important;font-size:11.5px!important;letter-spacing:0.160em!important}
+html body .acts > p.note{font-family:Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif!important;font-size:12.5px!important}
+html body .eyb > span.soon{text-transform:uppercase!important;font-size:10.5px!important;letter-spacing:0.120em!important}
+html body .authbar > span{text-transform:uppercase!important;font-size:10.5px!important;letter-spacing:0.100em!important}
+html body .proto > span{text-transform:uppercase!important;font-size:10.5px!important;letter-spacing:0.100em!important}
