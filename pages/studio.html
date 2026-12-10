@@ -623,12 +623,12 @@ body.visitor .toast{bottom:76px}
 #pf .sec{padding-top:72px!important;padding-bottom:72px!important}
 #pf .sec .aside{font:500 14px Inter,sans-serif!important;opacity:.7}
 #pf .pf-nav{background:var(--pbg,#F7EEDC)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom:1px solid rgba(45,26,48,.08)}
-#pf .sleeve{justify-content:space-between!important;background:#241526!important;outline:0!important;box-shadow:none!important}
-#pf .sleeve::before{background:repeating-radial-gradient(circle at 115% 115%,transparent 0 22px,rgba(206,182,214,.18) 22px 23px)!important}
-#pf .sleeve h3{color:#F7EEDC!important;font:800 clamp(24px,4.6cqi,52px)/.92 "Inter Tight",Inter,sans-serif!important;letter-spacing:-.04em!important;margin:6px 0!important}
-#pf .sleeve h3 em{font:italic 400 .5em/1.1 Newsreader,Georgia,serif!important;letter-spacing:0!important;margin-top:10px!important;color:rgba(247,238,220,.85)!important}
-#pf .sleeve .s-top{font-size:12px!important;letter-spacing:.16em!important}
-#pf .sleeve .s-bot{gap:4px!important}
+#pf .sleeve{justify-content:space-between!important;--ct:#F7EEDC;background:color-mix(in srgb,var(--bg) 32%,#141a1f)!important;background:oklch(from var(--bg) .3 calc(c * 1.1) h)!important;transition:none!important;color:var(--ct)!important;outline:0!important;box-shadow:none!important}
+#pf .sleeve::before{background:repeating-radial-gradient(circle at 115% 115%,transparent 0 22px,color-mix(in srgb,var(--ct) 16%,transparent) 22px 23px)!important}
+#pf .sleeve h3{color:var(--ct)!important;font:400 clamp(24px,4.6cqi,52px)/.98 Newsreader,Georgia,serif!important;letter-spacing:-.02em!important;margin:6px 0!important}
+#pf .sleeve h3 em{font:italic 400 .52em/1.15 Newsreader,Georgia,serif!important;letter-spacing:0!important;margin-top:12px!important;color:color-mix(in srgb,var(--ct) 85%,transparent)!important}
+#pf .sleeve .s-top{font:600 12px Inter,sans-serif!important;letter-spacing:.16em!important;opacity:1!important;color:color-mix(in srgb,var(--ct) 78%,transparent)!important}
+#pf .sleeve .s-bot{gap:6px!important}#pf .sleeve .s-bot span{font:500 12px Inter,sans-serif!important;padding:5px 11px!important;background:color-mix(in srgb,var(--acc) 38%,#F7EEDC)!important;color:#1a1a1a!important}#pf .sleeve .s-bot span:nth-child(2n){background:color-mix(in srgb,var(--acc2) 38%,#F7EEDC)!important}
 #pf .deck .sleeve{padding:5.5%!important}
 #pf .pf-hero h1{line-height:.98!important;letter-spacing:-.04em!important}
 #pf .pf-hero p{max-width:52ch}

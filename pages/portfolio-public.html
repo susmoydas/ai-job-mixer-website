@@ -461,6 +461,15 @@ body{background:var(--pf-bg,#F7EEDC);min-height:100vh;font:400 15px/1.5 var(--f-
 .ph .hgi-stroke{position:absolute;top:10px;right:10px;font-size:18px;color:#fff;opacity:.88}
 .reel .play .hgi-stroke{font-size:20px;color:#111;margin-left:2px}
 
+
+/* sleeve like studio */
+#pf .sleeve{justify-content:space-between!important;--ct:#F7EEDC;background:color-mix(in srgb,var(--bg) 32%,#141a1f)!important;background:oklch(from var(--bg) .3 calc(c * 1.1) h)!important;transition:none!important;color:var(--ct)!important;outline:0!important;box-shadow:none!important}
+#pf .sleeve::before{background:repeating-radial-gradient(circle at 115% 115%,transparent 0 22px,color-mix(in srgb,var(--ct) 16%,transparent) 22px 23px)!important}
+#pf .sleeve h3{color:var(--ct)!important;font:400 clamp(24px,4.6cqi,52px)/.98 Newsreader,Georgia,serif!important;letter-spacing:-.02em!important;margin:6px 0!important}
+#pf .sleeve h3 em{font:italic 400 .52em/1.15 Newsreader,Georgia,serif!important;letter-spacing:0!important;margin-top:12px!important;color:color-mix(in srgb,var(--ct) 85%,transparent)!important}
+#pf .sleeve .s-top{font:600 12px Inter,sans-serif!important;letter-spacing:.16em!important;opacity:1!important;color:color-mix(in srgb,var(--ct) 78%,transparent)!important}
+#pf .sleeve .s-bot{gap:6px!important}#pf .sleeve .s-bot span{font:500 12px Inter,sans-serif!important;padding:5px 11px!important;background:color-mix(in srgb,var(--acc) 38%,#F7EEDC)!important;color:#1a1a1a!important}#pf .sleeve .s-bot span:nth-child(2n){background:color-mix(in srgb,var(--acc2) 38%,#F7EEDC)!important}
+#pf .deck .sleeve{padding:5.5%!important}
 </style>
 </head><body data-keep-gradient>
 <div class="pf" id="pf" data-side="A"></div>
