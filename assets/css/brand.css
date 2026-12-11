@@ -942,7 +942,7 @@ html body .pill .count{color:inherit!important;-webkit-text-fill-color:currentCo
 html body .pf-banner .ui-eyebrow{color:#CEB6D6!important}
 
 /* icons: heavier stroke (Hugeicons font + inline stroke SVGs) */
-html body [class*="hgi-stroke"],html body [class*="hgi-stroke"]::before{-webkit-text-stroke:.9px currentColor!important}
+html body [class*="hgi-stroke"],html body [class*="hgi-stroke"]::before{-webkit-text-stroke:.6px currentColor!important}
 html body :is(nav,aside,header,.ws-side,.side) svg [stroke]:not([stroke="none"]){stroke-width:2!important}
 /* big display headings: tighter letters and words (hero untouched) */
 html body h2:not(#pf *):not(.pf *){letter-spacing:-0.045em!important;word-spacing:0!important}
