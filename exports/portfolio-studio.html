@@ -987,6 +987,24 @@ body:has(.ovl) .vback{display:none!important}
 #pf .card-mini{box-shadow:none!important}
 /* contact card centred on phones */
 @container pf (max-width:760px){#pf .encore .wrap{justify-items:center}#pf .encore .wrap>div:first-child{justify-self:stretch}#pf .card-mini{justify-self:center;margin-inline:auto;width:min(100%,360px)}}
+
+/* Beyond the CV v3: warmer surfaces, each fact its own tinted panel, strong conversation button */
+#pf .bcv-facts{border:0!important;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr)}
+#pf .bcv-f{padding:22px!important;border:1px solid var(--line2)!important;border-radius:20px;background:color-mix(in srgb,var(--ink) 3%,var(--bg))}
+#pf .bcv-f:nth-child(1){background:color-mix(in srgb,var(--acc) 22%,var(--bg))}
+#pf .bcv-f:nth-child(2){background:color-mix(in srgb,#9BBEB6 22%,var(--bg))}
+#pf .bcv-f:nth-child(3){background:var(--ink);color:var(--bg);border-color:transparent!important}
+#pf .bcv-f:nth-child(3) .bcv-l{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+#pf .bcv-f:nth-child(3) .bcv-ask span{border-color:color-mix(in srgb,var(--bg) 25%,transparent);color:var(--bg)}
+#pf .bcv-l{color:color-mix(in srgb,var(--ink) 70%,transparent)}
+#pf .bcv-f p{color:color-mix(in srgb,var(--ink) 75%,transparent)}
+#pf .bcv-go{display:inline-flex;align-self:flex-start;align-items:center;gap:10px;min-height:46px;margin-top:auto;padding:0 8px 0 18px;border-radius:999px;background:var(--bg);color:var(--ink)!important;font:700 14.5px var(--fb)!important;text-decoration:none!important;transition:transform .15s,background-color .2s}
+#pf .bcv-go .hgi-stroke{font-size:18px}
+#pf .bcv-go .ar{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#E1E58A;color:#2D1A30;transition:transform .2s cubic-bezier(.3,.7,.4,1.5)}
+#pf .bcv-go:hover .ar{transform:translateX(3px)}
+#pf .bcv-go:active{transform:scale(.97)}
+#pf .bcv-f:nth-child(3){gap:16px}
+@container pf (max-width:760px){#pf .bcv-facts{grid-template-columns:1fr}#pf .bcv-f{padding:20px!important}#pf .bcv-f+.bcv-f{border-top:1px solid var(--line2)!important}#pf .bcv-go{align-self:stretch;justify-content:space-between}}
 </style>
 
 </head><body><header class="st-top">
@@ -1292,7 +1310,7 @@ function renderSec(s) {
         <div class="bcv-facts">
           <div class="bcv-f"><span class="bcv-l">Now playing</span><div class="bcv-song"><span class="bcv-disc"><img src="../assets/images/logo-mark.svg" alt=""></span><b>${esc(D.song)}</b></div></div>
           <div class="bcv-f"><span class="bcv-l">Off the clock</span><b class="bcv-big">${esc(D.off[0] || 'Add a hobby')}</b>${D.off.length > 1 ? `<p>${D.off.slice(1).map(esc).join(' · ')}</p>` : ''}</div>
-          <div class="bcv-f"><span class="bcv-l">Ask me about</span><div class="bcv-ask">${ask.map(x => `<span>${esc(x)}</span>`).join('')}</div><a class="bcv-go" href="#contact" data-act="jump" data-to="contact">Start a conversation →</a></div>
+          <div class="bcv-f"><span class="bcv-l">Ask me about</span><div class="bcv-ask">${ask.map(x => `<span>${esc(x)}</span>`).join('')}</div><a class="bcv-go" href="#contact" data-act="jump" data-to="contact"><span class="hgi-stroke hgi-message-01" aria-hidden="true"></span>Start a conversation<span class="ar" aria-hidden="true">→</span></a></div>
         </div></div></section>`; }
     case 'photos': return `<section class="sec" ${id}>${secHead(s, `${D.photos.length} photos`)}<div class="wall">${D.photos.map((p, i) => `<button class="pol" type="button" data-act="photo" data-i="${i}" style="--r:${[-2.5, 1.5, -1, 2.2, -1.8, 1, -.5, 2][i % 8]}deg"><span class="img" style="display:block;aspect-ratio:${[1.33, .8, 1.2, 1, .75, 1.4][i % 6]};background:${ART[p[1]]}"><span class="ph">${CAM}</span></span><span class="cap">${esc(p[0])}</span></button>`).join('')}</div></section>`;
     case 'videos': return `<section class="sec" ${id}>${secHead(s, 'Swipe')}<div class="reels">${D.videos.map((v, i) => `<button class="reel" type="button" data-act="video" data-i="${i}" style="background:${ART[(i * 3 + 1) % 8]}"><span class="plat">${v[0]}</span><span class="play">${PLAY}</span><span class="rt">${esc(v[2])}</span></button>`).join('')}</div></section>`;
