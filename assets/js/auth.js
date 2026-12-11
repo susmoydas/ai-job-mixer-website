@@ -49,7 +49,7 @@
         else if(boxed&&r.height>80&&rad>0&&rad!==16)e.style.setProperty('border-radius','16px','important');
       }
       var ls=parseFloat(cs.letterSpacing),fs=parseFloat(cs.fontSize);
-      if(ls>0&&fs&&ls/fs>.06)e.style.setProperty('letter-spacing','.01em','important');
+      if(ls>0&&fs&&ls/fs>.06&&!e.closest('svg'))e.style.setProperty('letter-spacing','.01em','important');
     });
   }
   var t;function later(){clearTimeout(t);t=setTimeout(function(){clean(document)},120)}
