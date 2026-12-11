@@ -929,3 +929,11 @@ html body .q-dots,html body [class*="q-dot"]{align-items:center!important}
 
 /* heading tracking: match the hero's looser feel (hero h1 untouched) */
 html body h2:not(#pf *):not(.pf *){letter-spacing:-0.03em!important}
+
+/* table headers + field labels: bolder, darker, +2px */
+html body th:not(#pf *){font-size:16px!important;font-weight:700!important;color:#4A3350!important}
+html body :is(.flabel,.fld label,.hsearch label):not(#pf *):not(#_a#_b){font-size:13px!important;font-weight:700!important;color:#4A3350!important}
+html body label:not(#pf *):not(:has(input[type=checkbox],input[type=radio])){font-weight:600!important;color:#2D1A30}
+html body .on-dark :is(label,.flabel,th){color:rgba(247,238,220,.85)!important}
+html body .ws .page :is(label,.lbl,.ivfield>span):not(:has(input[type=checkbox],input[type=radio])){font-size:15.5px!important;font-weight:600!important;color:#2D1A30!important}
+html body .plabel{font-size:14.5px!important;font-weight:600!important;color:#2D1A30!important}
