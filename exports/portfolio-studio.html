@@ -2700,6 +2700,20 @@ html body .q-result .q-acts{margin-top:6px!important}
 html body .q-nav{margin-top:28px!important;padding-top:24px!important;align-items:center}
 html body .q-dots,html body [class*="q-dot"]{align-items:center!important}
 @media (max-width:560px){html body .q-result{padding:20px!important}}
+
+/* heading tracking: match the hero's looser feel (hero h1 untouched) */
+html body h2:not(#pf *):not(.pf *){letter-spacing:-0.03em!important}
+
+/* table headers + field labels: bolder, darker, +2px */
+html body th:not(#pf *){font-size:16px!important;font-weight:700!important;color:#4A3350!important}
+html body :is(.flabel,.fld label,.hsearch label):not(#pf *):not(#_a#_b){font-size:12px!important;font-weight:700!important;color:#4A3350!important}
+html body label:not(#pf *):not(:has(input[type=checkbox],input[type=radio])){font-weight:600!important}
+html body .on-dark :is(label,.flabel,th){color:rgba(247,238,220,.85)!important}
+html body .ws .page :is(label,.lbl,.ivfield>span):not(:has(input[type=checkbox],input[type=radio])){font-size:16px!important;font-weight:600!important;color:#2D1A30!important}
+html body .plabel{font-size:16px!important;font-weight:600!important;color:#2D1A30!important}
+/* contrast fixes from the site scan */
+html body .pill .count{color:inherit!important;-webkit-text-fill-color:currentColor!important}
+html body .pf-banner .ui-eyebrow{color:#CEB6D6!important}
 </style>
 <style>/* AI Job Mixer UI components. Flat, editorial, human. Use with tokens.css.
    Rules: no shadows, no glass/blur, no decorative gradients, no all-caps, no emoji, one accent per view. */
