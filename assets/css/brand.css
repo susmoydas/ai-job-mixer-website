@@ -926,3 +926,6 @@ html body .q-result .q-acts{margin-top:6px!important}
 html body .q-nav{margin-top:28px!important;padding-top:24px!important;align-items:center}
 html body .q-dots,html body [class*="q-dot"]{align-items:center!important}
 @media (max-width:560px){html body .q-result{padding:20px!important}}
+
+/* heading tracking: match the hero's looser feel (hero h1 untouched) */
+html body h2:not(#pf *):not(.pf *){letter-spacing:-0.03em!important}
