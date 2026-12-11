@@ -913,6 +913,57 @@ body.visitor .st{display:block!important}
 #pf .sides>div{animation:pfIn .45s cubic-bezier(.3,.7,.3,1) both}
 @keyframes pfIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#pf .sides>div{animation:none}#pf .album:hover,#pf .reel:hover{transform:none}}
+
+/* Beyond the CV v2: editorial liner notes — pull quote + three facts, hairlines, no boxes */
+#pf .bcv{display:grid;gap:clamp(28px,4cqi,48px)}
+#pf .bcv-l{display:block;font:600 12px var(--fb);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#pf .bcv-q{margin:0;padding-left:clamp(18px,2.4cqi,28px);border-left:3px solid var(--acc)}
+#pf .bcv-q blockquote{margin:12px 0 0;font:italic 400 clamp(26px,3.6cqi,44px)/1.18 var(--fq);letter-spacing:-.01em;color:var(--ink);max-width:28ch;text-wrap:balance}
+#pf .bcv-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+#pf .bcv-f{display:flex;flex-direction:column;gap:12px;padding:24px clamp(16px,2.4cqi,28px)}
+#pf .bcv-f+.bcv-f{border-left:1px solid var(--line2)}
+#pf .bcv-f:first-child{padding-left:0}#pf .bcv-f:last-child{padding-right:0}
+#pf .bcv-song{display:flex;align-items:center;gap:14px}
+#pf .bcv-disc{width:52px;height:52px;flex:none;border-radius:50%;background:var(--ink);display:grid;place-items:center;padding:5px}
+#pf .bcv-disc img{width:100%;height:100%;display:block}
+#pf.playing .bcv-disc img{animation:spin 4s linear infinite}
+#pf .bcv-song b{font:700 17px/1.35 var(--fh);color:var(--ink)}
+#pf .bcv-big{font:800 clamp(24px,2.8cqi,32px)/1.05 var(--fh);letter-spacing:-.03em;color:var(--ink)}
+#pf .bcv-f p{margin:0;font-size:15px;line-height:1.55;color:var(--muted)}
+#pf .bcv-ask{display:flex;flex-wrap:wrap;gap:6px}
+#pf .bcv-ask span{padding:6px 12px;border-radius:999px;border:1px solid var(--line2);font:600 13px var(--fb);color:var(--ink)}
+#pf .bcv-go{margin-top:auto;font:600 14px var(--fb);color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--acc)}
+#pf .bcv-go:hover{text-decoration-color:currentColor}
+@container pf (max-width:760px){#pf .bcv-facts{grid-template-columns:1fr}#pf .bcv-f{padding:20px 0!important}#pf .bcv-f+.bcv-f{border-left:0;border-top:1px solid var(--line2)}}
+/* footer v2 */
+#pf .pf-foot{display:block!important;padding:clamp(36px,5cqi,56px) 0 28px!important;background:var(--ink);color:color-mix(in srgb,var(--bg) 72%,transparent);font-size:14px;border-top:1px solid color-mix(in srgb,var(--bg) 12%,transparent)}
+#pf .pff-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding-bottom:24px;border-bottom:1px solid color-mix(in srgb,var(--bg) 14%,transparent)}
+#pf .pff-id{display:flex;align-items:center;gap:12px}
+#pf .pff-id img{width:40px;height:40px;flex:none}
+#pf .pff-id b{display:block;font:700 17px var(--fh);color:var(--bg)}
+#pf .pff-id small{font-size:13.5px}
+#pf .pff-links{display:flex;flex-wrap:wrap;gap:6px}
+#pf .pff-links a,#pf .pff-links button{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--bg) 22%,transparent);background:none;font:600 13.5px var(--fb);color:var(--bg);text-decoration:none}
+#pf .pff-links a:hover,#pf .pff-links button:hover{background:color-mix(in srgb,var(--bg) 10%,transparent)}
+#pf .pff-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:20px;font-size:13px}
+#pf .pff-bot a{color:var(--bg);font-weight:600}
+body.visitor #pf .pf-foot{padding-bottom:96px!important}
+
+/* digital card v2: QR on the front, clear wallet buttons, inline status */
+body:has(.ovl) .vback{display:none!important}
+.wface .wfoot{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-top:16px}
+.wface .wfoot .ls{margin-top:0;min-width:0;overflow-wrap:anywhere}
+.wface .qf{flex:none;width:92px;height:92px;padding:7px;border-radius:14px;background:#fff}
+.wface .qf svg{display:block;width:100%;height:100%}
+.wface .qq{border-radius:20px!important}
+.wact .wbtn{background:#000!important;color:#fff!important;border:1px solid rgba(247,238,220,.35)!important}
+.wact .wbtn.g{background:#FFFAF0!important;color:#2D1A30!important;border:1px solid rgba(45,26,48,.2)!important}
+.wact .wbtn.full{background:#F7EEDC!important;color:#2D1A30!important;border:0!important}
+.wnote{margin-top:12px;padding:12px 14px;border-radius:14px;background:#FFFAF0;color:#2D1A30;font:400 13.5px/1.5 var(--f-ui)}
+.wnote b{display:block;margin-bottom:2px;font-weight:600}
+.wnote button{border:0;background:none;padding:0;font:600 13.5px var(--f-ui);color:#2D1A30;text-decoration:underline;cursor:pointer}
+.wallet{width:min(92vw,360px)!important}.wcard{width:min(100%,calc((100dvh - 290px) * .63));margin:0 auto}
+.ovl:has(.wallet){overflow-y:auto;align-items:start;padding-top:56px}
 </style>
 
 </head><body><header class="st-top">
@@ -1213,11 +1264,13 @@ function renderSec(s) {
     case 'education': return `<section class="sec" ${id}>${secHead(s)}<ul class="press">${D.education.map(e => `<li><span class="y">${e.y}</span><div><b>${esc(e.deg)}</b><small>${esc(e.sch)}</small><p>${esc(e.d)}</p></div></li>`).join('')}</ul></section>`;
     case 'leadership': return `<section class="sec" ${id}>${secHead(s)}<div class="feats">${D.leadership.map(e => `<div class="feat"><span class="ft">feat. ${esc(e.org)}</span><b>${esc(e.t)}</b><p>${esc(e.d)}</p></div>`).join('')}</div></section>`;
     case 'about': { const ps = D.about.split(/\n\n+/); return `<section class="sec" ${id}>${secHead(s)}<div class="liner"><blockquote>${esc(D.q)}</blockquote><div class="body">${ps.map(p => `<p>${esc(p)}</p>`).join('')}<p class="sig">— ${esc(D.sig)}</p></div></div></section>`; }
-    case 'personal': return `<section class="sec" ${id}>${secHead(s)}<div class="otr">
-        <div class="tile big"><span class="tt">The question I keep asking</span><p class="q">${esc(D.q)}</p></div>
-        <div class="tile acc"><span class="tt">Now playing</span><div class="nowsong"><span class="mini-disc"><img src="../assets/images/logo-mark.svg" alt=""></span><b>${esc(D.song)}</b></div></div>
-        <div class="tile"><span class="tt">Off the clock</span><h3>${esc(D.off[0] || 'Add a hobby')}</h3><div class="chips">${D.off.slice(1).map(x => `<span>${esc(x)}</span>`).join('')}</div>${/paint/i.test(D.off[0] || '') ? '<span class="painting" aria-hidden="true"></span>' : ''}</div>
-        <div class="tile wide"><span class="tt">Ask me about</span><div class="chips">${D.ask.map(x => `<span>${esc(x)}</span>`).join('')}</div></div></div></section>`;
+    case 'personal': { const ask = D.ask.length ? D.ask : []; return `<section class="sec" ${id}>${secHead(s)}<div class="bcv">
+        <figure class="bcv-q"><span class="bcv-l">The question I keep asking</span><blockquote>${esc(D.q)}</blockquote></figure>
+        <div class="bcv-facts">
+          <div class="bcv-f"><span class="bcv-l">Now playing</span><div class="bcv-song"><span class="bcv-disc"><img src="../assets/images/logo-mark.svg" alt=""></span><b>${esc(D.song)}</b></div></div>
+          <div class="bcv-f"><span class="bcv-l">Off the clock</span><b class="bcv-big">${esc(D.off[0] || 'Add a hobby')}</b>${D.off.length > 1 ? `<p>${D.off.slice(1).map(esc).join(' · ')}</p>` : ''}</div>
+          <div class="bcv-f"><span class="bcv-l">Ask me about</span><div class="bcv-ask">${ask.map(x => `<span>${esc(x)}</span>`).join('')}</div><a class="bcv-go" href="#contact" data-act="jump" data-to="contact">Start a conversation →</a></div>
+        </div></div></section>`; }
     case 'photos': return `<section class="sec" ${id}>${secHead(s, `${D.photos.length} photos`)}<div class="wall">${D.photos.map((p, i) => `<button class="pol" type="button" data-act="photo" data-i="${i}" style="--r:${[-2.5, 1.5, -1, 2.2, -1.8, 1, -.5, 2][i % 8]}deg"><span class="img" style="display:block;aspect-ratio:${[1.33, .8, 1.2, 1, .75, 1.4][i % 6]};background:${ART[p[1]]}"><span class="ph">${CAM}</span></span><span class="cap">${esc(p[0])}</span></button>`).join('')}</div></section>`;
     case 'videos': return `<section class="sec" ${id}>${secHead(s, 'Swipe')}<div class="reels">${D.videos.map((v, i) => `<button class="reel" type="button" data-act="video" data-i="${i}" style="background:${ART[(i * 3 + 1) % 8]}"><span class="plat">${v[0]}</span><span class="play">${PLAY}</span><span class="rt">${esc(v[2])}</span></button>`).join('')}</div></section>`;
     default: return '';
@@ -1256,7 +1309,11 @@ function renderPF() {
       <div class="ui-share ui-share--inherit shareto"><p class="ui-share__title">Share this record</p>${['LinkedIn', 'WhatsApp', 'X', 'Facebook'].map(x => `<button class="ui-share__btn" type="button" data-act="share" data-to="${x}"><span class="hgi-stroke ${{LinkedIn:'hgi-linkedin-01',WhatsApp:'hgi-whatsapp',X:'hgi-new-twitter',Facebook:'hgi-facebook-01'}[x]}" aria-hidden="true"></span>${x}</button>`).join('')}<button class="ui-share__btn" type="button" data-act="copy"><span class="hgi-stroke hgi-link-01" aria-hidden="true"></span>Copy link</button></div></div>
     <div class="card-mini"><div class="top"><span>Digital card</span><span>Scan me</span></div><div class="q">${qrSvg('https://' + url())}</div><b>${esc(D.name)}</b><small>${url()}</small>
       <div class="wl"><button class="wbtn" type="button" data-act="apple">Add to Apple Wallet</button><button class="wbtn g" type="button" data-act="google">Save to Google Wallet</button></div></div></div></section>
-  <footer class="pf-foot"><span>© 2026 ${esc(D.name)}</span><span>Pressed with <a href="#" data-act="toast" data-m="Opens AI Job Mixer">AI Job Mixer</a> · <a href="#" data-act="toast" data-m="Sign-up: start your own portfolio from a template">Create yours</a></span></footer>`;
+  <footer class="pf-foot"><div class="wrap">
+    <div class="pff-top"><div class="pff-id"><img src="../assets/images/logo-mark.svg" alt="" aria-hidden="true"><div><b>${esc(D.name)}</b><small>${esc(D.title)}${D.loc ? ' · ' + esc(D.loc) : ''}</small></div></div>
+      <nav class="pff-links" aria-label="Footer">${S.sideB ? `<button type="button" data-act="side" data-s="A">The work</button><button type="button" data-act="side" data-s="B">The person</button>` : ''}<a href="#contact" data-act="jump" data-to="contact">Contact</a><button type="button" data-act="wallet">Digital card</button></nav></div>
+    <div class="pff-bot"><span>© 2026 ${esc(D.name)}</span><span>Pressed with <a href="#" data-act="toast" data-m="Opens AI Job Mixer">AI Job Mixer</a> · <a href="#" data-act="toast" data-m="Sign-up: start your own portfolio from a template">Create yours</a></span></div>
+  </div></footer>`;
   if (!S.sideB) S.side = 'A';
   pf.dataset.side = S.side;
   bindDisc();
@@ -1304,8 +1361,8 @@ function act(a, b) {
   else if (a === 'vcf') vcf();
   else if (a === 'copy') { navigator.clipboard?.writeText('https://' + url()).catch(() => {}); say('Link copied: <b>' + url() + '</b>'); }
   else if (a === 'share') say(`Opens ${b.dataset.to} with your link and a preview card ready to post.`);
-  else if (a === 'apple') say('Adds a pass to Apple Wallet with your name, title, QR and link. (Generated on the server as a .pkpass.)');
-  else if (a === 'google') say('Saves a pass to Google Wallet with your name, title, QR and link.');
+  else if (a === 'apple') wallet();
+  else if (a === 'google') wallet();
   else if (a === 'toast') say(b.dataset.m);
 }
 function vcf() {
@@ -1340,13 +1397,15 @@ function lightbox(i) {
 function wallet() {
   const t = TPL[S.tpl], h = heroSpec(), hi = heroInk(h.cols);
   const ov = overlay(`<div class="wallet"><div class="wcard" id="wcard" tabindex="0" role="button" aria-label="Flip the card" style="--wacc:${S.acc};--wfh:${FONTS[S.font].h}">
-      <div class="wface" style="background:${h.css};color:${hi.ink}"><span class="disc2"></span><span class="k">AI Job Mixer · Digital card</span><h3>${esc(D.name)}</h3><p class="r">${esc(D.title)}</p><div class="ls"><span>${esc(D.loc)}</span><span>${url()}</span></div></div>
+      <div class="wface" style="background:${h.css};color:${hi.ink}"><span class="disc2"></span><span class="k">AI Job Mixer · Digital card</span><h3>${esc(D.name)}</h3><p class="r">${esc(D.title)}</p><div class="wfoot"><div class="ls"><span>${esc(D.loc)}</span><span>${url()}</span></div><div class="qf" aria-label="QR code to my portfolio">${qrSvg('https://' + url())}</div></div></div>
       <div class="wface b" style="background:${t.bg};color:${t.ink}"><span class="k">Scan to open my portfolio</span><div class="qq">${qrSvg('https://' + url())}</div><p style="text-align:center;font-size:13px;position:relative">${url()}</p></div></div>
     <div class="wact"><button class="wbtn" type="button" data-act="apple">Apple Wallet</button><button class="wbtn g" type="button" data-act="google">Google Wallet</button><button class="wbtn full" type="button" data-act="vcf">Download contact</button><button class="wbtn full" type="button" data-act="copy">Copy link</button></div>
-    <p class="whint">Tap the card to flip it. The back is your QR code.</p></div>`, 'Digital card');
+    <p class="wnote" id="wnote" role="status" hidden></p><p class="whint">Scan the QR to open the portfolio. Tap the card to flip it.</p></div>`, 'Digital card');
   const c = $('#wcard', ov), flip = () => c.classList.toggle('flipped');
   c.addEventListener('click', flip); c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
-  ov.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) act(b.dataset.act, b); });
+  ov.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; const n = $('#wnote', ov);
+    if (b.dataset.act === 'apple' || b.dataset.act === 'google') { const w = b.dataset.act === 'apple' ? 'Apple Wallet' : 'Google Wallet'; n.hidden = false; n.innerHTML = `<b>${w} pass is made when you publish.</b> ${w} only accepts passes signed by our server, so this button goes live with your published link. For now, use <button type="button" data-act="vcf">Download contact</button> or scan the QR.`; return; }
+    act(b.dataset.act, b); });
 }
 
 /* ================= STUDIO ================= */
