@@ -851,6 +851,68 @@ body .phadd:hover{background:#FFFAF0}
 #pf .album .desc{margin:10px 4px 0!important;font-size:14.5px!important;line-height:1.55}
 #pf .encore .ui-share__btn{border-radius:999px!important;padding:0 18px!important;min-height:44px}
 #pf .socials a{border-radius:50%!important}
+
+/* v5: refined templates — calm 1px strokes, equal cards, clear contrast, one radius scale (20 / 14 / pill) */
+html body.visitor .st .ptabs,html body.visitor .st>.panel,html body.visitor .st>.panel>.pbody,html body.visitor .st .cbar,html body.visitor .st-top{display:none!important}
+html body.visitor .st[data-pane] .canvas,html body.visitor .st .canvas{display:block!important;height:auto!important}
+body.visitor .st{display:block!important}
+/* nav lines up with the content column */
+#pf .pf-nav{padding:14px max(clamp(18px,5cqi,56px),calc((100cqi - 1180px)/2 + clamp(18px,5cqi,56px)))!important;min-height:64px}
+#pf .pf-mark{gap:10px}
+#pf .pf-logo{width:32px;height:32px;display:block;flex:none}
+/* strokes: one calm hairline everywhere */
+#pf{--line2:color-mix(in srgb,var(--ink) 12%,transparent)}
+#pf .tracks>li,#pf .album,#pf .tile,#pf .press li,#pf .pol{border:1px solid var(--line2)!important}
+#pf .tracks>li.on{border-color:color-mix(in srgb,var(--ink) 22%,transparent)!important}
+/* experience: equal cards, readable cover text */
+#pf .albums{align-items:stretch!important}
+#pf .album{height:100%;transition:transform .25s cubic-bezier(.3,.7,.3,1),border-color .2s!important}
+#pf .album:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--ink) 24%,transparent)!important}
+#pf .album b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em;color:var(--ink)!important}
+#pf .album small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)!important}
+#pf .album .cov{color:var(--cv-ink)!important}
+#pf .album .cov .yr{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:var(--cv-ink);color:var(--cv-bg);opacity:1!important;letter-spacing:.08em}
+#pf .album .cov .org{font-weight:800!important;color:var(--cv-ink)!important}
+/* education: clean cards with a year pill */
+#pf .press{display:grid!important;gap:12px!important;border:0!important}
+#pf .press li{grid-template-columns:auto minmax(0,1fr)!important;gap:18px!important;padding:20px 22px!important;border-radius:20px;background:color-mix(in srgb,var(--ink) 3%,var(--bg));align-items:start}
+#pf .press .y{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)!important;font:600 13px var(--fb)!important;font-variant-numeric:tabular-nums}
+#pf .press b{font-size:18px!important;color:var(--ink)}
+#pf .press small{display:block;margin-top:2px;font-size:14px;color:var(--muted)}
+#pf .press p{margin-top:10px!important;font-size:15px!important;line-height:1.6;color:color-mix(in srgb,var(--ink) 82%,transparent)!important}
+@container pf (max-width:620px){#pf .press li{grid-template-columns:1fr!important;gap:10px!important;padding:18px!important}#pf .press .y{justify-self:start}}
+/* person tiles */
+#pf .tile{border-radius:20px!important}
+#pf .tile.acc{background:var(--ink)!important;color:var(--bg)!important}
+#pf .tile.acc .tt{color:color-mix(in srgb,var(--bg) 72%,transparent)!important;opacity:1}
+#pf .nowsong{gap:14px}
+#pf .nowsong b{font:700 18px/1.3 var(--fh);letter-spacing:-.01em}
+#pf .nowsong .mini-disc{width:56px;height:56px;background:#F7EEDC!important;display:grid;place-items:center;padding:6px}
+#pf .nowsong .mini-disc::after{display:none!important}
+#pf .nowsong .mini-disc img{width:100%;height:100%;display:block}
+/* photos: lightly rounded, gentle tilt */
+#pf .pol{border-radius:16px!important;padding:8px 8px 12px!important;box-shadow:none!important;background:var(--surface,#FFFAF0)!important}
+#pf .pol .img{border-radius:10px!important}
+#pf .pol .cap{font:500 14px/1.4 var(--fb)!important;color:var(--ink)!important;padding:0 4px}
+#pf .pol:hover{box-shadow:none!important;border-color:color-mix(in srgb,var(--ink) 24%,transparent)!important}
+/* reels: wider cards, bold readable captions on a solid plate */
+#pf .reels{grid-auto-columns:minmax(220px,260px)!important;gap:16px!important;padding-bottom:12px}
+#pf .reel{border-radius:20px!important;transition:transform .25s cubic-bezier(.3,.7,.3,1)}
+#pf .reel:hover{transform:translateY(-3px)}
+#pf .reel .rt{left:10px!important;right:10px!important;bottom:10px!important;padding:10px 12px;border-radius:14px;background:rgba(18,10,20,.72);font:700 15px/1.35 var(--fb)!important;text-shadow:none!important;color:#F7EEDC}
+#pf .reel .plat{background:rgba(18,10,20,.72)!important;font-weight:700}
+#pf #s-videos .aside{font-weight:700!important;opacity:1!important}
+#pf #s-videos .aside::after{content:" →"}
+#pf .tile .painting{box-shadow:none!important;border:1px solid rgba(45,26,48,.12)}
+#pf .tile .painting::after{color:#2D1A30!important;font-size:13px!important}
+#pf .pol{transform:rotate(calc(var(--r,0deg) * .5))}
+/* interactions: clear focus, soft press */
+#pf button:focus-visible,#pf a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#pf .pfb,#pf .pf-share,#pf .ui-share__btn{transition:transform .15s,background-color .2s,color .2s,border-color .2s!important}
+#pf .pfb:active,#pf .pf-share:active,#pf .ui-share__btn:active,#pf .album:active,#pf .reel:active{transform:scale(.98)}
+#pf .sides>div{animation:pfIn .45s cubic-bezier(.3,.7,.3,1) both}
+@keyframes pfIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#pf .sides>div{animation:none}#pf .album:hover,#pf .reel:hover{transform:none}}
 </style>
 
 </head><body><header class="st-top">
@@ -1146,14 +1208,14 @@ function renderSec(s) {
   const id = `id="s-${s.k}"`;
   switch (s.k) {
     case 'projects': return `<section class="sec" ${id}>${secHead(s, `${D.projects.length} projects`)}<ol class="tracks">${D.projects.map((p, i) => { const n = String(i + 1).padStart(2, '0'), bg = ART[p.g % ART.length], ink = lum(bg) > .45 ? '#2D1A30' : '#F7EEDC', ini = esc(p.t.replace(/[^A-Za-zÀ-ÿ0-9 ]/g, '').split(' ').filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase()), sum = esc(p.d.split('. ')[0].replace(/\.$/, '')) + '.'; return `<li class="${S.open === i ? 'on' : ''}"><button class="trk" type="button" data-act="track" data-i="${i}" aria-expanded="${S.open === i}"><span class="n"><span class="num">${n}</span>${EQ}</span><span class="th" style="background:${bg};color:${ink}">${p.img ? `<img src="${p.img}" alt="">` : `<i>${n}</i>`}</span><span class="tx">${p.role || p.yr ? `<span class="meta">${[p.role, p.yr].filter(Boolean).map(esc).join(' · ')}</span>` : ''}<b>${esc(p.t)}</b><small>${sum}</small>${p.tags.length ? `<span class="tg">${p.tags.map(x => `<span>${esc(x)}</span>`).join('')}</span>` : ''}</span><span class="pl" aria-hidden="true">${PLAY}</span></button>${S.open === i ? `<div class="notes"><div class="art" style="background:${bg};color:${ink}">${p.img ? `<img src="${p.img}" alt="${esc(p.t)}">` : `<span class="big">${n}</span>`}</div><div class="nt"><span class="meta">Track ${n}${p.role ? ' · ' + esc(p.role) : ''}</span><p>${esc(p.d)}</p>${p.url || p.link ? `<a class="lnk" href="${esc(p.url || '#')}" ${p.url ? 'target="_blank" rel="noopener"' : 'data-act="toast" data-m="Add a link in the studio"'}>${esc(p.link || 'View project')} ↗</a>` : ''}</div></div>` : ''}</li>`; }).join('')}</ol></section>`;
-    case 'experience': return `<section class="sec" ${id}>${secHead(s)}<div class="albums">${D.experience.map((e, i) => `<button class="album" type="button" data-act="album" data-i="${i}" aria-expanded="${!!e.openA}"><span class="cov" style="background:${ART[e.g]};color:${lum(ART[e.g]) > .45 ? '#2D1A30' : '#F7EEDC'}"><span class="rec"></span><span class="yr">${e.yr}</span><span class="org">${esc(e.org)}</span></span><b>${esc(e.role)}</b><small>${esc(e.org)} · ${esc(e.date)}</small>${e.openA ? `<span class="desc">${esc(e.d)}</span>` : ''}</button>`).join('')}</div></section>`;
+    case 'experience': return `<section class="sec" ${id}>${secHead(s)}<div class="albums">${D.experience.map((e, i) => `<button class="album" type="button" data-act="album" data-i="${i}" aria-expanded="${!!e.openA}"><span class="cov" style="background:${ART[e.g]};--cv-bg:${ART[e.g]};--cv-ink:${lum(ART[e.g]) > .3 ? '#2D1A30' : '#F7EEDC'}"><span class="rec"></span><span class="yr">${e.yr}</span><span class="org">${esc(e.org)}</span></span><b>${esc(e.role)}</b><small>${esc(e.org)} · ${esc(e.date)}</small>${e.openA ? `<span class="desc">${esc(e.d)}</span>` : ''}</button>`).join('')}</div></section>`;
     case 'skills': return `<section class="sec" ${id}>${secHead(s)}<div class="genres">${D.skills.map((k, i) => `<span style="--r:${[-2, 1.5, -1, 2, -1.5, 1, 0][i % 7]}deg">${esc(k)}</span>`).join('')}</div></section>`;
     case 'education': return `<section class="sec" ${id}>${secHead(s)}<ul class="press">${D.education.map(e => `<li><span class="y">${e.y}</span><div><b>${esc(e.deg)}</b><small>${esc(e.sch)}</small><p>${esc(e.d)}</p></div></li>`).join('')}</ul></section>`;
     case 'leadership': return `<section class="sec" ${id}>${secHead(s)}<div class="feats">${D.leadership.map(e => `<div class="feat"><span class="ft">feat. ${esc(e.org)}</span><b>${esc(e.t)}</b><p>${esc(e.d)}</p></div>`).join('')}</div></section>`;
     case 'about': { const ps = D.about.split(/\n\n+/); return `<section class="sec" ${id}>${secHead(s)}<div class="liner"><blockquote>${esc(D.q)}</blockquote><div class="body">${ps.map(p => `<p>${esc(p)}</p>`).join('')}<p class="sig">— ${esc(D.sig)}</p></div></div></section>`; }
     case 'personal': return `<section class="sec" ${id}>${secHead(s)}<div class="otr">
         <div class="tile big"><span class="tt">The question I keep asking</span><p class="q">${esc(D.q)}</p></div>
-        <div class="tile acc"><span class="tt">Now playing</span><div class="nowsong"><span class="mini-disc"></span><b>${esc(D.song)}</b></div></div>
+        <div class="tile acc"><span class="tt">Now playing</span><div class="nowsong"><span class="mini-disc"><img src="../assets/images/logo-mark.svg" alt=""></span><b>${esc(D.song)}</b></div></div>
         <div class="tile"><span class="tt">Off the clock</span><h3>${esc(D.off[0] || 'Add a hobby')}</h3><div class="chips">${D.off.slice(1).map(x => `<span>${esc(x)}</span>`).join('')}</div>${/paint/i.test(D.off[0] || '') ? '<span class="painting" aria-hidden="true"></span>' : ''}</div>
         <div class="tile wide"><span class="tt">Ask me about</span><div class="chips">${D.ask.map(x => `<span>${esc(x)}</span>`).join('')}</div></div></div></section>`;
     case 'photos': return `<section class="sec" ${id}>${secHead(s, `${D.photos.length} photos`)}<div class="wall">${D.photos.map((p, i) => `<button class="pol" type="button" data-act="photo" data-i="${i}" style="--r:${[-2.5, 1.5, -1, 2.2, -1.8, 1, -.5, 2][i % 8]}deg"><span class="img" style="display:block;aspect-ratio:${[1.33, .8, 1.2, 1, .75, 1.4][i % 6]};background:${ART[p[1]]}"><span class="ph">${CAM}</span></span><span class="cap">${esc(p[0])}</span></button>`).join('')}</div></section>`;
@@ -1165,7 +1227,7 @@ function renderPF() {
   const pf = $('#pf'), A = S.sections.filter(s => s.side === 'A'), B = S.sections.filter(s => s.side === 'B'), ini = initials();
   const nowTxt = S.open >= 0 && S.side === 'A' ? `Now playing · Track ${String(S.open + 1).padStart(2, '0')}: ${esc(D.projects[S.open].t)}` : S.side === 'A' ? 'Side A · The work' : 'Side B · The person';
   pf.innerHTML = `
-  <nav class="pf-nav" aria-label="Portfolio"><span class="pf-mark"><i aria-hidden="true"></i>${esc(D.name)}</span><span class="grow"></span>
+  <nav class="pf-nav" aria-label="Portfolio"><span class="pf-mark"><img class="pf-logo" src="../assets/images/logo-mark.svg" alt="" aria-hidden="true">${esc(D.name)}</span><span class="grow"></span>
     ${S.sideB ? `<div class="pf-mini" role="group" aria-label="Choose a side"><button type="button" data-act="side" data-s="A" aria-pressed="${S.side === 'A'}">A · Work</button><button type="button" data-act="side" data-s="B" aria-pressed="${S.side === 'B'}">B · Person</button></div>` : ''}
     <button class="pf-share" type="button" data-act="wallet">Share</button></nav>
   <header class="pf-hero"><div class="wrap">
@@ -1444,12 +1506,14 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-toas
 $$('[data-dev]').forEach(b => b.addEventListener('click', () => { $$('[data-dev]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); $('#frame').classList.toggle('phone', b.dataset.dev === 'phone'); }));
 $$('[data-pane]').forEach(b => b.addEventListener('click', () => { $$('[data-pane]').forEach(x => x.setAttribute('aria-selected', String(x === b))); $('#st').dataset.pane = b.dataset.pane; }));
 const visitor = on => { document.body.classList.toggle('visitor', on); if (on) { $('#frame').classList.remove('phone'); history.replaceState(null, '', '#visitor'); scrollTo(0, 0); } else { history.replaceState(null, '', '#studio'); } };
-$('#toVisitor').addEventListener('click', () => visitor(true));
+const PVK = 'aijm_pf_preview';
+$('#toVisitor').addEventListener('click', () => { try { localStorage.setItem(PVK, JSON.stringify({ D, S })); } catch (e) { try { localStorage.setItem(PVK, JSON.stringify({ D: { ...D, projects: D.projects.map(p => ({ ...p, img: '' })) }, S })); } catch (e2) {} } const w = window.open(location.pathname + '#visitor', '_blank'); if (!w) visitor(true); });
 $('#copyLink').addEventListener('click', () => { const t = 'https://' + url(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => say('Link copied'), () => say(t)); });
-$('#toStudio').addEventListener('click', () => visitor(false));
+$('#toStudio').addEventListener('click', () => { if (window.opener && document.body.classList.contains('pv-tab')) { window.close(); return; } visitor(false); });
 $('#publish').addEventListener('click', e => { if (S.vis === 'Draft') { say('It’s set to Private draft. Choose Public or Link only in Share to publish.'); return; } e.currentTarget.innerHTML = 'Published <span class="hgi-stroke hgi-tick-02" aria-hidden="true"></span>'; $('#saveState').textContent = 'Live · just now'; say(`Published. Live at <b>${url()}</b>. 1 credit used.`); setTimeout(() => $('#publish').innerHTML = 'Publish <span class="credits">1 credit</span>', 2600); });
 
 function drawAll() { drawCats(); drawStyle(); drawContent(); drawMedia(); drawShare(); renderPF(); applyTheme(); }
+if (location.hash === '#visitor') { try { const sv = JSON.parse(localStorage.getItem(PVK) || 'null'); if (sv) { Object.assign(D, sv.D); Object.assign(S, sv.S); } } catch (e) {} document.body.classList.add('pv-tab'); $('#toStudio').textContent = 'Close preview'; document.title = D.name + ' · Portfolio'; }
 drawAll();
 if (location.hash === '#visitor') visitor(true);
 })();
