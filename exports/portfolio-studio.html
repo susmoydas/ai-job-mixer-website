@@ -964,6 +964,29 @@ body:has(.ovl) .vback{display:none!important}
 .wnote button{border:0;background:none;padding:0;font:600 13.5px var(--f-ui);color:#2D1A30;text-decoration:underline;cursor:pointer}
 .wallet{width:min(92vw,360px)!important}.wcard{width:min(100%,calc((100dvh - 290px) * .63));margin:0 auto}
 .ovl:has(.wallet){overflow-y:auto;align-items:start;padding-top:56px}
+
+/* digital card v3: one face, QR up front, compact, close inside */
+.ovl:has(.wallet2){overflow-y:auto;place-items:start center;padding:24px 16px}
+.ovl:has(.wallet2)>.x{display:none}
+.wallet2{position:relative;width:min(100%,380px)!important;margin:auto;display:flex;flex-direction:column;gap:12px}
+.wallet2 .wx{position:absolute;top:12px;right:12px;z-index:3;width:36px;height:36px;border-radius:50%;border:0;background:rgba(18,10,20,.55);color:#F7EEDC;font:400 22px/1 var(--f-ui);cursor:pointer;display:grid;place-items:center}
+.wallet2 .wx:hover{background:rgba(18,10,20,.8)}
+.wc{border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:18px}
+.wc-top{display:flex;align-items:center;gap:10px;padding-right:44px;font:600 13px var(--f-ui);opacity:.85}
+.wc-top img{width:28px;height:28px}
+.wc-id h3{margin:0;font:800 clamp(24px,7vw,30px)/1.05 var(--f-display,"Inter Tight");letter-spacing:-.03em}
+.wc-id p{margin:6px 0 0;font:italic 400 16px/1.3 var(--f-serif,"Newsreader")}
+.wc-id small{display:block;margin-top:4px;font:400 13px var(--f-ui);opacity:.8}
+.wc-qr{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px;border-radius:18px;background:#FFFAF0;color:#2D1A30;text-align:center}
+.wc-qr .qbox{width:min(200px,56vw);aspect-ratio:1;padding:10px;border-radius:14px;background:#fff}
+.wc-qr .qbox svg{display:block;width:100%;height:100%}
+.wc-qr span{font:500 13px var(--f-ui);color:#6B5270}
+.wc-qr b{font:600 13.5px var(--f-ui);overflow-wrap:anywhere}
+.wallet2 .wact{margin-top:0}
+.wallet2 .wnote{margin-top:0}
+#pf .card-mini{box-shadow:none!important}
+/* contact card centred on phones */
+@container pf (max-width:760px){#pf .encore .wrap{justify-items:center}#pf .encore .wrap>div:first-child{justify-self:stretch}#pf .card-mini{justify-self:center;margin-inline:auto;width:min(100%,360px)}}
 </style>
 
 </head><body><header class="st-top">
@@ -1395,14 +1418,16 @@ function lightbox(i) {
   ov.addEventListener('click', e => { const d = e.target.closest('[data-d]'); if (d) { i = (i + +d.dataset.d + D.photos.length) % D.photos.length; draw(); } });
 }
 function wallet() {
-  const t = TPL[S.tpl], h = heroSpec(), hi = heroInk(h.cols);
-  const ov = overlay(`<div class="wallet"><div class="wcard" id="wcard" tabindex="0" role="button" aria-label="Flip the card" style="--wacc:${S.acc};--wfh:${FONTS[S.font].h}">
-      <div class="wface" style="background:${h.css};color:${hi.ink}"><span class="disc2"></span><span class="k">AI Job Mixer · Digital card</span><h3>${esc(D.name)}</h3><p class="r">${esc(D.title)}</p><div class="wfoot"><div class="ls"><span>${esc(D.loc)}</span><span>${url()}</span></div><div class="qf" aria-label="QR code to my portfolio">${qrSvg('https://' + url())}</div></div></div>
-      <div class="wface b" style="background:${t.bg};color:${t.ink}"><span class="k">Scan to open my portfolio</span><div class="qq">${qrSvg('https://' + url())}</div><p style="text-align:center;font-size:13px;position:relative">${url()}</p></div></div>
+  const h = heroSpec(), hi = heroInk(h.cols), u = url();
+  const ov = overlay(`<div class="wallet wallet2"><button class="wx" type="button" aria-label="Close">×</button>
+    <div class="wc" style="background:${h.css};color:${hi.ink}">
+      <div class="wc-top"><img src="../assets/images/logo-mark.svg" alt="" aria-hidden="true"><span>Digital card</span></div>
+      <div class="wc-id"><h3>${esc(D.name)}</h3><p>${esc(D.title)}</p>${D.loc ? `<small>${esc(D.loc)}</small>` : ''}</div>
+      <div class="wc-qr"><div class="qbox">${qrSvg('https://' + u)}</div><span>Scan to open my portfolio</span><b>${u}</b></div>
+    </div>
     <div class="wact"><button class="wbtn" type="button" data-act="apple">Apple Wallet</button><button class="wbtn g" type="button" data-act="google">Google Wallet</button><button class="wbtn full" type="button" data-act="vcf">Download contact</button><button class="wbtn full" type="button" data-act="copy">Copy link</button></div>
-    <p class="wnote" id="wnote" role="status" hidden></p><p class="whint">Scan the QR to open the portfolio. Tap the card to flip it.</p></div>`, 'Digital card');
-  const c = $('#wcard', ov), flip = () => c.classList.toggle('flipped');
-  c.addEventListener('click', flip); c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+    <p class="wnote" id="wnote" role="status" hidden></p></div>`, 'Digital card');
+  $('.wx', ov).addEventListener('click', () => $('.x', ov).click());
   ov.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; const n = $('#wnote', ov);
     if (b.dataset.act === 'apple' || b.dataset.act === 'google') { const w = b.dataset.act === 'apple' ? 'Apple Wallet' : 'Google Wallet'; n.hidden = false; n.innerHTML = `<b>${w} pass is made when you publish.</b> ${w} only accepts passes signed by our server, so this button goes live with your published link. For now, use <button type="button" data-act="vcf">Download contact</button> or scan the QR.`; return; }
     act(b.dataset.act, b); });
