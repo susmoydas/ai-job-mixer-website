@@ -1062,6 +1062,48 @@ body:has(.ovl) .vback{display:none!important}
 .tca[aria-pressed="true"]{background:var(--plum,#2D1A30);color:var(--cream,#F7EEDC);border-color:transparent}
 /* heading colour override */
 #pf .sides .sec h2,#pf .sides .sec h3,#pf .sides .trk b,#pf .sides .album b,#pf .sides .press b,#pf .sides .bcv-big{color:var(--pf-h,var(--ink))!important}
+
+/* panel polish v2 */
+.contrast{display:flex!important;align-items:center;gap:12px;margin-top:10px!important;padding:10px!important;border-radius:14px!important;border:1px solid var(--line);background:#FFFAF0!important;color:var(--ink)!important}
+.contrast.bad{border-color:#E8C9A0;background:#FBF3E6!important}
+.cx-sw{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font:800 17px "Inter Tight",sans-serif;border:1px solid rgba(45,26,48,.12)}
+.cx-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.cx-t b{font:600 13.5px var(--f-ui)}
+.cx-t small{font:400 12px var(--f-ui);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.cx-ic{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#9BBEB6;color:#2D1A30;font-size:15px}
+.cx-fix{flex:none;height:32px;padding:0 12px;border-radius:999px;border:0;background:#2D1A30;color:#F7EEDC;font:600 12.5px var(--f-ui);cursor:pointer}
+.tcols{grid-template-columns:1fr 1fr!important;gap:8px!important}
+.tcr{grid-template-columns:36px minmax(0,1fr)!important;grid-template-rows:auto auto;gap:8px 10px!important;padding:10px!important;border-radius:14px!important;position:relative}
+.tcr input[type=color]{grid-row:1;grid-column:1}
+.tcm{grid-row:1;grid-column:2;display:flex;flex-direction:column;gap:2px;min-width:0}
+.tcn{flex-direction:row!important;align-items:center;gap:6px;font:600 13px var(--f-ui)!important}
+.tcq{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7FAE97}
+.tcq.bad{background:#D98B3A}.tcq.none{display:none}
+.tcm input[type=text]{height:auto!important;padding:0!important;border:0!important;background:none!important;font:500 12px "JetBrains Mono",monospace!important;color:var(--ink-2)!important;width:100%}
+.tcm input[type=text]:focus{outline:0;color:var(--ink)!important;text-decoration:underline}
+.tca{grid-row:2;grid-column:1/-1;height:28px!important;font-size:12px!important;padding:0 10px!important;justify-self:stretch}
+.tca[aria-pressed="true"]{background:#EEE3CE!important;color:#2D1A30!important}
+.tca[aria-pressed="false"]{background:#fff!important;color:var(--ink-2)!important;border:1px solid var(--line)!important}
+.tca[aria-pressed="false"]::before{content:"Reset to ";}
+.tca[aria-pressed="true"]::before{content:"✓ ";}
+/* section arrows */
+.seclist .mv{gap:4px!important}
+.seclist .mv button{width:30px!important;height:30px!important;border-radius:50%!important;border:1px solid var(--line)!important;background:#fff!important;display:grid;place-items:center;color:var(--ink)!important;font-size:15px!important;transition:background-color .15s,border-color .15s}
+.seclist .mv button:hover:not(:disabled){border-color:var(--ink)!important;background:var(--cream-2,#EEE3CE)!important}
+.seclist .mv button:disabled{opacity:.35;cursor:default}
+/* media buttons */
+.mbtns{display:flex;flex-wrap:wrap;gap:6px}
+.mb{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line-strong,rgba(45,26,48,.2));background:#fff;font:600 13px var(--f-ui);color:var(--ink);cursor:pointer;transition:background-color .15s,border-color .15s}
+.mb .hgi-stroke{font-size:15px}
+.mb:hover{border-color:var(--ink)}
+.mb.ghost{border-color:transparent;background:none;color:var(--ink-2)}
+.mb.ghost:hover{background:#FBEDEA;color:#8A3B2E}
+.avrow{display:flex;align-items:center;gap:12px}
+.mbtns{flex-wrap:nowrap!important}
+.avrow .av.wide{width:64px!important;height:44px!important;flex:none}
+.mb{padding:0 12px!important}
+body .phr .rowbt,#vidList .rowbtn{width:32px!important;height:32px!important;border-radius:50%!important;border:1px solid transparent!important;background:none!important;display:grid;place-items:center;color:var(--ink-2)!important;cursor:pointer}
+body .phr .rowbt:hover,#vidList .rowbtn:hover{background:#FBEDEA!important;color:#8A3B2E!important}
 </style>
 
 </head><body><header class="st-top">
@@ -1162,9 +1204,9 @@ body:has(.ovl) .vback{display:none!important}
     <!-- 04 MEDIA -->
     <div class="pbody" data-tp="3" hidden><header class="phead"><h2>Media</h2><p>Photos, videos and links</p></header>
       <div class="grp"><div class="gl"><h3>Profile photo</h3><small>Printed on your record label</small></div>
-        <div class="avrow"><span class="av" id="avMini">SA</span><div class="pills"><button class="pill" type="button" data-toast="Upload a photo. We crop it to a circle for the label.">Change</button><button class="pill" type="button" data-toast="Photo removed. Your initials show instead.">Remove</button></div></div></div>
+        <div class="avrow"><span class="av" id="avMini">SA</span><div class="mbtns"><button class="mb" type="button" data-toast="Upload a photo. We crop it to a circle for the label."><span class="hgi-stroke hgi-upload-04" aria-hidden="true"></span>Change</button><button class="mb ghost" type="button" data-toast="Photo removed. Your initials show instead."><span class="hgi-stroke hgi-delete-02" aria-hidden="true"></span>Remove</button></div></div></div>
       <div class="grp"><div class="gl"><h3>Sleeve image</h3><small>Recommended 1536×1024 px</small></div>
-        <div class="avrow"><span class="av wide" id="sleeveMini"></span><div class="pills"><button class="pill" type="button" data-toast="Upload an image for your header. Used on the picture-disc record too.">Change</button><button class="pill" type="button" data-toast="Removed. The header uses your background colour.">Remove</button></div></div></div>
+        <div class="avrow"><span class="av wide" id="sleeveMini"></span><div class="mbtns"><button class="mb" type="button" data-toast="Upload an image for your header. Used on the picture-disc record too."><span class="hgi-stroke hgi-upload-04" aria-hidden="true"></span>Change</button><button class="mb ghost" type="button" data-toast="Removed. The header uses your background colour."><span class="hgi-stroke hgi-delete-02" aria-hidden="true"></span>Remove</button></div></div></div>
       <div class="grp"><div class="gl"><h3>Photos</h3><small id="phN"></small></div>
         <div class="mgrid" id="phGrid"></div>
         <p class="note">Captions show under each photo on your page.</p></div>
@@ -1336,7 +1378,7 @@ const TCOLS = [['h', 'Headings'], ['b', 'Body text'], ['m', 'Subtext'], ['l', 'L
 function drawTcNotes(v) {
   const pf = $('#pf'), get = k => (v && v[k]) || getComputedStyle(pf).getPropertyValue(k).trim(), bg = get('--bg');
   if (!valid(bg)) return;
-  $$('[data-tcq]').forEach(el => { const k = el.dataset.tcq; if (k === 'l') { el.textContent = ''; return; } const c = k === 'h' ? (valid((S.tc || {}).h || '') ? S.tc.h : get('--ink')) : get(k === 'b' ? '--ink' : '--muted'); if (!valid(c)) { el.textContent = ''; return; } const r = ratio(c, bg), ok = r >= (k === 'h' ? 3 : 4.5); el.className = 'tcq' + (ok ? '' : ' bad'); el.textContent = `${r.toFixed(1)}:1 ${ok ? 'readable' : 'hard to read'}`; });
+  $$('[data-tcq]').forEach(el => { const k = el.dataset.tcq; if (k === 'l') { el.textContent = ''; el.className = 'tcq none'; return; } const c = k === 'h' ? (valid((S.tc || {}).h || '') ? S.tc.h : get('--ink')) : get(k === 'b' ? '--ink' : '--muted'); if (!valid(c)) { el.textContent = ''; return; } const r = ratio(c, bg), ok = r >= (k === 'h' ? 3 : 4.5); el.className = 'tcq' + (ok ? '' : ' bad'); el.textContent = ''; el.title = `${r.toFixed(1)}:1 ${ok ? 'easy to read' : 'hard to read'}`; el.setAttribute('aria-label', el.title); });
 }
 /* ---------------- theme ---------------- */
 function applyTheme() {
@@ -1355,7 +1397,7 @@ function applyTheme() {
   pf.className = 'pf v-' + S.vinyl + (S.spin && !RM ? '' : ' still') + (S.playing ? ' playing' : '');
   const c = $('#contrast'); const ok = hi.min >= 4.5;
   c.className = 'contrast' + (ok ? '' : ' bad');
-  c.innerHTML = ok ? `✓ Readable. Contrast <b>${hi.min.toFixed(1)}:1</b> (needs 4.5:1)` : `! Hard to read. Contrast <b>${hi.min.toFixed(1)}:1</b>, needs 4.5:1. Try Auto or a darker colour.`;
+  c.innerHTML = `<span class="cx-sw" style="background:${h.css};color:${hi.ink}">Aa</span><span class="cx-t"><b>${ok ? 'Easy to read' : 'Hard to read'}</b><small>Contrast ${hi.min.toFixed(1)}:1 · needs 4.5:1</small></span>${ok ? '<span class="cx-ic hgi-stroke hgi-tick-02" aria-hidden="true"></span>' : (S.tx !== 'auto' ? '<button type="button" class="cx-fix" data-tx="auto">Use Auto</button>' : '')}`;
   $('#sleeveMini').style.background = h.css; $('#ogArt').style.background = h.css;
   $('#gstrip').style.background = S.bg.type === 'gradient' ? h.css : ''; $('#gcode').textContent = S.bg.type === 'gradient' ? h.css : '';
 }
@@ -1577,7 +1619,7 @@ function drawStyle() {
   $('#addStop').hidden = S.bg.stops.length >= 4;
   radio($('#txtMode'), '[data-tx]', 'tx', S.tx);
   { const tc = S.tc || (S.tc = {}), t = TPL[S.tpl], dflt = { h: t.ink, b: t.ink, m: t.mu, l: t.ink };
-    $('#tcols').innerHTML = TCOLS.map(([k, n]) => { const on = valid(tc[k] || ''), c = on ? tc[k] : (valid(dflt[k] || '') ? dflt[k] : '#2D1A30'); return `<div class="tcr"><span class="tcn">${n}<small class="tcq" data-tcq="${k}"></small></span><input type="color" value="${c}" data-tc="${k}" aria-label="${n} colour"><input type="text" value="${on ? c.toUpperCase() : 'Auto'}" data-tct="${k}" aria-label="${n} hex"><button type="button" class="tca" data-tca="${k}" aria-pressed="${!on}">Auto</button></div>`; }).join(''); drawTcNotes(); }
+    $('#tcols').innerHTML = TCOLS.map(([k, n]) => { const on = valid(tc[k] || ''), c = on ? tc[k] : (valid(dflt[k] || '') ? dflt[k] : '#2D1A30'); return `<div class="tcr"><input type="color" value="${c}" data-tc="${k}" aria-label="${n} colour"><div class="tcm"><span class="tcn">${n}<i class="tcq" data-tcq="${k}"></i></span><input type="text" value="${c.toUpperCase()}" data-tct="${k}" aria-label="${n} hex"></div><button type="button" class="tca" data-tca="${k}" aria-pressed="${!on}" title="Follow the template">Auto</button></div>`; }).join(''); drawTcNotes(); }
   $('#fonts').innerHTML = Object.entries(FONTS).map(([k, f]) => `<button class="opt fontopt" type="button" role="radio" aria-checked="${S.font === k}" data-font="${k}"><b class="fo-s" style="font-family:${f.h.replace(/"/g, '&quot;')};font-weight:${f.w}">${f.kind}</b><small class="fo-k">${f.fn}</small></button>`).join('');
   const VD = { black: 'Classic black grooves', colour: 'Your accent colour', splatter: 'Black with colour spots', picture: 'Your hero art on the disc' };
   const vsvg = k => { const base = k === 'black' || k === 'splatter' ? '#161616' : k === 'colour' ? S.acc : (heroSpec().cols || [S.acc])[0], ring = k === 'colour' || k === 'picture' ? 'rgba(0,0,0,.18)' : 'rgba(255,255,255,.10)';
@@ -1659,7 +1701,7 @@ bindText('#cName', 'name', () => { $('#avMini').textContent = initials(); $('#og
 bindText('#cTitle', 'title', () => $('#ogT').textContent = D.name + ' · ' + D.title);
 bindText('#cShort', 'short', shortCount); bindText('#cAbout', 'about'); bindText('#pQ', 'q'); bindText('#pSong', 'song'); bindText('#pSig', 'sig');
 function drawSections() {
-  $('#secList').innerHTML = S.sections.map((s, i) => { const n = count(s.k); return `<li class="${s.on && n ? '' : 'off'}"><button class="sd ${s.side === 'B' ? 'b' : ''}" type="button" data-side="${i}" aria-label="On side ${s.side}. Move to side ${s.side === 'A' ? 'B' : 'A'}" ${!S.sideB ? 'disabled' : ''}>${s.side}</button><input value="${esc(label(s))}" data-ren="${i}" aria-label="Section name"><span class="mv"><button type="button" data-up="${i}" aria-label="Move up">▲</button><button type="button" data-dn="${i}" aria-label="Move down">▼</button></span><button class="sw-t" type="button" role="switch" aria-checked="${s.on}" data-on="${i}" aria-label="Show ${esc(label(s))}"></button><span class="row2"><span class="cnt">${SEC[s.k].e} · ${n ? n + (n === 1 ? ' item' : ' items') : 'empty, hidden'}</span></span></li>`; }).join('');
+  $('#secList').innerHTML = S.sections.map((s, i) => { const n = count(s.k); return `<li class="${s.on && n ? '' : 'off'}"><button class="sd ${s.side === 'B' ? 'b' : ''}" type="button" data-side="${i}" aria-label="On side ${s.side}. Move to side ${s.side === 'A' ? 'B' : 'A'}" ${!S.sideB ? 'disabled' : ''}>${s.side}</button><input value="${esc(label(s))}" data-ren="${i}" aria-label="Section name"><span class="mv"><button type="button" data-up="${i}" aria-label="Move up" ${i === 0 ? 'disabled' : ''}><span class="hgi-stroke hgi-arrow-up-01" aria-hidden="true"></span></button><button type="button" data-dn="${i}" aria-label="Move down" ${i === S.sections.length - 1 ? 'disabled' : ''}><span class="hgi-stroke hgi-arrow-down-01" aria-hidden="true"></span></button></span><button class="sw-t" type="button" role="switch" aria-checked="${s.on}" data-on="${i}" aria-label="Show ${esc(label(s))}"></button><span class="row2"><span class="cnt">${SEC[s.k].e} · ${n ? n + (n === 1 ? ' item' : ' items') : 'empty, hidden'}</span></span></li>`; }).join('');
   $('#projH').textContent = label(S.sections.find(s => s.k === 'projects')); $('#skillH').textContent = label(S.sections.find(s => s.k === 'skills'));
 }
 $('#secList').addEventListener('click', e => {
