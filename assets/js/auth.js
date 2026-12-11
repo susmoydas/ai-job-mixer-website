@@ -139,7 +139,7 @@
   function lift(){document.querySelectorAll('body *').forEach(function(e){
     if(!e.firstChild||e.children.length>3||e.closest(SKIP))return;
     var has=false;e.childNodes.forEach(function(n){if(n.nodeType===3&&n.textContent.trim())has=true});if(!has)return;
-    var fs=parseFloat(getComputedStyle(e).fontSize);if(fs&&fs<13)e.style.setProperty('font-size','14px','important');
+    var fs=parseFloat(getComputedStyle(e).fontSize);if(fs&&fs<12)e.style.setProperty('font-size','12px','important');
   })}
   var t;function go(){lift();new MutationObserver(function(){clearTimeout(t);t=setTimeout(lift,200)}).observe(document.body,{childList:true,subtree:true})}
   document.readyState!=='loading'?go():document.addEventListener('DOMContentLoaded',go);
