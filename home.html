@@ -36,7 +36,8 @@ html body:not(#_a#_b) :is(.record .label,.hero-rec .lbl,.lvinyl .lbl) text.lt{fo
 html body:not(#_a#_b) :is(.record .label,.hero-rec .lbl,.lvinyl .lbl) text.lt textPath{letter-spacing:3px!important}
 html body:not(#_a#_b) :is(.record .label,.hero-rec .lbl,.lvinyl .lbl) text.lb{display:none!important}
 html body:not(#_a#_b) :is(.record .label,.hero-rec .lbl,.lvinyl .lbl) text:is(.side,.s){font-size:16px!important;font-weight:800!important;letter-spacing:.02em!important}
-html body:not(#_a#_b) :is(.record,.hero-rec,.lvinyl) .sheen{background:conic-gradient(from 210deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.5) 22deg,rgba(255,255,255,0) 50deg,rgba(255,255,255,0) 180deg,rgba(255,255,255,.36) 204deg,rgba(255,255,255,0) 232deg)!important;mix-blend-mode:normal!important;opacity:.55!important;z-index:2;display:block!important;position:absolute!important;inset:0!important;border-radius:50%!important;pointer-events:none}
+html body:not(#_a#_b) :is(.record,.hero-rec,.lvinyl) .sheen{display:block!important;position:absolute!important;inset:0!important;border-radius:50%!important;pointer-events:none;z-index:2;opacity:1!important;mix-blend-mode:screen!important;background:conic-gradient(from 200deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.17) 24deg,rgba(255,255,255,0) 52deg,rgba(255,255,255,0) 178deg,rgba(255,255,255,.11) 206deg,rgba(255,255,255,0) 236deg)!important}
+html body:not(#_a#_b) :is(.record,.hero-rec,.lvinyl) .disc{box-shadow:inset 0 0 0 1px #050405,inset 0 0 0 5px #17151a,inset 0 0 0 6px #070607,0 44px 80px -24px rgba(0,0,0,.6)!important}
 </style></head><body><title>My record · AI Job Mixer</title><link rel="stylesheet" href="assets/css/tokens.css?v=20261210"><link rel="stylesheet" href="assets/vendor/hugeicons/hgi.css?v=1">
 <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2044,8 +2045,9 @@ body.signed .authbar{--sgn:1}
     raf = 0;
     if (document.getElementById('home').hidden) return;
     const vh = innerHeight;
-    for (const sc of scenes) {
-      const r = sc.getBoundingClientRect();
+    const rects = scenes.map(s => s.getBoundingClientRect());
+    for (const [si, sc] of scenes.entries()) {
+      const r = rects[si];
       if (r.bottom < -vh || r.top > vh * 2) continue;
       const p = reduce ? 1 : clamp(-r.top / Math.max(1, r.height - vh));
       sc.style.setProperty('--p', p.toFixed(4));
@@ -2054,17 +2056,18 @@ body.signed .authbar{--sgn:1}
       if (k === 'tabs') {
         const sr = stage.getBoundingClientRect(), cx = sr.width / 2, cy = sr.height * .48;
         let open = 0;
+        const tPos = tabEls.map(el => [el.offsetLeft + el.offsetWidth / 2, el.offsetTop + el.offsetHeight / 2]);
         tabEls.forEach((el, i) => {
           const drift = (1 - seg(p, 0, .3)) * 18;
           const t = ease(seg(p, .26 + i * .042, .26 + i * .042 + .14));
-          const x0 = el.offsetLeft + el.offsetWidth / 2, y0 = el.offsetTop + el.offsetHeight / 2;
+          const [x0, y0] = tPos[i];
           const dx = (cx - x0) * t, dy = (cy - y0) * t + Math.sin(i * 1.7) * drift;
           el.style.transform = `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) scale(${(1 - .85 * t).toFixed(3)}) rotate(${(t * (i % 2 ? 40 : -40)).toFixed(1)}deg)`;
           el.style.opacity = (1 - seg(t, .75, 1)).toFixed(3);
           if (t < 1) open++;
           tabsRings[i] && (tabsRings[i].style.strokeDashoffset = (1 - seg(t, .8, 1)).toFixed(3));
         });
-        tabsCount.textContent = open ? `${open} tab${open > 1 ? 's' : ''} open` : '1 record';
+        { const tc = open ? `${open} tab${open > 1 ? 's' : ''} open` : '1 record'; if (tabsCount.textContent !== tc) tabsCount.textContent = tc; }
         const swap = seg(p, .72, .82);
         $$('[data-in]', sc).forEach(e => { e.style.opacity = 1 - swap; e.style.transform = `translateY(${-swap * 20}px)`; });
         $$('[data-out]', sc).forEach(e => { e.style.opacity = swap; e.style.transform = `translateY(${(1 - swap) * 20}px)`; });
@@ -2845,4 +2848,4 @@ p.addEventListener('click',function(e){var b=e.target.closest('[data-next]');if(
 <link rel="stylesheet" href="assets/css/brand.css?v=20261214j">
 <link rel="stylesheet" href="assets/css/ui.css?v=20261210">
 <link rel="stylesheet" href="assets/css/home-type.css?v=20261213d">
-<script src="assets/js/auth.js?v=20261214b"></script>
+<script src="assets/js/auth.js?v=20261215a"></script>
