@@ -8,7 +8,7 @@ document.body.classList.add('h-host');
 /* ---- travelling record: hero -> Side A -> flips to Side B -> about -> closing CTA ---- */
 const stg=$('.proto-stage',root), rec=$('.proto-stage .record',root), secA=$('#side-a',root), secB=$('#side-b',root),
   uiA=$('#side-a .hs-main',root), uiB=$('#side-b .hs-main',root), slots=[$('#side-a .hs-rec .vinyl',root),$('#side-b .hs-rec .vinyl',root),$('.hs-about .hs-rec .vinyl',root),$('.s-close .vinyl[data-vinyl]',root)],
-  heroBox=$('.tabs-rec',root), heroVinyl=$('.tabs-rec .lvinyl',root)||$('.tabs-rec .vinyl',root);
+  heroBox=$('.tabs-rec',root), heroRot=$('.tabs-rec .rot',root), heroVinyl=$('.tabs-rec .lvinyl',root)||$('.tabs-rec .vinyl',root);
 if(RM||!stg||!rec||!secA||!secB||slots.some(x=>!x)) return;
 document.body.appendChild(stg);
 const onHome=()=>{const h=root.offsetParent!==null;stg.style.display=h?'':'none';return h};
@@ -43,13 +43,16 @@ function frame(now){ raf=0; if(!M||!onHome()) return; const dt=Math.min(64,now-l
   const K=M.keys; let u=0; while(u<K.length-2&&y>K[u+1][0]) u++; let a=K[u], b=K[u+1], t=b[0]>a[0]?V((y-a[0])/(b[0]-a[0])):1;
   if(y>=K[K.length-1][0]){ a=b=K[K.length-1]; t=1; } const g=W(t); let P;
   if(!M.mob&&y<=M.S2){ const e=W(V((y-M.en)/Math.max(1,M.S2-M.en))), to=at(0,true),
-      hx=heroBox?heroBox.getBoundingClientRect().left+.5*heroBox.clientWidth:.5*M.vw, hy=.48*vh,
+      hr=heroVinyl?heroVinyl.getBoundingClientRect():null,
+      hx=hr?hr.left+.5*hr.width:(heroBox?heroBox.getBoundingClientRect().left+.5*heroBox.clientWidth:.5*M.vw), hy=hr?hr.top+.5*hr.height:.48*vh,
       hs=heroVinyl?heroVinyl.offsetWidth:Math.min(.44*Math.min(M.vw,vh),420);
     P={x:H(hx,to.x,e),y:H(hy,to.y,e),size:H(hs,to.size,e)}; }
   else if(!M.mob&&y<=M.H3){ if(a[1]===b[1]) P=at(a[1],true); else { const p=at(a[1],true), q=at(b[1],true); P={x:H(p.x,q.x,g),y:H(p.y,q.y,g),size:H(p.size,q.size,g)}; } }
   else { if(a[1]===b[1]) P=at(a[1],false); else { const p=at(a[1],false), q=at(b[1],false); P={x:H(p.x,q.x,g),y:H(p.y,q.y,t),size:H(p.size,q.size,g)}; } }
   const pc=(()=>{const A=M.pct; if(y<=A[0][0]) return A[0][1]; for(let r=0;r<A.length-1;r++) if(y<=A[r+1][0]) return H(A[r][1],A[r+1][1],V((y-A[r][0])/Math.max(1,A[r+1][0]-A[r][0]))); return 100})();
-  const T={rx:0,ry:0,rz:-16+(pc<=62?160*pc/62:pc<70?160:160+100*V((pc-70)/30)),flip:180*W(V((pc-60)/18))};
+  const base=-16+(pc<=62?160*pc/62:pc<70?160:160+100*V((pc-70)/30));
+  if(y<M.en&&heroRot){ const m=/rotate\(([-\d.]+)deg\)/.exec(heroRot.style.transform||''); frame.off=(m?+m[1]:0)-base; N.rz=base+frame.off; }
+  const T={rx:0,ry:0,rz:base+(frame.off||0),flip:180*W(V((pc-62)/8))};
   const k=1-Math.exp(-dt/40); let moving=false;
   for(const key in T){ N[key]=H(N[key],T[key],k); if(Math.abs(N[key]-T[key])>.05) moving=true; }
   rec.style.transform=`translate3d(${(P.x-300).toFixed(2)}px,${(P.y-300).toFixed(2)}px,0) scale(${(P.size/600).toFixed(4)}) rotateX(${N.rx.toFixed(2)}deg) rotateY(${(N.ry+N.flip).toFixed(2)}deg)`;
