@@ -1047,6 +1047,21 @@ body:has(.ovl) .vback{display:none!important}
 .panel .stop input[type=text]{flex:1;min-width:0;height:36px;padding:0 12px;border:1px solid var(--line-strong,rgba(45,26,48,.2));border-radius:10px;background:#fff;font:500 13px "JetBrains Mono",monospace;text-transform:uppercase}
 .swatches{gap:8px!important}
 .swatch{width:32px!important;height:32px!important}
+
+/* text on header note: one tidy line */
+.contrast{display:block!important;line-height:1.45;padding:10px 12px!important;border-radius:12px!important}
+.contrast b{font-weight:700}
+/* text colours */
+.tcols{display:grid;gap:8px}
+.tcr{display:grid;grid-template-columns:minmax(0,1fr) 36px 92px auto;align-items:center;gap:8px;padding:8px 8px 8px 12px;border:1px solid var(--line);border-radius:14px;background:#FFFAF0}
+.tcn{display:flex;flex-direction:column;font:600 13.5px var(--f-ui);color:var(--ink);min-width:0}
+.tcq{font:500 11.5px var(--f-ui);color:#3f6b4a}
+.tcq.bad{color:#9a5a12}
+.tcr input[type=text]{width:100%;height:36px;padding:0 8px;border:1px solid var(--line-strong,rgba(45,26,48,.2));border-radius:10px;background:#fff;font:500 12.5px "JetBrains Mono",monospace;text-transform:uppercase;color:var(--ink)}
+.tca{height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font:600 12.5px var(--f-ui);color:var(--ink-2);cursor:pointer}
+.tca[aria-pressed="true"]{background:var(--plum,#2D1A30);color:var(--cream,#F7EEDC);border-color:transparent}
+/* heading colour override */
+#pf .sides .sec h2,#pf .sides .sec h3,#pf .sides .trk b,#pf .sides .album b,#pf .sides .press b,#pf .sides .bcv-big{color:var(--pf-h,var(--ink))!important}
 </style>
 
 </head><body><header class="st-top">
@@ -1109,6 +1124,7 @@ body:has(.ovl) .vback{display:none!important}
           <button class="pill" type="button" role="radio" aria-checked="false" data-tx="dark">Dark</button>
         </div>
         <p class="contrast" id="contrast"></p></div>
+      <div class="grp"><div class="gl"><h3>Text colours</h3><small>Auto follows the template</small></div><div class="tcols" id="tcols"></div></div>
       <div class="grp"><div class="gl"><h3>Type</h3></div><div class="opts" id="fonts" role="radiogroup" aria-label="Type pairing"></div></div>
       <div class="grp"><div class="gl"><h3>The record</h3></div><div class="opts four" id="vinyls" role="radiogroup" aria-label="Record style"></div></div>
       <div class="grp"><div class="gl"><h3>Motion and sides</h3></div>
@@ -1315,11 +1331,24 @@ function heroInk(cols) {
   return { ink: best, min: Math.min(...cols.map(x => ratio(best, x))) };
 }
 
+
+const TCOLS = [['h', 'Headings'], ['b', 'Body text'], ['m', 'Subtext'], ['l', 'Lines']];
+function drawTcNotes(v) {
+  const pf = $('#pf'), get = k => (v && v[k]) || getComputedStyle(pf).getPropertyValue(k).trim(), bg = get('--bg');
+  if (!valid(bg)) return;
+  $$('[data-tcq]').forEach(el => { const k = el.dataset.tcq; if (k === 'l') { el.textContent = ''; return; } const c = k === 'h' ? (valid((S.tc || {}).h || '') ? S.tc.h : get('--ink')) : get(k === 'b' ? '--ink' : '--muted'); if (!valid(c)) { el.textContent = ''; return; } const r = ratio(c, bg), ok = r >= (k === 'h' ? 3 : 4.5); el.className = 'tcq' + (ok ? '' : ' bad'); el.textContent = `${r.toFixed(1)}:1 ${ok ? 'readable' : 'hard to read'}`; });
+}
 /* ---------------- theme ---------------- */
 function applyTheme() {
   const t = TPL[S.tpl], f = FONTS[S.font], pf = $('#pf'), h = heroSpec(), hi = heroInk(h.cols);
   const v = { '--bg': t.bg, '--surface': t.sf, '--ink': t.ink, '--muted': t.mu, '--acc': S.acc, '--acc2': S.acc2, '--acc-ink': ratio('#141414', S.acc) > ratio('#ffffff', S.acc) ? '#141414' : '#ffffff', '--acc2-ink': ratio('#141414', S.acc2) > ratio('#ffffff', S.acc2) ? '#141414' : '#ffffff', '--hero': h.css, '--hero-ink': hi.ink, '--hero-on': ratio(hi.ink, '#141414') > ratio(hi.ink, '#ffffff') ? '#141414' : '#ffffff', '--line': lum(t.bg) < .2 ? 'rgba(255,255,255,.14)' : 'rgba(0,0,0,.12)', '--fh': f.h, '--fh-w': f.w, '--fh-ls': f.ls, '--fh-tt': f.tt, '--fb': f.b };
   if (S.bg.type === 'solid' && valid(S.bg.solid)) { const dk = lum(S.bg.solid) < .2; v['--bg'] = S.bg.solid; v['--ink'] = dk ? '#F7EEDC' : '#2D1A30'; v['--muted'] = dk ? 'rgba(247,238,220,.68)' : '#6B5270'; v['--surface'] = dk ? 'rgba(247,238,220,.06)' : 'rgba(45,26,48,.05)'; }
+  const tc = S.tc || (S.tc = {});
+  if (valid(tc.b || '')) v['--ink'] = tc.b;
+  if (valid(tc.m || '')) v['--muted'] = tc.m;
+  if (valid(tc.l || '')) { v['--line'] = tc.l; v['--line2'] = tc.l; } else pf.style.removeProperty('--line2');
+  if (valid(tc.h || '')) v['--pf-h'] = tc.h; else pf.style.removeProperty('--pf-h');
+  drawTcNotes(v);
   if (valid(S.acc)) { const mx = (a, b, t) => { const x = hex(a), y = hex(b); return '#' + x.map((c, i) => Math.round(c * (1 - t) + y[i] * t).toString(16).padStart(2, '0')).join(''); }; const slv = mx(S.acc, '#1a1020', .55); v['--sleeve'] = slv; v['--sleeve-ink'] = ratio('#F7EEDC', slv) >= ratio('#2D1A30', slv) ? '#F7EEDC' : '#2D1A30'; }
   Object.entries(v).forEach(([k, x]) => pf.style.setProperty(k, x));
   document.body.style.setProperty('--pf-bg', v['--bg']);
@@ -1547,6 +1576,8 @@ function drawStyle() {
   $('#stops').innerHTML = S.bg.stops.map((c, i) => `<div class="stop"><input type="color" value="${valid(c) ? c : '#000000'}" data-si="${i}" aria-label="Colour ${i + 1}"><input type="text" value="${c}" data-st="${i}" aria-label="Colour ${i + 1} hex"><button type="button" data-rm="${i}" aria-label="Remove colour ${i + 1}" ${S.bg.stops.length < 3 ? 'hidden' : ''}>×</button></div>`).join('');
   $('#addStop').hidden = S.bg.stops.length >= 4;
   radio($('#txtMode'), '[data-tx]', 'tx', S.tx);
+  { const tc = S.tc || (S.tc = {}), t = TPL[S.tpl], dflt = { h: t.ink, b: t.ink, m: t.mu, l: t.ink };
+    $('#tcols').innerHTML = TCOLS.map(([k, n]) => { const on = valid(tc[k] || ''), c = on ? tc[k] : (valid(dflt[k] || '') ? dflt[k] : '#2D1A30'); return `<div class="tcr"><span class="tcn">${n}<small class="tcq" data-tcq="${k}"></small></span><input type="color" value="${c}" data-tc="${k}" aria-label="${n} colour"><input type="text" value="${on ? c.toUpperCase() : 'Auto'}" data-tct="${k}" aria-label="${n} hex"><button type="button" class="tca" data-tca="${k}" aria-pressed="${!on}">Auto</button></div>`; }).join(''); drawTcNotes(); }
   $('#fonts').innerHTML = Object.entries(FONTS).map(([k, f]) => `<button class="opt fontopt" type="button" role="radio" aria-checked="${S.font === k}" data-font="${k}"><b class="fo-s" style="font-family:${f.h.replace(/"/g, '&quot;')};font-weight:${f.w}">${f.kind}</b><small class="fo-k">${f.fn}</small></button>`).join('');
   const VD = { black: 'Classic black grooves', colour: 'Your accent colour', splatter: 'Black with colour spots', picture: 'Your hero art on the disc' };
   const vsvg = k => { const base = k === 'black' || k === 'splatter' ? '#161616' : k === 'colour' ? S.acc : (heroSpec().cols || [S.acc])[0], ring = k === 'colour' || k === 'picture' ? 'rgba(0,0,0,.18)' : 'rgba(255,255,255,.10)';
@@ -1587,6 +1618,10 @@ P.addEventListener('input', e => {
   applyTheme(); saved();
 });
 P.addEventListener('change', e => { if (e.target.dataset.key) drawStyle(); });
+P.addEventListener('input', e => { const t = e.target, d = t.dataset; S.tc = S.tc || {};
+  if (d.tc) { S.tc[d.tc] = t.value; const tx = t.nextElementSibling; tx.value = t.value.toUpperCase(); t.parentElement.querySelector('.tca').setAttribute('aria-pressed', 'false'); applyTheme(); saved(); }
+  else if (d.tct && valid(t.value)) { S.tc[d.tct] = t.value; t.previousElementSibling.value = t.value; t.parentElement.querySelector('.tca').setAttribute('aria-pressed', 'false'); applyTheme(); saved(); } });
+P.addEventListener('click', e => { const b = e.target.closest('[data-tca]'); if (!b) return; delete S.tc[b.dataset.tca]; drawStyle(); applyTheme(); saved(); });
 /* ---------------- Figma-style colour picker for every colour field ---------------- */
 (() => {
   const pop = document.createElement('div'); pop.className = 'cpk'; pop.hidden = true; pop.setAttribute('data-keep-gradient', ''); pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Colour picker');
