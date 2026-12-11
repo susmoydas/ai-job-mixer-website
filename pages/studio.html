@@ -906,6 +906,19 @@ body:has(.ovl) .vback{display:none!important}
 #pf .bcv-go:active{transform:scale(.97)}
 #pf .bcv-f:nth-child(3){gap:16px}
 @container pf (max-width:760px){#pf .bcv-facts{grid-template-columns:1fr}#pf .bcv-f{padding:20px!important}#pf .bcv-f+.bcv-f{border-top:1px solid var(--line2)!important}#pf .bcv-go{align-self:stretch;justify-content:space-between}}
+
+/* record picker: real mini records, 2 x 2 */
+#vinyls{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+#vinyls .vopt{display:flex!important;flex-direction:column!important;align-items:center!important;gap:10px!important;padding:14px 10px!important;border-radius:16px!important;text-align:center!important;border:1px solid var(--line)!important;background:#FFFAF0!important;min-height:0!important}
+#vinyls .vopt[aria-checked="true"]{border:1.5px solid var(--plum,#2D1A30)!important;background:#fff!important}
+#vinyls .vd{flex:none;width:72px!important;height:72px!important;display:block}
+#vinyls .vd svg{width:72px!important;height:72px!important;display:block}
+#vinyls .vopt[aria-checked="true"] .vd svg{animation:vspin 6s linear infinite}
+@keyframes vspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#vinyls .vd svg{animation:none!important}}
+#vinyls .vt{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+#vinyls .vt b{font:600 14px/1.2 var(--f-ui);color:var(--ink)}
+#vinyls .vt small{font:400 12px/1.3 var(--f-ui);color:var(--ink-2)}
 </style>
 
 </head><body><header class="st-top">
@@ -1406,7 +1419,14 @@ function drawStyle() {
   $('#addStop').hidden = S.bg.stops.length >= 4;
   radio($('#txtMode'), '[data-tx]', 'tx', S.tx);
   $('#fonts').innerHTML = Object.entries(FONTS).map(([k, f]) => `<button class="opt fontopt" type="button" role="radio" aria-checked="${S.font === k}" data-font="${k}"><b class="fo-s" style="font-family:${f.h.replace(/"/g, '&quot;')};font-weight:${f.w}">${f.kind}</b><small class="fo-k">${f.fn}</small></button>`).join('');
-  $('#vinyls').innerHTML = Object.entries(VINYL).map(([k, n]) => `<button class="opt" type="button" role="radio" aria-checked="${S.vinyl === k}" data-vinyl="${k}"><span class="mini" style="background:${k === 'black' ? 'repeating-radial-gradient(circle,#151515 0 1.5px,#2a2a2a 1.5px 3px)' : k === 'colour' ? `radial-gradient(circle,${S.acc2} 0 30%,transparent 31%),${S.acc}` : k === 'splatter' ? `radial-gradient(circle at 30% 30%,${S.acc} 0 14%,transparent 15%),radial-gradient(circle at 70% 64%,${S.acc2} 0 12%,transparent 13%),#151515` : heroSpec().css}"></span><b>${n}</b></button>`).join('');
+  const VD = { black: 'Classic black grooves', colour: 'Your accent colour', splatter: 'Black with colour spots', picture: 'Your hero art on the disc' };
+  const vsvg = k => { const base = k === 'black' || k === 'splatter' ? '#161616' : k === 'colour' ? S.acc : (heroSpec().cols || [S.acc])[0], ring = k === 'colour' || k === 'picture' ? 'rgba(0,0,0,.18)' : 'rgba(255,255,255,.10)';
+    let g = ''; for (let r = 18; r <= 46; r += 3.5) g += `<circle cx="50" cy="50" r="${r}" fill="none" stroke="${ring}" stroke-width="1"/>`;
+    const spots = k === 'splatter' ? `<circle cx="30" cy="28" r="7" fill="${S.acc}"/><circle cx="72" cy="66" r="6" fill="${S.acc2}"/><circle cx="66" cy="24" r="3.5" fill="#F7EEDC"/><circle cx="24" cy="70" r="4.5" fill="${S.acc2}"/><circle cx="80" cy="42" r="3" fill="${S.acc}"/>` : '';
+    const pic = k === 'picture' ? `<path d="M10 70 L34 48 L52 62 L68 44 L92 70 A48 48 0 0 1 10 70Z" fill="rgba(255,255,255,.28)"/><circle cx="68" cy="30" r="7" fill="rgba(255,255,255,.45)"/>` : '';
+    const lab = k === 'colour' ? S.acc2 : k === 'picture' ? '#F7EEDC' : S.acc;
+    return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="${base}"/>${pic}${g}${spots}<circle cx="50" cy="50" r="15" fill="${lab}"/><circle cx="50" cy="50" r="2.5" fill="#161616"/></svg>`; };
+  $('#vinyls').innerHTML = Object.entries(VINYL).map(([k, n]) => `<button class="opt vopt" type="button" role="radio" aria-checked="${S.vinyl === k}" data-vinyl="${k}"><span class="vd">${vsvg(k)}</span><span class="vt"><b>${n}</b><small>${VD[k]}</small></span></button>`).join('');
   $$('[data-tg]').forEach(b => b.setAttribute('aria-checked', String(S[b.dataset.tg])));
 }
 const P = $('.panel');
