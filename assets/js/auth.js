@@ -161,3 +161,5 @@ window.__aijmNoise=function(ms){for(var i=0;i<ms.length;i++){var m=ms[i],e=m.tar
     setTimeout(function(){ try { localStorage.setItem('aijm_rail', document.body.classList.contains('rail') ? '1' : '0'); } catch (e) {} }, 0);
   });
 })();
+
+(function(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;function go(){var d=document.createElement('div'),r=document.createElement('div');d.className='ajm-dot';r.className='ajm-ring';document.body.append(d,r);document.documentElement.classList.add('ajm-cur');var x=-99,y=-99,rx=-99,ry=-99;addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;d.style.transform='translate('+x+'px,'+y+'px)';var t=e.target.closest&&e.target.closest('a,button,[role=button],label,select,summary,input,textarea');r.classList.toggle('on',!!t)},{passive:true});(function f(){rx+=(x-rx)*.2;ry+=(y-ry)*.2;r.style.transform='translate('+rx+'px,'+ry+'px)';requestAnimationFrame(f)})();document.addEventListener('mouseleave',function(){x=y=-99})}document.readyState!=='loading'?go():document.addEventListener('DOMContentLoaded',go)})();
