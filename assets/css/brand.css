@@ -955,3 +955,25 @@ html.ajm-cur,html.ajm-cur *{cursor:none!important}
 .ajm-ring{width:36px;height:36px;margin:-18px 0 0 -18px;border:1px solid #F7EEDC;transition:width .2s,height .2s,margin .2s,background .2s}
 .ajm-ring.on{width:56px;height:56px;margin:-28px 0 0 -28px;background:#F7EEDC}
 }
+/* ===== phone text safety: no overlaps, predictable sizes ===== */
+@media (max-width:640px){
+  html body :where(h1,h2,h3,h4,p,li,td,th,dd,dt,label,a,b,strong,em,small){overflow-wrap:break-word}
+  html body :where(td,th,li,dd,p){line-height:1.45}
+  html body :where(h1,h2,h3){text-wrap:balance}
+  /* 3-column tables (e.g. "What is shared where"): stack each row cleanly */
+  html body .list-scroll tr:not(:has(td:nth-child(4))){display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important;grid-template-areas:none!important}
+  html body .list-scroll tr:not(:has(td:nth-child(4))) td{grid-area:auto!important;width:100%!important;font-size:16px!important;line-height:1.45!important;color:inherit}
+  html body .list-scroll tr:not(:has(td:nth-child(4))) td:nth-child(1){font-size:18px!important;color:#6B5270}
+  html body .list-scroll tr:not(:has(td:nth-child(4))) td:nth-child(3){font-size:14px!important;color:#6B5270}
+  /* experience album covers: year only on the small cover (company is in the text beside it) */
+  html body .album .cov .org{display:none!important}
+  /* home portfolio card: two equal buttons side by side */
+  html body .home-view .pf-acts{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important}
+  html body .home-view .pf-acts > a{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px!important;height:auto!important;padding:8px 10px!important;font-size:13px!important;line-height:1.2!important;text-align:center;border-radius:999px!important;white-space:normal!important;margin:0!important;width:100%!important;box-sizing:border-box}
+  html body .home-view .pf-acts > a.ulink{border:1.5px solid currentColor!important}
+  html body .home-view .pf-acts > a .hgi-stroke{display:none}
+}
+@media (max-width:640px){
+  html body .home-view .pf-list li{display:grid!important;grid-template-columns:32px 1fr!important;column-gap:12px!important;row-gap:2px!important;align-items:baseline!important;font-size:18px!important;word-break:normal!important;overflow-wrap:normal!important}
+  html body .home-view .pf-list li span{grid-column:2!important;justify-self:start!important;font-size:14px!important;text-align:left!important}
+}
