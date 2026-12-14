@@ -1,4 +1,4 @@
-window.__aijmNoise=function(ms){for(var i=0;i<ms.length;i++){var m=ms[i],e=m.target.nodeType===1?m.target:m.target.parentElement;if(m.type==='characterData')continue;if(!e||!e.closest||!e.closest('#tabs,.proto-stage,.hs-rec,#hRail,.scene'))return false}return true};
+window.__aijmNoise=function(ms){for(var i=0;i<ms.length;i++){var m=ms[i],e=m.target.nodeType===1?m.target:m.target.parentElement;if(m.type==='characterData')continue;if(!e||!e.closest||!e.closest('#tabs,.proto-stage,.hs-rec,#hRail,.scene,.ajm-dot,.ajm-ring'))return false}return true};
 /* Signed-out by default: app pages need a sign-in first */
 (function(){
   var root=document.currentScript.src.replace(/assets\/js\/auth\.js.*$/,'');
