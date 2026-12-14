@@ -1074,5 +1074,5 @@ body.uni-open{overflow:hidden}
   html body:not(#_a#_b) .ptabs ~ *:last-child, html body:not(#_a#_b) .st-body, html body:not(#_a#_b) .pane{padding-bottom:96px}
 }
 .pf-nav .pf-back{flex:none;width:40px;height:40px;display:inline-grid;place-items:center;border-radius:50%;border:1px solid currentColor;color:inherit;text-decoration:none;margin-right:8px;font-size:18px}
-body.uni-has-top .backrow{display:none!important}
+body.uni-has-top :is(p.backrow,p.sp-back,p.pf-back){display:none!important}
 body.uni-has-top main.doc-main,body.uni-has-top > .ws > main{padding-top:24px!important}
