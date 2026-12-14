@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><!--aijm-loader--><link rel="preload" as="image" href="/assets/images/logo-mark.svg"><style id="aijm-boot">html.aijm-wait::before{content:"";position:fixed;inset:0;z-index:2147483646;background:#120a14;transition:opacity .45s cubic-bezier(.4,0,.2,1),visibility 0s .45s}html.aijm-wait::after{content:"";position:fixed;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;z-index:2147483647;background:url(/assets/images/logo-mark.svg) center/contain no-repeat;animation:aijmIn .35s ease both,aijmSpin 1.4s linear infinite;transition:opacity .3s ease,visibility 0s .45s}@media (max-width:640px){html.aijm-wait::after{width:132px;height:132px;margin:-66px 0 0 -66px}}html.aijm-wait.aijm-loaded::before,html.aijm-wait.aijm-loaded::after{opacity:0;visibility:hidden;animation:none!important;pointer-events:none}html.aijm-wait body{opacity:0}html.aijm-wait.aijm-loaded body{opacity:1;transition:opacity .45s ease}@keyframes aijmIn{from{opacity:0}to{opacity:1}}@keyframes aijmSpin{to{rotate:360deg}}@media (prefers-reduced-motion:reduce){html.aijm-wait::after{animation:none}}
+<!doctype html><html lang="en"><head><!--aijm-loader--><link rel="preload" as="image" href="/assets/images/logo-mark.svg"><style id="aijm-boot">html.aijm-wait::before{content:"";position:fixed;inset:0;z-index:2147483646;background:#120a14;transition:opacity .45s cubic-bezier(.4,0,.2,1),visibility 0s .45s}html.aijm-wait::after{content:"";position:fixed;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;z-index:2147483647;background:url(/assets/images/logo-mark.svg) center/contain no-repeat;animation:aijmIn .35s ease both;transition:opacity .3s ease,visibility 0s .45s}@media (max-width:640px){html.aijm-wait::after{width:132px;height:132px;margin:-66px 0 0 -66px}}html.aijm-wait.aijm-loaded::before,html.aijm-wait.aijm-loaded::after{opacity:0;visibility:hidden;animation:none!important;pointer-events:none}html.aijm-wait body{opacity:0}html.aijm-wait.aijm-loaded body{opacity:1;transition:opacity .45s ease}@keyframes aijmIn{from{opacity:0}to{opacity:1}}@keyframes aijmSpin{to{rotate:360deg}}@media (prefers-reduced-motion:reduce){html.aijm-wait::after{animation:none}}
 
 /* hero glow: pinned to the bottom of the visible screen on every phone/browser */
 html body .home-view .s-hero{background:var(--night)!important}
@@ -1091,7 +1091,6 @@ body.signed .authbar{--sgn:1}
   <aside class="sidebar" id="sidebar" aria-label="Your workspace">
     <div class="side-top">
       <a class="wm" href="#home" data-go="home"><img class="wm-mark" src="assets/images/logo-mark.svg" alt="" width="30" height="30"><span class="wm-t">AI Job <em>Mixer</em></span></a>
-    <a class="n" href="#top" data-go="home">Home</a>
       <button class="collapse" type="button" id="collapseBtn" aria-label="Collapse sidebar" aria-pressed="false" title="Collapse sidebar"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
     </div>
     <button class="my-record" type="button" data-go="my-record" aria-label="Open My record, your listening room" title="My record">
@@ -1349,6 +1348,7 @@ body.signed .authbar{--sgn:1}
   <div class="main">
     <header class="topbar">
       <button class="btn btn-ghost btn-sm menu-btn" id="menuBtn" data-menu aria-expanded="false" aria-controls="sidebar" aria-label="Open menu"><span class="hgi-stroke hgi-menu-01" aria-hidden="true"></span></button>
+      <a class="btn btn-ghost btn-sm" href="#home" data-go="home" data-nav="home"><span class="hgi-stroke hgi-home-01" aria-hidden="true"></span> Home</a>
       <p class="crumbs">Side A / <b id="crumb">CV &amp; letters</b></p>
       <span class="avatar" aria-label="Signed in as Mira de Vries (example)">MV</span>
     </header>
