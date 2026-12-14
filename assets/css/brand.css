@@ -980,3 +980,35 @@ html.ajm-cur,html.ajm-cur *{cursor:none!important}
 @media (max-width:640px){
   html body:not(#_a#_b) .home-view .pf-acts > a{font-size:13px!important;height:48px!important;min-height:48px!important;line-height:1.2!important}
 }
+/* ===== phone system: tap targets, 3 button sizes, 4pt type scale ===== */
+@media (max-width:640px){
+  /* 1. tap targets */
+  html body:not(#_a#_b) :is(span.av.si,.topbar .avatar,span.avatar){width:40px!important;height:40px!important;min-width:40px!important;font-size:14px!important;display:inline-grid!important;place-items:center}
+  html body:not(#_a#_b) :is(button.pill,.ui-seg button,.pills button,.pills .pill){min-height:40px!important;font-size:14px!important;padding-inline:16px!important}
+  html body:not(#_a#_b) button.xp-sw{width:52px!important;height:32px!important;position:relative}
+  html body:not(#_a#_b) button.xp-sw::after{content:"";position:absolute;inset:-6px -4px}
+  html body:not(#_a#_b) :is(.site-footer,footer,.foot-in,.pf-foot-nav) a{display:inline-flex!important;align-items:center;min-height:40px!important}
+  html body:not(#_a#_b) .nav-in a.wm{min-height:40px!important}
+  /* 2. three button sizes: 40 small, 44 regular, 48 primary/hero */
+  html body:not(#_a#_b) :is(.ui-btn,.btn,.savebtn,.pf-share,.cta,.hbtn,.ulink.ui-btn,.link.ui-btn):not(.rec-link){min-height:44px!important;height:auto!important;font-size:16px!important;box-sizing:border-box}
+  html body:not(#_a#_b) :is(.ui-btn--secondary,.btn-ghost,.btn-sm,.savebtn,.pf-share,.exp-tools .ui-btn,.flag-opts .ui-btn,.add .ui-btn){min-height:40px!important;font-size:14px!important}
+  html body:not(#_a#_b) :is(.ui-btn--primary,.hero-ctas .cta,.cta.lav,button[type=submit]){min-height:48px!important}
+  html body:not(#_a#_b) .home-view .hero-ctas :is(.cta,.link){min-height:48px!important;height:48px!important;font-size:16px!important}
+  /* 3. 4pt type scale: 36 / 24 / 20 / 16 / 14 / 12 */
+  html body:not(#_a#_b) :is(h1,h1.ui-h1,.who h1):not(#home *):not(#pf *):not(.mega){font-size:36px!important;line-height:40px!important}
+  html body:not(#_a#_b) h1:not(#home *):not(#pf *):not(.mega) em{font-size:inherit!important}
+  html body:not(#_a#_b) :is(h2,.ui-h2):not(#home *):not(#pf *):not(.mega){font-size:24px!important;line-height:28px!important}
+  html body:not(#_a#_b) h2:not(#home *):not(#pf *):not(.mega) em{font-size:inherit!important}
+  html body:not(#_a#_b) :is(h3,.ui-h3):not(#home *):not(#pf *):not(.mega):not(.sleeve h3){font-size:20px!important;line-height:24px!important}
+  html body:not(#_a#_b) :is(.ui-meta,.exp-co,.rec-text,.exp-list li,.p.role,p.short,.faq-btn span,.add .t,span.t){font-size:14px!important;line-height:20px!important}
+  html body:not(#_a#_b) .wm-t em{font-size:inherit!important}
+  html body:not(#_a#_b) .pprice strong{font-size:40px!important;line-height:44px!important}
+  html body:not(#_a#_b) .album small{font-size:14px!important}
+  /* 4. 12px only for labels/badges; helper text goes to 14 */
+  html body:not(#_a#_b) :is(p.meta,.meta span,span.sal,.cx-m,.cx-top .ui-meta,.cx-prog .ui-meta,.head-row .ui-meta,dt,dd,.pf-count,.cred-cost,.pcred,span.meta,.tx .meta,.pthumb-top span,.pmeta .ptheme,.sp-search-meta span,.ui-card small,.gl small,.meta small,.note,li.gaps,.gaps li){font-size:14px!important;line-height:20px!important}
+  /* 5. studio: last odd field card spans full width */
+  html body:not(#_a#_b) #cats > :last-child:nth-child(odd){grid-column:1/-1!important}
+  /* 6. pricing: drop the duplicate placeholder badge above the banner */
+  html body:not(#_a#_b) :has(+ .pr-bar) > .ui-chip.ui-status{display:none!important}
+  html body:not(#_a#_b) .pr-banner{font-size:14px!important;line-height:20px!important;padding:12px 16px!important}
+}
