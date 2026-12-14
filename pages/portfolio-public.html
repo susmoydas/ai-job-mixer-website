@@ -700,7 +700,7 @@ function renderPF() {
   const pf = $('#pf'), A = S.sections.filter(s => s.side === 'A'), B = S.sections.filter(s => s.side === 'B'), ini = initials();
   const nowTxt = S.open >= 0 && S.side === 'A' ? `Now playing · Track ${String(S.open + 1).padStart(2, '0')}: ${esc(D.projects[S.open].t)}` : S.side === 'A' ? 'Side A · The work' : 'Side B · The person';
   pf.innerHTML = `
-  <nav class="pf-nav" aria-label="Portfolio"><span class="pf-mark"><i aria-hidden="true"></i>${esc(D.name)}</span><span class="grow"></span>
+  <nav class="pf-nav" aria-label="Portfolio">${(()=>{try{return localStorage.getItem('aijm_signed')==='1'}catch(e){return false}})()?'<a class="pf-back" href="studio.html" aria-label="Back to Portfolio Studio"><span class="hgi-stroke hgi-arrow-left-01" aria-hidden="true"></span></a>':''}<span class="pf-mark"><i aria-hidden="true"></i>${esc(D.name)}</span><span class="grow"></span>
     ${S.sideB ? `<div class="pf-mini" role="group" aria-label="Choose a side"><button type="button" data-act="side" data-s="A" aria-pressed="${S.side === 'A'}">A · Work</button><button type="button" data-act="side" data-s="B" aria-pressed="${S.side === 'B'}">B · Person</button></div>` : ''}
     <button class="pf-share" type="button" data-act="wallet">Share</button></nav>
   <header class="pf-hero"><div class="wrap">
@@ -868,6 +868,6 @@ applyTheme();
 })();
 </script>
 </body></html>
-<link rel="stylesheet" href="../assets/css/brand.css?v=20261215f">
+<link rel="stylesheet" href="../assets/css/brand.css?v=20261216a">
 <link rel="stylesheet" href="../assets/css/ui.css?v=20261210">
-<script src="../assets/js/auth.js?v=20261215c"></script>
+<script src="../assets/js/auth.js?v=20261216a"></script>

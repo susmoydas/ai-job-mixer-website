@@ -163,3 +163,54 @@ window.__aijmNoise=function(ms){for(var i=0;i<ms.length;i++){var m=ms[i],e=m.tar
 })();
 
 (function(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;function go(){var d=document.createElement('div'),r=document.createElement('div');d.className='ajm-dot';r.className='ajm-ring';document.body.append(d,r);document.documentElement.classList.add('ajm-cur');var x=-99,y=-99,rx=-99,ry=-99;addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;d.style.transform='translate('+x+'px,'+y+'px)';var t=e.target.closest&&e.target.closest('a,button,[role=button],label,select,summary,input,textarea');r.classList.toggle('on',!!t)},{passive:true});(function f(){rx+=(x-rx)*.2;ry+=(y-ry)*.2;r.style.transform='translate('+rx+'px,'+ry+'px)';requestAnimationFrame(f)})();document.addEventListener('mouseleave',function(){x=y=-99})}document.readyState!=='loading'?go():document.addEventListener('DOMContentLoaded',go)})();
+
+/* ===== One navigation: same menu + top bar on every signed-in page ===== */
+(function(){
+  var signed=false;try{signed=localStorage.getItem('aijm_signed')==='1'}catch(e){}
+  if(!signed)return;
+  var me=document.querySelector('script[src*="assets/js/auth.js"]');if(!me)return;
+  var root=me.src.replace(/assets\/js\/auth\.js.*$/,'');
+  var P=root+'pages/',H=root+'home.html';
+  var MENU=[
+    {g:'Home',k:'',items:[['Home',H+'#home','home-01'],['Quick overview',P+'overview.html','dashboard-square-02'],['Progress',P+'progress.html','chart-increase']]},
+    {g:'Get hired',k:'A',items:[['Find jobs',H+'#find','job-search'],['CV & letters',H+'#improve','file-edit'],['Applications',H+'#my-record','check-list'],['Interview prep',H+'#interview','bubble-chat'],['Offer & salary',H+'#salary','dollar-circle'],['Remote jobs',P+'remote-jobs.html','globe-02'],['Talent marketplace',P+'marketplace.html','store-01']]},
+    {g:'Build identity',k:'B',items:[['Profile',P+'profile.html','user'],['LinkedIn',P+'linkedin.html','linkedin-01'],['Portfolio Studio',P+'studio.html','album-02'],['Portfolios',P+'portfolios.html','image-02']]},
+    {g:'Learning',k:'L',items:[['Courses',P+'courses.html','mortarboard-02'],['Career news',P+'career-news.html','news']]},
+    {g:'Account and support',k:'',items:[['Pricing',P+'pricing.html','credit-card'],['Purchase history',P+'purchases.html','invoice-01'],['Settings',P+'settings.html','settings-02'],['Contact us',P+'contact.html','mail-01'],['FAQ',P+'faq.html','help-square']]}
+  ];
+  var here=location.pathname.split('/').pop()||'home.html',hash=location.hash;
+  function isHere(u){var a=document.createElement('a');a.href=u;var f=a.pathname.split('/').pop();if(f!==here)return false;return f!=='home.html'||a.hash===(hash||'#home')}
+  var cur=null;MENU.forEach(function(g){g.items.forEach(function(it){if(!cur&&isHere(it[1]))cur={g:g.g,t:it[0]}})});
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+  function run(){
+    var page=here.replace('.html','');
+    if(page==='portfolio-public'||page==='sign-in'||page==='onboarding'||page==='home'||page==='quiz')return;
+    if(document.getElementById('sidebar'))return; /* page already has the shared sidebar + top bar */
+    /* drawer */
+    var html='<div class="uni-head"><a class="uni-wm" href="'+H+'"><img src="'+root+'assets/images/logo-mark.svg" alt="" width="28" height="28"><span>AI Job <em>Mixer</em></span></a><button class="uni-x" type="button" aria-label="Close menu"><span class="hgi-stroke hgi-cancel-01" aria-hidden="true"></span></button></div>'+
+      '<a class="uni-rec" href="'+H+'#my-record"><span class="uni-disc" aria-hidden="true"></span><span><b>My record</b><small>Your listening room</small></span></a>';
+    MENU.forEach(function(g){html+='<nav aria-label="'+esc(g.g)+'"><p>'+(g.k?'<i>'+g.k+'</i>':'')+esc(g.g)+'</p><ul>';g.items.forEach(function(it){html+='<li><a href="'+it[1]+'"'+(cur&&cur.t===it[0]?' aria-current="page"':'')+'><span class="hgi-stroke hgi-'+it[2]+'" aria-hidden="true"></span>'+esc(it[0])+'</a></li>'});html+='</ul></nav>'});
+    var dr=document.createElement('aside');dr.className='uni-drawer';dr.id='uniDrawer';dr.setAttribute('aria-label','Menu');dr.innerHTML=html;
+    var sc=document.createElement('div');sc.className='uni-scrim';
+    document.body.append(dr,sc);
+    var btn;
+    var st=document.querySelector('.st-top');
+    if(st){ /* Portfolio Studio: menu button replaces the back arrow */
+      var back=st.querySelector('.back');btn=document.createElement('button');btn.className='uni-menu';btn.type='button';btn.setAttribute('aria-label','Open menu');btn.innerHTML='<span class="hgi-stroke hgi-menu-01" aria-hidden="true"></span>';
+      if(back)back.replaceWith(btn);else st.prepend(btn);
+    }else{
+      var nav=document.querySelector('header.nav');
+      var bar=document.createElement('header');bar.className='uni-top';
+      bar.innerHTML='<button class="uni-menu" type="button" aria-label="Open menu"><span class="hgi-stroke hgi-menu-01" aria-hidden="true"></span></button><p class="uni-crumbs">'+(cur?esc(cur.g)+' / <b>'+esc(cur.t)+'</b>':'<b>'+esc(document.title.split('·')[0].trim())+'</b>')+'</p><a class="uni-av" href="'+P+'settings.html" aria-label="Account settings">MV</a>';
+      if(nav){nav.replaceWith(bar)}else document.body.prepend(bar);
+      btn=bar.querySelector('.uni-menu');
+      document.body.classList.add('uni-has-top');
+    }
+    var last=null;
+    function open(){last=document.activeElement;dr.classList.add('open');sc.classList.add('open');document.body.classList.add('uni-open');btn.setAttribute('aria-expanded','true');setTimeout(function(){var a=dr.querySelector('[aria-current]')||dr.querySelector('a');a&&a.focus()},50)}
+    function close(){dr.classList.remove('open');sc.classList.remove('open');document.body.classList.remove('uni-open');btn.setAttribute('aria-expanded','false');last&&last.focus&&last.focus()}
+    btn.addEventListener('click',open);sc.addEventListener('click',close);dr.querySelector('.uni-x').addEventListener('click',close);
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&dr.classList.contains('open'))close()});
+  }
+  document.readyState!=='loading'?run():document.addEventListener('DOMContentLoaded',run);
+})();
