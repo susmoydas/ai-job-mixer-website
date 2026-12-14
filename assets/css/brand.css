@@ -977,3 +977,6 @@ html.ajm-cur,html.ajm-cur *{cursor:none!important}
   html body .home-view .pf-list li{display:grid!important;grid-template-columns:32px 1fr!important;column-gap:12px!important;row-gap:2px!important;align-items:baseline!important;font-size:18px!important;word-break:normal!important;overflow-wrap:normal!important}
   html body .home-view .pf-list li span{grid-column:2!important;justify-self:start!important;font-size:14px!important;text-align:left!important}
 }
+@media (max-width:640px){
+  html body:not(#_a#_b) .home-view .pf-acts > a{font-size:13px!important;height:48px!important;min-height:48px!important;line-height:1.2!important}
+}
