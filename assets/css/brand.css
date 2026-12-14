@@ -947,3 +947,5 @@ html body :is(nav,aside,header,.ws-side,.side) svg [stroke]:not([stroke="none"])
 /* big display headings: tighter letters and words (hero untouched) */
 html body h2:not(#pf *):not(.pf *){letter-spacing:-0.045em!important;word-spacing:0!important}
 html body .save-state{display:none!important}
+html,body{cursor:url("../images/cursor.svg") 12 12,auto}
+a,button,[role=button],label,select,summary{cursor:url("../images/cursor.svg") 12 12,pointer!important}

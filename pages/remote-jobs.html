@@ -193,6 +193,6 @@ function say(html){var t=document.getElementById('toast');document.getElementByI
 <script>document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;document.querySelectorAll('#boards [data-g]').forEach(c=>c.style.display=(f==='All'||c.dataset.g===f||(c.dataset.g==='All roles'))?'':'none')}));</script><script>(function(){var live='any';function ok(c){var r=c.getAttribute('data-reach');if(live==='any')return true;if(live==='outside')return r==='world'||r==='mixed';return r!=='us';}
 var g=document.getElementById('boards');document.querySelectorAll('[data-live]').forEach(function(b){b.addEventListener('click',function(){live=b.getAttribute('data-live');document.querySelectorAll('[data-live]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});apply()})});
 function apply(){if(!g)return;g.querySelectorAll('.xp-card').forEach(function(c){if(!ok(c))c.setAttribute('data-hide-live','');else c.removeAttribute('data-hide-live')})}apply();})();</script></body></html>
-<link rel="stylesheet" href="../assets/css/brand.css?v=20261215a">
+<link rel="stylesheet" href="../assets/css/brand.css?v=20261215b">
 <link rel="stylesheet" href="../assets/css/ui.css?v=20261210">
 <script src="../assets/js/auth.js?v=20261215a"></script>
