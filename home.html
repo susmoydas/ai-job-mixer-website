@@ -6,7 +6,7 @@ html body .home-view .s-hero .stick{background:radial-gradient(90% 50% at 50% 10
 html body .home-view .s-hero .hero-glow{bottom:0!important;transform:translate(-50%,50%)!important}
 /* phone type scale (ref: 40/18/16, 20px gutters, 48px buttons) */
 @media (max-width:640px){
-  html body #home:not(#_z) .s-hero .mega{font-size:48px!important;line-height:48px!important}
+  html body #home:not(#_z) .s-hero .mega{font-size:clamp(44px,13.4vw,60px)!important;line-height:.96!important;white-space:nowrap}
   html body #home:not(#_z) :is(.sub,.big,.tabs-count,.m,.kicker){font-size:16px!important;line-height:24px!important}
   html body #home:not(#_z) :is(.hs-title,.s-tabs .big,.close-title,.hs-tools h2){font-size:40px!important;line-height:40px!important}
   html body #home:not(#_z) :is(.un-d,.eyb,.cnt-s,.hs-note,.co,.mm,.mm span,.side-tag,.mity-l,.pfbadge,.close-eyebrow,.un-k,.hs-about li span,.hs-tools small,.hs-tools li span){font-size:16px!important;line-height:24px!important}
@@ -15,7 +15,12 @@ html body .home-view .s-hero .hero-glow{bottom:0!important;transform:translate(-
   html body #home:not(#_z) :is(.cta,.s-hero .link,.un-btn,.ui-btn,.btn){font-size:16px!important;min-height:48px;display:inline-flex;align-items:center;justify-content:center}
   html body #home:not(#_z) .hs h3{font-size:24px!important;line-height:28px!important}
   html body #home:not(#_z) .pad{padding-left:20px!important;padding-right:20px!important}
-  html body #home:not(#_z) .s-hero .hero-copy{padding-top:96px!important}
+  html body #home:not(#_z) .s-hero .hero-ctas .cta{min-height:44px!important;height:44px!important;padding:0 20px!important;font-size:15px!important}
+  html body #home:not(#_z) .s-hero .hero-ctas .link{min-height:44px!important;height:44px!important;padding:0 16px!important;font-size:15px!important}
+  html body #home:not(#_z) .s-hero, html body #home:not(#_z) .s-hero .stick{min-height:100lvh!important}
+  html body .home-view .s-hero .stick{background:radial-gradient(120% 45% at 50% 100%,#3a2140 0,rgba(18,10,20,0) 100%)!important}
+  html body .home-view .s-hero .hero-glow{bottom:0!important;transform:translate(-50%,50%)!important}
+  html body #home:not(#_z) .s-hero .hero-copy{padding-top:clamp(112px,16svh,152px)!important}
   html body #home:not(#_z) :is(.hs,.s-close,.upnext){padding-top:56px!important;padding-bottom:56px!important}
   html body #home:not(#_z) .site-footer{padding-top:48px!important;padding-bottom:32px!important}
   html body #home:not(#_z) .s-hero .hero-copy{width:100%!important;max-width:100%!important;box-sizing:border-box;margin-inline:0!important}
