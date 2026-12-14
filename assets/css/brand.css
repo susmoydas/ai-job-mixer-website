@@ -953,7 +953,7 @@ html.ajm-cur,html.ajm-cur *{cursor:none!important}
 .ajm-dot,.ajm-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:2147483640;border-radius:50%;mix-blend-mode:difference}
 .ajm-dot{width:8px;height:8px;margin:-4px 0 0 -4px;background:#F7EEDC}
 .ajm-ring{width:36px;height:36px;margin:-18px 0 0 -18px;border:1px solid #F7EEDC;transition:width .2s,height .2s,margin .2s,background .2s}
-.ajm-ring.on{width:56px;height:56px;margin:-28px 0 0 -28px;background:#F7EEDC}
+.ajm-ring.on{width:44px;height:44px;margin:-22px 0 0 -22px}
 }
 /* ===== phone text safety: no overlaps, predictable sizes ===== */
 @media (max-width:640px){
@@ -1011,4 +1011,34 @@ html.ajm-cur,html.ajm-cur *{cursor:none!important}
   /* 6. pricing: drop the duplicate placeholder badge above the banner */
   html body:not(#_a#_b) :has(+ .pr-bar) > .ui-chip.ui-status{display:none!important}
   html body:not(#_a#_b) .pr-banner{font-size:14px!important;line-height:20px!important;padding:12px 16px!important}
+}
+/* ===== My record room (phone) ===== */
+@media (max-width:720px){
+  html body:not(#_a#_b) .ws .room-top .navmenu{width:40px!important;height:40px!important;min-width:40px!important;padding:0!important;gap:0!important;justify-content:center!important;align-items:center!important;border-radius:50%!important;font-size:20px!important}
+  html body:not(#_a#_b) .ws .room-top{gap:12px!important;padding:12px 16px!important}
+  html body:not(#_a#_b) #viewRoom .room-top h1{font-size:24px!important;line-height:28px!important;flex:1 1 0;min-width:0}
+  html body:not(#_a#_b) .ws .room-top .pills{width:100%}
+  html body:not(#_a#_b) .ws .painting{padding:16px!important;border-radius:24px!important;gap:16px!important}
+  html body:not(#_a#_b) .ws .painting .frame{width:72px!important;height:88px!important;padding:6px!important;border-radius:12px!important;overflow:hidden}
+  html body:not(#_a#_b) .ws .painting .frame .canvas{border-radius:8px!important}
+  html body:not(#_a#_b) .ws .player{padding:16px!important;border-radius:24px!important;flex-wrap:wrap}
+  html body:not(#_a#_b) .ws .player .mnow{display:block!important;flex:1 1 100%;opacity:1!important;color:#F7EEDC!important;font-size:14px!important;line-height:20px!important}
+  html body:not(#_a#_b) .ws .player .mnow b{color:#F7EEDC!important;font-size:18px!important;line-height:24px!important;opacity:1!important}
+}
+/* sleeves: livelier, touch-friendly interaction */
+html body .ws .sleeve{transition:transform .38s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,filter .2s;will-change:transform;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media (hover:hover){html body .ws .sleeve:hover{transform:translateY(-12px) rotate(-2deg)}}
+html body .ws .sleeve:active{transform:translateY(-6px) scale(.96)}
+html body .ws .sleeve.playing{transform:translateY(-16px)}
+html body .ws .sleeve:focus-visible{outline:2px solid #CEB6D6;outline-offset:3px}
+html body .ws .plank .sleeve:nth-child(even){transition-delay:.02s}
+/* ===== Career news stories (phone) ===== */
+@media (max-width:640px){
+  html body:not(#_a#_b) .stories .story{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:12px!important;padding:16px!important;margin:0 0 12px!important;border:1px solid rgba(45,26,48,.1)!important;border-radius:24px!important;background:#FFFAF0!important;min-height:0!important;height:auto!important}
+  html body:not(#_a#_b) .stories .story .s-main{display:flex;flex-direction:column;gap:8px;width:100%;flex:none!important}
+  html body:not(#_a#_b) .stories .story .tagp{display:inline-flex!important;width:auto!important;align-self:flex-start;padding:4px 12px!important;border-radius:999px!important;font-size:12px!important}
+  html body:not(#_a#_b) .stories .story :is(.s-title,.s-take,.s-meta){margin:0!important}
+  html body:not(#_a#_b) .stories .story .s-title, html body:not(#_a#_b) .stories .story .s-title button{font-size:18px!important;line-height:24px!important;text-align:left}
+  html body:not(#_a#_b) .stories .story .s-take{font-size:16px!important;line-height:24px!important}
+  html body:not(#_a#_b) .stories .story .savebtn{margin:0!important;align-self:flex-start}
 }
