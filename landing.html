@@ -1,1 +1,8 @@
-<!doctype html><meta charset="utf-8"><title>AI Job Mixer</title><script>location.replace("home.html"+(location.hash||""))</script><a href="home.html">Continue</a>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>AI Job Mixer</title>
+<script>
+(function(){
+  var h=location.hash||'',q=location.search||'',k=h.slice(1);
+  var m={'find':'find-jobs.html','improve':'cv-and-letters.html','tailor':'cv-and-letters.html','cover':'cv-and-letters.html','my-record':'applications.html','interview':'interview-prep.html','salary':'offer-and-salary.html'};
+  location.replace((m[k]||'index.html')+q+h);
+})();
+</script></head><body><a href="index.html">Continue to AI Job Mixer</a></body></html>

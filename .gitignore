@@ -17,3 +17,6 @@ npm-debug.log*
 *.tmp
 *.swp
 .env*
+
+# Local browser profile
+chp/
