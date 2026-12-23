@@ -80,3 +80,26 @@ Then open:
 - `home.html` contains the main experience; many app pages in `pages/` share the same shell/layout patterns.
 - Shared duplicated CSS blocks were extracted into `assets/css/app-shell.css`, `assets/css/app-page-shared.css`, `assets/css/app-page-common.css`, and `assets/css/legal-page.css` to reduce repetition.
 - `design/` contains source/export artifacts and is not required for runtime.
+
+## Folder map
+
+```
+/                     Live site pages (index.html = home, about.html, studio.html …).
+                      Every page is self-contained: CSS, JS, icons and images are inline.
+pages/                Redirect stubs so old /pages/*.html links still work.
+assets/
+  brand/              Logo mark (light, dark) and favicon, SVG.
+  images/             Photos and illustrations (sponsor logo, team photo, room art).
+  icons/hugeicons/    Icon font source (already inlined into the pages).
+  js/                 Source copies of shared scripts (already inlined into the pages).
+design/
+  logo/               Official logo + 3D / on-dark / on-light versions.
+  mockups/            Logo-in-use mockup sheet.
+  billboards/         Out-of-home mockups (lobby, billboard, lightbox …).
+  photos/             Stock photos used to build the mockups.
+  scripts/            Python builders for the files above (run from design/).
+  exports/            Single-file HTML exports (portfolio, profile, studio).
+docs/                 Design audit and component notes.
+serve.py              Local preview: python3 serve.py → http://localhost:8080/
+vercel.json           Deploy config.
+```

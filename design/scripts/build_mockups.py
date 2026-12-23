@@ -287,7 +287,7 @@ out.append(tile("16 Light · poster", x, y, S, S, b))
 # ===== PHOTO SCENES (Unsplash, graded to brand) — drawn over the vector versions =====
 import base64
 def img64(f):
-    return "data:image/jpeg;base64," + base64.b64encode(open("figma/photos/" + f, "rb").read()).decode()
+    return "data:image/jpeg;base64," + base64.b64encode(open("photos/" + f, "rb").read()).decode()
 PH = {f: img64(f) for f in ("lightbox.jpg", "card-hand.jpg", "cards.jpg", "lobby.jpg", "container.jpg", "phone-hand.jpg")}
 DIM = {"lightbox.jpg": (1600, 2133), "card-hand.jpg": (1600, 1067), "cards.jpg": (1600, 1067), "lobby.jpg": (1600, 900), "container.jpg": (1600, 2400), "phone-hand.jpg": (1600, 1067)}
 def photo_tile(name, x, y, f, cx, cy, cw, overlay="", grade=(PLUM, .85, NIGHT, .25), art_blend="normal"):
@@ -349,5 +349,5 @@ out.append(photo_tile("15 Card stack · photo", x, y, "cards.jpg", 150, 80, 960,
 H = ly + S
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
        f'<defs>{"".join(defs)}</defs>' + "".join(out) + "</svg>")
-open("figma/aijm-logo-mockups.svg", "w").write(svg)
+open("mockups/aijm-logo-mockups.svg", "w").write(svg)
 print(W, H, len(svg))

@@ -1,6 +1,6 @@
-# Out-of-home mockups (billboards / signage) for AI Job Mixer. Run from repo root.
+# Out-of-home mockups (billboards / signage) for AI Job Mixer. Run from the design/ folder: python3 scripts/build_billboards.py
 import base64, re
-ROOT = "figma/"
+ROOT = ""
 logo = open(ROOT + "logo/aijm-logo-3d-mark.svg").read()
 LDEFS = re.search(r"<defs>(.*?)</defs>", logo, re.S).group(1)
 LMARK = re.search(r'(<g id="AI Job Mixer mark">.*</g>)', logo, re.S).group(1)

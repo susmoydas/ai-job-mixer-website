@@ -187,7 +187,7 @@ window.__aijmNoise=function(ms){for(var i=0;i<ms.length;i++){var m=ms[i],e=m.tar
     if(page==='portfolio-public'||page==='sign-in'||page==='onboarding'||page==='home'||page==='quiz')return;
     if(document.getElementById('sidebar'))return; /* page already has the shared sidebar + top bar */
     /* drawer */
-    var html='<div class="uni-head"><a class="uni-wm" href="'+H+'"><img src="'+root+'assets/images/logo-mark.svg" alt="" width="28" height="28"><span>AI Job <em>Mixer</em></span></a><button class="uni-x" type="button" aria-label="Close menu"><span class="hgi-stroke hgi-cancel-01" aria-hidden="true"></span></button></div>'+
+    var html='<div class="uni-head"><a class="uni-wm" href="'+H+'"><img src="'+root+'assets/brand/logo-mark.svg" alt="" width="28" height="28"><span>AI Job <em>Mixer</em></span></a><button class="uni-x" type="button" aria-label="Close menu"><span class="hgi-stroke hgi-cancel-01" aria-hidden="true"></span></button></div>'+
       '<a class="uni-rec" href="'+H+'#my-record"><span class="uni-disc" aria-hidden="true"></span><span><b>My record</b><small>Your listening room</small></span></a>';
     MENU.forEach(function(g){html+='<nav aria-label="'+esc(g.g)+'"><p>'+(g.k?'<i>'+g.k+'</i>':'')+esc(g.g)+'</p><ul>';g.items.forEach(function(it){html+='<li><a href="'+it[1]+'"'+(cur&&cur.t===it[0]?' aria-current="page"':'')+'><span class="hgi-stroke hgi-'+it[2]+'" aria-hidden="true"></span>'+esc(it[0])+'</a></li>'});html+='</ul></nav>'});
     var dr=document.createElement('aside');dr.className='uni-drawer';dr.id='uniDrawer';dr.setAttribute('aria-label','Menu');dr.innerHTML=html;
