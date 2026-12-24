@@ -5764,4 +5764,16 @@ function later(){clearTimeout(t);t=setTimeout(fix,250)}
 function start(){new MutationObserver(function(ms){if(busy)return;for(var k=0;k<ms.length;k++)if(ms[k].target===pf){needReset=true;break}later()}).observe(pf,{attributes:true,attributeFilter:['style','class'],childList:true,subtree:true});setTimeout(fix,600)}
 var tries=0,iv=setInterval(function(){pf=document.getElementById('pf');if(pf||++tries>60){clearInterval(iv);if(pf)start()}},200);
 })();</script>
+<style id="studio-white-cards-2026-12-24">
+/* Every template, light or dark: project, experience, education, leadership and contact cards are white with plum text. */
+html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7) #pf :is(ol.tracks > li,.albums > .album,.press > li,.feats > .feat,.card-mini){background:#FFFFFF!important;border:1.5px solid rgba(45,26,48,.14)!important;color:#2D1A30!important;opacity:1!important}
+html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7) #pf :is(ol.tracks > li,.albums > .album,.press > li,.feats > .feat,.card-mini) *:not(.cov):not(.cov *):not(.th):not(.th *):not(.pl):not(.pl *){color:#2D1A30!important}
+html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7) #pf :is(ol.tracks > li,.albums > .album,.press > li,.feats > .feat,.card-mini) :is(small,p,.meta,.sub,time){color:#3a2440!important}
+html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7) #pf :is(ol.tracks > li,.albums > .album,.press > li,.feats > .feat,.card-mini) :is(.tg span,.chip,.yr):not(.cov *){background:#F3E9D7!important;border:1px solid rgba(45,26,48,.2)!important;color:#2D1A30!important}
+html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7) #pf .trk .th:not([style*="url("]){background:#2D1A30!important;color:#FFFFFF!important}
+html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7) #pf .trk .th:not([style*="url("]) i{background:#FFFFFF!important;color:#2D1A30!important}
+html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7) #pf .trk .pl{background:#2D1A30!important;color:#FFFFFF!important}
+html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7) #pf .trk .pl *{color:#FFFFFF!important}
+html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7) #pf :is(ol.tracks > li,.albums > .album,.press > li,.feats > .feat,.card-mini) :is(a,button).pfb,html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7) #pf :is(ol.tracks > li,.albums > .album,.press > li,.feats > .feat,.card-mini) .btn{background:#2D1A30!important;color:#FFFFFF!important;border-color:#2D1A30!important}
+</style>
 </body></html>
