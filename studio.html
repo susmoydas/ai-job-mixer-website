@@ -5701,7 +5701,7 @@ html body .ws .room .obj>.tag{background:rgba(18,10,20,.84)!important;font-size:
 /* Tonearm rests on the record, not beside it */
 html body #pf .deck .arm{transform-origin:78% 11.25%!important;transform:rotate(2deg)!important;transition:transform .5s cubic-bezier(.2,.7,.2,1)!important;z-index:4!important}
 /* Light palettes: project rows sit on cream paper so they stand off the page; number tiles always plum */
-html body:not(#_s1#_s2#_s3#_s4#_s5) #pf.pf-light ol.tracks > li{background:#FFFAF0!important;border-color:rgba(45,26,48,.18)!important}
+html body:not(#_s1#_s2#_s3#_s4#_s5) #pf.pf-light ol.tracks > li{background:#FFFFFF!important;border-color:rgba(45,26,48,.18)!important}
 html body:not(#_s1#_s2#_s3#_s4#_s5) #pf.pf-light ol.tracks > li :is(small,.meta){color:#4a3350!important}
 html body:not(#_s1#_s2#_s3#_s4#_s5) #pf .trk .th:not([style*="url("]){background:#2D1A30!important;color:#F7EEDC!important}
 html body:not(#_s1#_s2#_s3#_s4#_s5) #pf .trk .th:not([style*="url("]) i{background:#F7EEDC!important;color:#2D1A30!important}
@@ -5709,10 +5709,13 @@ html body:not(#_s1#_s2#_s3#_s4#_s5) #pf.pf-light .trk .tg span{background:#F3E9D
 html body:not(#_s1#_s2#_s3#_s4#_s5) #pf.pf-light .trk .pl{background:#2D1A30!important;color:#F7EEDC!important}
 
 /* All templates: every card (projects, experience, education, leadership, contact) stands off the page and its text is readable */
-html body:not(#_s1#_s2#_s3#_s4#_s5#_s6) #pf.pf-light :is(ol.tracks > li,.albums > .album,.press > li,.feats > .feat,.card-mini){background:#FFFAF0!important;border:1px solid rgba(45,26,48,.18)!important;color:#2D1A30!important;opacity:1!important}
-html body:not(#_s1#_s2#_s3#_s4#_s5#_s6) #pf.pf-light.pf-white :is(ol.tracks > li,.albums > .album,.press > li,.feats > .feat,.card-mini){background:color-mix(in srgb,var(--bg) 86%,#2D1A30)!important;border-color:rgba(45,26,48,.24)!important}
+html body:not(#_s1#_s2#_s3#_s4#_s5#_s6) #pf.pf-light :is(ol.tracks > li,.albums > .album,.press > li,.feats > .feat,.card-mini){background:#FFFFFF!important;border:1.5px solid rgba(45,26,48,.14)!important;color:#2D1A30!important;opacity:1!important}
+
 html body:not(#_s1#_s2#_s3#_s4#_s5#_s6) #pf.pf-light :is(ol.tracks > li,.albums > .album,.press > li,.feats > .feat,.card-mini) :not(.cov):not(.cov *):not(.th):not(.th *):not(.pl):not(.pl *):not(button.btn):not(.pfb){color:#2D1A30!important}
-html body:not(#_s1#_s2#_s3#_s4#_s5#_s6) #pf.pf-light :is(ol.tracks > li,.albums > .album,.press > li,.feats > .feat,.card-mini) :is(small,p,.meta,.sub,time){color:#4a3350!important}
+html body:not(#_s1#_s2#_s3#_s4#_s5#_s6) #pf.pf-light :is(ol.tracks > li,.albums > .album,.press > li,.feats > .feat,.card-mini) :is(small,p,.meta,.sub,time){color:#33203a!important}
+html body:not(#_s1#_s2#_s3#_s4#_s5#_s6) #pf .album .cov .rec{outline:3px solid var(--cv-ink,#F7EEDC)!important;outline-offset:-3px}
+html body:not(#_s1#_s2#_s3#_s4#_s5#_s6) #pf.pf-light ol.tracks > li{background:#FFFFFF!important}
+html body:not(#_s1#_s2#_s3#_s4#_s5#_s6) #pf section :is(h2,h3){opacity:1!important}
 html body:not(#_s1#_s2#_s3#_s4#_s5#_s6) #pf.pf-dark :is(ol.tracks > li,.albums > .album,.press > li,.feats > .feat,.card-mini){background:color-mix(in srgb,var(--bg) 80%,#FFFAF0)!important;border:1px solid rgba(255,250,240,.3)!important;color:#FFFAF0!important;opacity:1!important}
 html body:not(#_s1#_s2#_s3#_s4#_s5#_s6) #pf.pf-dark :is(ol.tracks > li,.albums > .album,.press > li,.feats > .feat,.card-mini) :not(.cov):not(.cov *):not(.th):not(.th *):not(.pl):not(.pl *):not(button.btn):not(.pfb){color:#FFFAF0!important}
 html body:not(#_s1#_s2#_s3#_s4#_s5#_s6) #pf.pf-dark :is(ol.tracks > li,.albums > .album,.press > li,.feats > .feat,.card-mini) :is(small,p,.meta,.sub,time){color:rgba(255,250,240,.85)!important}

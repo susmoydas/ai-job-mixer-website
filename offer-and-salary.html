@@ -6384,7 +6384,7 @@ html body:not(#_k1#_k2#_k3#_k4#_k5#_k6#_k7) #viewInterview .mscore .note{color:#
 /* strengths / areas: two columns of readable rows */
 html body:not(#_k1#_k2#_k3#_k4#_k5#_k6#_k7) #viewInterview .sgrid{gap:16px!important;background:transparent!important;border-radius:0!important;overflow:visible!important}
 html body:not(#_k1#_k2#_k3#_k4#_k5#_k6#_k7) #viewInterview .sgrid > .rcard{background:#F3E9D7!important;border-radius:16px!important}
-html body:not(#_k1#_k2#_k3#_k4#_k5#_k6#_k7) #viewInterview .rcard > p.rh::after{display:none!important}
+html body:not(#_k1#_k2#_k3#_k4#_k5#_k6#_k7) #viewInterview .sgrid .rcard > p.rh::after{display:none!important}
 html body:not(#_k1#_k2#_k3#_k4#_k5#_k6#_k7) #viewInterview :is(.sgrid,.pack) .rcard > p.rh{display:inline-flex!important;padding:8px 16px!important;border-radius:999px!important;font:700 16px/1.2 Inter,sans-serif!important;margin-bottom:16px!important}
 html body:not(#_k1#_k2#_k3#_k4#_k5#_k6#_k7) #viewInterview .sgrid > .r-pos > p.rh{background:#2E6B64!important;color:#FFFAF0!important}
 html body:not(#_k1#_k2#_k3#_k4#_k5#_k6#_k7) #viewInterview .sgrid > .r-neg > p.rh{background:#A24E20!important;color:#FFFAF0!important}
@@ -6414,4 +6414,57 @@ html body:not(#_k1#_k2#_k3#_k4#_k5#_k6#_k7) #viewInterview .pack > .rcard:nth-ch
 html body:not(#_k1#_k2#_k3#_k4#_k5#_k6#_k7) #viewInterview .pack > .rcard:nth-child(6) li::before{background-color:#2E6B64!important}
 @media (max-width:640px){html body:not(#_k1#_k2#_k3#_k4#_k5#_k6#_k7) #viewInterview .mscore #ivScore{font-size:48px!important}}
 </style>
-</body></html>
+<style id="cv-builder-2026-12-24">
+#p-build{margin-top:24px}
+#p-build .cvb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+#p-build .cvb-form{background:#FFFAF0;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:16px}
+#p-build .cvb-form h2{font:700 24px/1.2 "Inter Tight",Inter,sans-serif;color:#2D1A30;margin:0;letter-spacing:-.02em}
+#p-build .cvb-form p.sub{font:400 15px/1.5 Inter,sans-serif;color:#2D1A30;margin:-8px 0 0}
+#p-build .cvb-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#p-build label{display:flex;flex-direction:column;gap:6px;font:600 14px/1.3 Inter,sans-serif;color:#2D1A30}
+#p-build label small{font-weight:400;color:#4a3350}
+#p-build input,#p-build textarea{font:400 15px/1.5 Inter,sans-serif;color:#2D1A30;background:#fff;border:1.5px solid rgba(45,26,48,.2);border-radius:12px;padding:10px 12px;width:100%;box-sizing:border-box;resize:vertical}
+#p-build input:focus,#p-build textarea:focus{outline:2px solid #2D1A30;outline-offset:1px}
+#p-build .cvb-acts{display:flex;gap:12px;flex-wrap:wrap}
+#p-build .cvb-prev{position:sticky;top:88px;background:#fff;border-radius:20px;padding:40px;color:#2D1A30;font:400 14px/1.55 Inter,sans-serif;border:1px solid rgba(45,26,48,.12)}
+#p-build .cvb-prev h1{font:700 30px/1.1 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+#p-build .cvb-prev .ttl{font-size:17px;font-weight:600;margin:4px 0 8px}
+#p-build .cvb-prev .ct{color:#4a3350;font-size:13px}
+#p-build .cvb-prev h3{font:700 13px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6B5270;margin:24px 0 8px}
+#p-build .cvb-prev .it{margin:0 0 10px}#p-build .cvb-prev .it b{display:block}
+#p-build .cvb-prev .sk{display:flex;flex-wrap:wrap;gap:6px}#p-build .cvb-prev .sk span{background:#F3E9D7;border-radius:999px;padding:4px 10px;font-size:13px}
+@media (max-width:900px){#p-build .cvb{grid-template-columns:1fr}#p-build .cvb-prev{position:static;padding:24px}}
+@media (max-width:520px){#p-build .cvb-row{grid-template-columns:1fr}}
+</style>
+<script id="cv-builder-js">(function(){
+var tabs=document.querySelector('.tool-tabs'),cover=document.getElementById('p-cover');if(!tabs||!cover||document.getElementById('t-build'))return;
+var b=document.createElement('button');b.className='pill';b.setAttribute('role','tab');b.id='t-build';b.setAttribute('aria-selected','false');b.setAttribute('aria-controls','p-build');b.tabIndex=-1;b.textContent='Build your CV';tabs.appendChild(b);
+var F=[['name','Full name','Mira de Vries'],['title','Job title','Product Strategist'],['email','Email','mira@example.com'],['phone','Phone','+31 6 1234 5678'],['loc','City','Amsterdam'],['link','Website or LinkedIn','linkedin.com/in/miradevries']];
+var p=document.createElement('section');p.id='p-build';p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby','t-build');p.hidden=true;
+p.innerHTML='<div class="cvb"><form class="cvb-form" autocomplete="on"><h2>Build your CV</h2><p class="sub">Fill in the form. Your CV builds on the right as you type, then download it as a PDF.</p><div class="cvb-row">'+F.map(function(f){return '<label>'+f[1]+'<input name="'+f[0]+'" value="'+f[2]+'"></label>'}).join('')+'</div>'+
+'<label>About you<small>Two or three sentences</small><textarea name="sum" rows="3">Product strategist who turns client research into roadmaps teams commit to. Five years across civic tech and B2B tools.</textarea></label>'+
+'<label>Experience<small>One job per line: Role | Company | Years | What you did</small><textarea name="exp" rows="4">Product Strategist | Fieldnote Labs | 2022 – now | Ran discovery for three internal tools, research to roadmap.\nUX Researcher | Civic Studio | 2019 – 2022 | Service blueprinting for a civic services redesign.</textarea></label>'+
+'<label>Education<small>One per line: Degree | School | Year</small><textarea name="edu" rows="2">MSc Political Communication | University of Amsterdam | 2019</textarea></label>'+
+'<label>Skills<small>Separate with commas</small><input name="sk" value="Discovery, Roadmapping, Workshops, Service design, User research"></label>'+
+'<label>Languages<small>Separate with commas</small><input name="lang" value="English (fluent), Dutch (native)"></label>'+
+'<div class="cvb-acts"><button type="button" class="btn btn-ink" id="cvbPdf">Download PDF</button><button type="button" class="btn btn-ghost" id="cvbClear">Clear form</button></div></form><article class="cvb-prev" id="cvbPrev" aria-live="polite"></article></div>';
+cover.parentNode.insertBefore(p,cover.nextSibling);
+var form=p.querySelector('form'),prev=p.querySelector('#cvbPrev');
+function e(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function lines(v){return String(v||'').split('\n').map(function(l){return l.split('|').map(function(x){return x.trim()})}).filter(function(a){return a[0]})}
+function render(){var d={};new FormData(form).forEach(function(v,k){d[k]=v});
+var h='<h1>'+e(d.name||'Your name')+'</h1><p class="ttl">'+e(d.title)+'</p><p class="ct">'+[d.email,d.phone,d.loc,d.link].filter(Boolean).map(e).join(' · ')+'</p>';
+if(d.sum)h+='<h3>About</h3><p>'+e(d.sum)+'</p>';
+var ex=lines(d.exp);if(ex.length)h+='<h3>Experience</h3>'+ex.map(function(a){return '<div class="it"><b>'+e(a[0])+(a[1]?', '+e(a[1]):'')+'</b><span class="ct">'+e(a[2]||'')+'</span>'+(a[3]?'<p style="margin:4px 0 0">'+e(a[3])+'</p>':'')+'</div>'}).join('');
+var ed=lines(d.edu);if(ed.length)h+='<h3>Education</h3>'+ed.map(function(a){return '<div class="it"><b>'+e(a[0])+'</b><span class="ct">'+e([a[1],a[2]].filter(Boolean).join(' · '))+'</span></div>'}).join('');
+var sk=String(d.sk||'').split(',').map(function(x){return x.trim()}).filter(Boolean);if(sk.length)h+='<h3>Skills</h3><div class="sk">'+sk.map(function(x){return '<span>'+e(x)+'</span>'}).join('')+'</div>';
+if(d.lang)h+='<h3>Languages</h3><p>'+e(d.lang)+'</p>';prev.innerHTML=h;try{localStorage.setItem('aijm_cvb',JSON.stringify(d))}catch(_){}}
+try{var sv=JSON.parse(localStorage.getItem('aijm_cvb')||'null');if(sv)Object.keys(sv).forEach(function(k){if(form.elements[k])form.elements[k].value=sv[k]})}catch(_){}
+form.addEventListener('input',render);render();
+p.querySelector('#cvbClear').onclick=function(){[].forEach.call(form.elements,function(el){if(el.name)el.value=''});render()};
+p.querySelector('#cvbPdf').onclick=function(){var css=document.getElementById('cv-builder-2026-12-24').textContent.replace(/#p-build /g,'');var w=window.open('','_blank');if(!w)return;w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+e(form.elements.name.value||'CV')+' CV</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Inter+Tight:wght@700&display=swap" rel="stylesheet"><style>'+css+'body{margin:0}.cvb-prev{border:0;position:static;max-width:760px;margin:0 auto}@page{margin:16mm}</style></head><body><article class="cvb-prev">'+prev.innerHTML+'</article><script>setTimeout(function(){print()},600)<\/script></body></html>');w.document.close()};
+function show(on){p.hidden=!on;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;var sb=document.getElementById('sourceBox');if(sb)sb.style.display=on?'none':'';if(on){document.querySelectorAll('[data-panel]').forEach(function(x){if(x!==p)x.hidden=true});tabs.querySelectorAll('[role=tab]').forEach(function(t){if(t!==b){t.setAttribute('aria-selected','false');t.tabIndex=-1}})}}
+b.addEventListener('click',function(ev){ev.stopImmediatePropagation();show(true)},true);
+tabs.addEventListener('click',function(ev){var t=ev.target.closest('[role=tab]');if(t&&t!==b&&!p.hidden){show(false)}},true);
+})();</script>
+<style id="round-2026-12-24d">html body:not(#_k1#_k2#_k3#_k4#_k5#_k6#_k7) #viewInterview .rgrid > :is(.intent,.risk) > p.rh::before{background:#CEB6D6!important}html body:not(#_k1#_k2#_k3#_k4#_k5#_k6#_k7) #viewInterview .rgrid > :is(.intent,.risk) > p.rh::after{background-color:#2D1A30!important}</style></body></html>
