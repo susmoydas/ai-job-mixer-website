@@ -5713,7 +5713,7 @@ html body:not(#_s1#_s2#_s3#_s4#_s5#_s6) #pf.pf-light :is(ol.tracks > li,.albums 
 
 html body:not(#_s1#_s2#_s3#_s4#_s5#_s6) #pf.pf-light :is(ol.tracks > li,.albums > .album,.press > li,.feats > .feat,.card-mini) :not(.cov):not(.cov *):not(.th):not(.th *):not(.pl):not(.pl *):not(button.btn):not(.pfb){color:#2D1A30!important}
 html body:not(#_s1#_s2#_s3#_s4#_s5#_s6) #pf.pf-light :is(ol.tracks > li,.albums > .album,.press > li,.feats > .feat,.card-mini) :is(small,p,.meta,.sub,time){color:#33203a!important}
-html body:not(#_s1#_s2#_s3#_s4#_s5#_s6) #pf .album .cov .rec{outline:3px solid var(--cv-ink,#F7EEDC)!important;outline-offset:-3px}
+html body:not(#_s1#_s2#_s3#_s4#_s5#_s6) #pf .album .cov.cov-dark .rec{background:repeating-radial-gradient(circle,#6B5270 0 1.4px,#8D7291 1.4px 2.8px)!important;outline:0!important}
 html body:not(#_s1#_s2#_s3#_s4#_s5#_s6) #pf.pf-light ol.tracks > li{background:#FFFFFF!important}
 html body:not(#_s1#_s2#_s3#_s4#_s5#_s6) #pf section :is(h2,h3){opacity:1!important}
 html body:not(#_s1#_s2#_s3#_s4#_s5#_s6) #pf.pf-dark :is(ol.tracks > li,.albums > .album,.press > li,.feats > .feat,.card-mini){background:color-mix(in srgb,var(--bg) 80%,#FFFAF0)!important;border:1px solid rgba(255,250,240,.3)!important;color:#FFFAF0!important;opacity:1!important}
@@ -5722,7 +5722,7 @@ html body:not(#_s1#_s2#_s3#_s4#_s5#_s6) #pf.pf-dark :is(ol.tracks > li,.albums >
 html body:not(#_s1#_s2#_s3#_s4#_s5#_s6) #pf.pf-dark .trk .tg span{background:rgba(255,250,240,.12)!important;border-color:rgba(255,250,240,.35)!important}
 html body:not(#_s1#_s2#_s3#_s4#_s5#_s6) #pf .album .cov{color:#FFFAF0!important;text-shadow:none}
 </style>
-<script id="studio-2026-12-24-js">(function(){var pf=document.getElementById('pf');if(!pf)return;
+<script id="studio-2026-12-24-js">(function(){var pf=document.getElementById('pf');if(!pf){var tries=0,iv=setInterval(function(){pf=document.getElementById('pf');if(pf||++tries>40){clearInterval(iv);if(pf)start()}},250);}else setTimeout(start,0);
 function rgb(c){c=(c||'').trim();var m=/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(c);if(m){var h=m[1];if(h.length===3)h=h.replace(/./g,'$&$&');return [0,2,4].map(function(i){return parseInt(h.substr(i,2),16)})}
  m=/rgba?\(([^)]+)\)/.exec(c);if(m){var p=m[1].split(',').map(parseFloat);return p.slice(0,3)}return null}
 function lum(c){var v=rgb(c);if(!v)return null;v=v.map(function(x){x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*v[0]+.7152*v[1]+.0722*v[2]}
@@ -5737,4 +5737,31 @@ function fix(){if(busy)return;busy=true;var s=pf.style;
  busy=false}
 fix();new MutationObserver(function(){fix()}).observe(pf,{attributes:true,attributeFilter:['style']});})();</script>
 
+<style id="studio-contrast-2026-12-24b">
+/* A / B switch: solid cream track, full-strength text */
+html body:not(#_s1#_s2#_s3#_s4#_s5#_s6) .flip{background:#FFFAF0!important;border:1.5px solid rgba(45,26,48,.22)!important}
+html body:not(#_s1#_s2#_s3#_s4#_s5#_s6) .flip button,html body:not(#_s1#_s2#_s3#_s4#_s5#_s6) .flip button *{color:#2D1A30!important;opacity:1!important}
+html body:not(#_s1#_s2#_s3#_s4#_s5#_s6) .flip button b{border-color:#2D1A30!important}
+html body:not(#_s1#_s2#_s3#_s4#_s5#_s6) .flip .thumb{background:#2D1A30!important}
+html body:not(#_s1#_s2#_s3#_s4#_s5#_s6) .flip button[aria-pressed="true"],html body:not(#_s1#_s2#_s3#_s4#_s5#_s6) .flip button[aria-pressed="true"] *{color:#FFFFFF!important}
+html body:not(#_s1#_s2#_s3#_s4#_s5#_s6) .flip button[aria-pressed="true"] b{border-color:#FFFFFF!important}
+</style>
+<script id="studio-contrast-2026-12-24b-js">(function(){
+/* Readability guard for every template and palette: text under 7:1 against its real background, or dim text on a dark surface, becomes pure white or plum. */
+function rgb(c){var m=String(c).match(/[\d.]+/g);if(!m)return null;var v=m.map(Number);if(/color\(srgb/.test(c))v=[v[0]*255,v[1]*255,v[2]*255,v[3]==null?1:v[3]];return v}
+function L(v){var f=function(x){x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)};return .2126*f(v[0])+.7152*f(v[1])+.0722*f(v[2])}
+function cr(a,b){var x=L(a),y=L(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+function bgOf(el){while(el&&el!==document.documentElement){var cs=getComputedStyle(el);if(cs.backgroundImage!=='none'&&!/gradient/.test(cs.backgroundImage))return null;var v=rgb(cs.backgroundColor);if(v&&(v[3]==null||v[3]>.85))return v;el=el.parentElement}return [255,255,255]}
+var W=[255,255,255],P=[45,26,48],busy=false,pf=null,t;
+function run(reset){pf.querySelectorAll('.album .cov').forEach(function(c){var v=rgb(getComputedStyle(c).backgroundColor);c.classList.toggle('cov-dark',!!v&&L(v)<.2)});
+if(reset)pf.querySelectorAll('[data-rd]').forEach(function(e){e.style.removeProperty('color');e.style.removeProperty('transition');e.removeAttribute('data-rd')});
+var all=pf.querySelectorAll('h1,h2,h3,h4,p,span,small,b,strong,em,i,a,button,li,time,div');
+for(var i=0;i<all.length;i++){var e=all[i],own=false;for(var n=e.firstChild;n;n=n.nextSibling)if(n.nodeType===3&&n.nodeValue.trim()){own=true;break}if(!own||e.closest('.flip')||e.hasAttribute('data-rd'))continue;
+var cs=getComputedStyle(e);if(cs.webkitBackgroundClip==='text')continue;var fg=rgb(cs.color),bg=bgOf(e);if(!fg||!bg)continue;
+if(cr(fg,bg)<7||(L(bg)<.1&&L(fg)<.75)){var c=cr(W,bg)>=cr(P,bg)?'#FFFFFF':'#2D1A30';e.style.setProperty('transition','none','important');e.style.setProperty('color',c,'important');e.setAttribute('data-rd','1')}}}
+var needReset=true;function fix(){if(busy)return;busy=true;var rs=needReset;needReset=false;try{run(rs)}catch(err){console.warn('readability guard',err)}setTimeout(function(){busy=false},60)}
+function later(){clearTimeout(t);t=setTimeout(fix,250)}
+function start(){new MutationObserver(function(ms){if(busy)return;for(var k=0;k<ms.length;k++)if(ms[k].target===pf){needReset=true;break}later()}).observe(pf,{attributes:true,attributeFilter:['style','class'],childList:true,subtree:true});setTimeout(fix,600)}
+var tries=0,iv=setInterval(function(){pf=document.getElementById('pf');if(pf||++tries>60){clearInterval(iv);if(pf)start()}},200);
+})();</script>
 </body></html>
