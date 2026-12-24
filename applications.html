@@ -6251,20 +6251,6 @@ html body #home:not(#_a#_b) p.close-eyebrow{font-size:20px!important;line-height
 html body #home:not(#_a#_b) .s-close .close-btn{font-size:17px!important}
 @media (max-width:640px){html body #home:not(#_a#_b) p.close-eyebrow{font-size:18px!important}html body #home:not(#_a#_b) .s-close .close-btn{font-size:16px!important}}
 /* Interview prep: strengths (positive) vs areas to address (negative) */
-html body:not(#_i1#_i2#_i3#_i4#_i5) #viewInterview .rcard:has(> .rh){border-radius:12px}
-html body:not(#_i1#_i2#_i3#_i4#_i5) #viewInterview .rcard:not(.warn):not(.intent):not(.risk):not(.fail):not(.test):not(.weigh):has(> p.rh:first-child){background:#F3E9D7}
-html body:not(#_i1#_i2#_i3#_i4#_i5) #viewInterview .ivpanel .rcard:has(> p.rh){border:0}
-html body:not(#_i1#_i2#_i3#_i4#_i5) #viewInterview .rcard:has(> p.rh:is(:first-child)):is(:not(.warn)) > p.rh{color:#2D1A30}
-html body:not(#_i1#_i2#_i3#_i4#_i5) #viewInterview .rcard.good,html body:not(#_i1#_i2#_i3#_i4#_i5) #viewInterview .rcard.r-pos{background:#DCEBE6!important;border-left:6px solid #3F8F86!important}
-html body:not(#_i1#_i2#_i3#_i4#_i5) #viewInterview .rcard.warn,html body:not(#_i1#_i2#_i3#_i4#_i5) #viewInterview .rcard.fail,html body:not(#_i1#_i2#_i3#_i4#_i5) #viewInterview .rcard.r-neg{background:#F8DFCF!important;border-left:6px solid #C8642E!important}
-html body:not(#_i1#_i2#_i3#_i4#_i5) #viewInterview .rcard.intent{background:#DCEBE6!important;border-left:6px solid #3F8F86!important}
-html body:not(#_i1#_i2#_i3#_i4#_i5) #viewInterview .rcard.risk{background:#F1F2C8!important;border-left:6px solid #A9AD3F!important}
-html body:not(#_i1#_i2#_i3#_i4#_i5) #viewInterview .rcard.test,html body:not(#_i1#_i2#_i3#_i4#_i5) #viewInterview .rcard.r-lav{background:#EADCF0!important;border-left:6px solid #6B5270!important}
-html body:not(#_i1#_i2#_i3#_i4#_i5) #viewInterview .rcard.r-plum{background:#2D1A30!important;color:#F7EEDC!important}
-html body:not(#_i1#_i2#_i3#_i4#_i5) #viewInterview .rcard.r-plum *{color:#F7EEDC!important}
-html body:not(#_i1#_i2#_i3#_i4#_i5) #viewInterview .rcard.r-plum svg *{stroke:#CEB6D6}
-html body:not(#_i1#_i2#_i3#_i4#_i5) #viewInterview .rcard :is(p,li,span,small,b){overflow-wrap:anywhere}
-html body:not(#_i1#_i2#_i3#_i4#_i5) #viewInterview .rcard{min-width:0;overflow:visible}
 /* Find jobs: space between role cards */
 html body #fList{display:flex!important;flex-direction:column;gap:16px}
 /* Applications: arm + spin follow the Sound button, not hover */
@@ -6330,5 +6316,61 @@ html body #viewSalary .sb-cost.r24 h2{font-size:28px;line-height:36px;margin:0 0
     sc.classList.add('r24');draw();base&&base.addEventListener('input',draw);}
 })();
 </script>
+
+<style id="round-2026-12-24b">
+/* ===== Interview prep, What they test + Your pack: rebuilt with the site's own blocks (plum band, split panel, chips). No side stripes. ===== */
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .rcard{border:0!important;border-left:0!important;box-shadow:none!important;border-radius:16px!important;background:#F3E9D7!important;color:#2D1A30!important;padding:24px!important}
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .rcard > p.rh{font:700 18px/1.3 "Inter Tight",Inter,sans-serif!important;color:#2D1A30!important;margin:0 0 16px!important;display:flex;align-items:center;gap:8px}
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .rcard :is(p,li,span,small,b){overflow-wrap:anywhere}
+/* Match score: plum band like the Offer page */
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .mscore{background:#2D1A30!important;color:#F7EEDC!important;border:0!important;border-radius:16px!important;padding:24px 28px!important}
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .mscore .msh span{color:#CEB6D6!important;font:600 15px/1.3 Inter,sans-serif!important}
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .mscore #ivScore{color:#E1E58A!important;font:800 56px/1 "Inter Tight",Inter,sans-serif!important}
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .mscore .mbar{background:#4a3350!important}
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .mscore .mbar i{background:#CEB6D6!important}
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .mscore .note{color:#E9DCC3!important}
+/* Strengths vs areas: one split panel, plum half = what you bring, cream half = what to prepare */
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .sgrid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:0!important;border-radius:16px;overflow:hidden;background:#F3E9D7}
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .sgrid > .rcard{border-radius:0!important}
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .sgrid > .r-pos{background:#CEB6D6!important}
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .sgrid > .r-neg{background:#F7EEDC!important}
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .rcard > p.rh[data-n]::after{content:attr(data-n);font:700 13px/24px Inter,sans-serif;min-width:24px;height:24px;border-radius:12px;text-align:center;padding:0 8px;background:#2D1A30;color:#F7EEDC}
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .r-neg > p.rh[data-n]::after{background:#E8894A;color:#2D1A30}
+/* Practical questions: one strip, no inner cards */
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .eu-q{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;background:#F3E9D7;border-radius:16px;overflow:hidden}
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .eu-q > .rcard{background:transparent!important;border-radius:0!important}
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .eu-q > .rcard:nth-child(even){background:#EADFCB!important}
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .eu-q > .rcard > p.rh{font-size:15px!important;color:#6B5270!important;margin-bottom:8px!important}
+/* What they look for: intent + risk as plum tiles, failure + test side by side */
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .rgrid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important}
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .rgrid > :is(.intent,.risk){background:#2D1A30!important;color:#F7EEDC!important}
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .rgrid > :is(.intent,.risk) *{color:#F7EEDC!important}
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .rgrid > :is(.intent,.risk) > p.rh{color:#CEB6D6!important;font-size:15px!important}
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .rgrid > .fail{background:#F7EEDC!important}
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .rgrid > .test{background:#CEB6D6!important}
+/* ===== Your pack: best answer leads, then the tracks, then what to do next ===== */
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .pack{display:grid!important;grid-template-columns:1fr 1fr!important;grid-template-areas:"best best" "trk trk" "again before" "bring ask"!important;gap:16px!important}
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .pack > .rcard:nth-child(1){grid-area:trk;background:#F3E9D7!important}
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .pack > .rcard:nth-child(2){grid-area:best;background:#2D1A30!important;color:#F7EEDC!important;padding:32px!important}
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .pack > .rcard:nth-child(2) > p.rh{color:#CEB6D6!important;font:600 15px/1.3 Inter,sans-serif!important}
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .pack > .rcard:nth-child(2) .best{font:italic 400 clamp(20px,2vw,26px)/1.5 Newsreader,Georgia,serif!important;color:#F7EEDC!important;margin:0!important;max-width:900px}
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .pack > .rcard:nth-child(2) .best:empty::before{content:"Answer a question in Practise and your strongest answer shows here.";font-style:normal;color:#CEB6D6}
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .pack > .rcard:nth-child(3){grid-area:again;background:#F7EEDC!important}
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .pack > .rcard:nth-child(4){grid-area:bring;background:transparent!important;padding:8px 4px!important}
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .pack > .rcard:nth-child(5){grid-area:ask;background:transparent!important;padding:8px 4px!important}
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .pack > .rcard:nth-child(6){grid-area:before;background:#CEB6D6!important;color:#2D1A30!important}
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .pack > .rcard:nth-child(6) *{color:#2D1A30!important}
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .pack #ivRes{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important;gap:12px!important}
+html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .pack #ivRes:empty::before{content:"Your tracks show here after you practise.";color:#6B5270}
+@media (max-width:760px){
+ html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview :is(.sgrid,.rgrid){grid-template-columns:1fr!important}
+ html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .eu-q{grid-template-columns:1fr 1fr!important}
+ html body:not(#_j1#_j2#_j3#_j4#_j5#_j6) #viewInterview .pack{grid-template-columns:1fr!important;grid-template-areas:"best" "trk" "again" "before" "bring" "ask"!important}
+}
+/* Home: closing eyebrow bigger again */
+html body #home:not(#_a#_b#_c) p.close-eyebrow{font-size:28px!important;line-height:36px!important;letter-spacing:-.01em!important}
+@media (max-width:640px){html body #home:not(#_a#_b#_c) p.close-eyebrow{font-size:22px!important;line-height:30px!important}}
+</style>
+<script id="round-2026-12-24b-js">(function(){function n(){document.querySelectorAll('#viewInterview .sgrid > .rcard').forEach(function(c){var h=c.querySelector('.rh'),k=c.querySelectorAll('li').length;if(h&&k&&h.getAttribute('data-n')!=String(k))h.setAttribute('data-n',k)})}n();var v=document.getElementById('viewInterview');if(v)new MutationObserver(n).observe(v,{childList:true,subtree:true});})();</script>
 
 </body></html>

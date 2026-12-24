@@ -5700,6 +5700,13 @@ html body .ws .room .obj>.tag{background:rgba(18,10,20,.84)!important;font-size:
 <style id="studio-2026-12-24">
 /* Tonearm rests on the record, not beside it */
 html body #pf .deck .arm{transform-origin:78% 11.25%!important;transform:rotate(2deg)!important;transition:transform .5s cubic-bezier(.2,.7,.2,1)!important;z-index:4!important}
+/* Light palettes: project rows sit on cream paper so they stand off the page; number tiles always plum */
+html body:not(#_s1#_s2#_s3#_s4#_s5) #pf.pf-light ol.tracks > li{background:#FFFAF0!important;border-color:rgba(45,26,48,.18)!important}
+html body:not(#_s1#_s2#_s3#_s4#_s5) #pf.pf-light ol.tracks > li :is(small,.meta){color:#4a3350!important}
+html body:not(#_s1#_s2#_s3#_s4#_s5) #pf .trk .th:not([style*="url("]){background:#2D1A30!important;color:#F7EEDC!important}
+html body:not(#_s1#_s2#_s3#_s4#_s5) #pf .trk .th:not([style*="url("]) i{background:#F7EEDC!important;color:#2D1A30!important}
+html body:not(#_s1#_s2#_s3#_s4#_s5) #pf.pf-light .trk .tg span{background:#F3E9D7!important;border-color:rgba(45,26,48,.25)!important;color:#2D1A30!important}
+html body:not(#_s1#_s2#_s3#_s4#_s5) #pf.pf-light .trk .pl{background:#2D1A30!important;color:#F7EEDC!important}
 </style>
 <script id="studio-2026-12-24-js">(function(){var pf=document.getElementById('pf');if(!pf)return;
 function rgb(c){c=(c||'').trim();var m=/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(c);if(m){var h=m[1];if(h.length===3)h=h.replace(/./g,'$&$&');return [0,2,4].map(function(i){return parseInt(h.substr(i,2),16)})}
@@ -5708,7 +5715,7 @@ function lum(c){var v=rgb(c);if(!v)return null;v=v.map(function(x){x/=255;return
 var busy=false;
 function setv(s,k,v){if((s.getPropertyValue(k)||'').trim()!==v)s.setProperty(k,v)}
 function fix(){if(busy)return;busy=true;var s=pf.style;
- var bg=s.getPropertyValue('--bg'),L=lum(bg);
+ var bg=s.getPropertyValue('--bg'),L=lum(bg);var lt=L!==null&&L>.35;if(pf.classList.contains('pf-light')!==lt)pf.classList.toggle('pf-light',lt);
  if(L!==null&&L>.35){setv(s,'--surface','rgba(45,26,48,.14)');setv(s,'--line','rgba(45,26,48,.28)');
    if((s.getPropertyValue('--muted')||'').trim().toLowerCase()!=='#2d1a30')setv(s,'--muted','#3f2a44')}
  [['--hero-ink','--hero-on'],['--acc','--acc-ink'],['--acc2','--acc2-ink']].forEach(function(p){var l=lum(s.getPropertyValue(p[0]));if(l===null)return;
