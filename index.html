@@ -6242,4 +6242,93 @@ html body .ws .room .obj>.tag{background:rgba(18,10,20,.84)!important;font-size:
   html body:not(#_a#_b) #viewWork .tool-tabs{flex-wrap:wrap!important;overflow:visible!important}
 }
 </style>
+<style id="round-2026-12-24">
+/* Home: record flips to face B in Side B; centre letter stays upright */
+body.rec-at-b:not(.rec-at-about) #homeStage .flip2{transform:rotateY(180deg)!important;transition:transform .6s cubic-bezier(.3,.7,.3,1)!important}
+#homeStage .disc .label{transform-origin:50% 50%}
+/* Home: closing section */
+html body #home:not(#_a#_b) p.close-eyebrow{font-size:20px!important;line-height:28px!important}
+html body #home:not(#_a#_b) .s-close .close-btn{font-size:17px!important}
+@media (max-width:640px){html body #home:not(#_a#_b) p.close-eyebrow{font-size:18px!important}html body #home:not(#_a#_b) .s-close .close-btn{font-size:16px!important}}
+/* Interview prep: strengths (positive) vs areas to address (negative) */
+html body:not(#_i1#_i2#_i3#_i4#_i5) #viewInterview .rcard:has(> .rh){border-radius:12px}
+html body:not(#_i1#_i2#_i3#_i4#_i5) #viewInterview .rcard:not(.warn):not(.intent):not(.risk):not(.fail):not(.test):not(.weigh):has(> p.rh:first-child){background:#F3E9D7}
+html body:not(#_i1#_i2#_i3#_i4#_i5) #viewInterview .ivpanel .rcard:has(> p.rh){border:0}
+html body:not(#_i1#_i2#_i3#_i4#_i5) #viewInterview .rcard:has(> p.rh:is(:first-child)):is(:not(.warn)) > p.rh{color:#2D1A30}
+html body:not(#_i1#_i2#_i3#_i4#_i5) #viewInterview .rcard.good,html body:not(#_i1#_i2#_i3#_i4#_i5) #viewInterview .rcard.r-pos{background:#DCEBE6!important;border-left:6px solid #3F8F86!important}
+html body:not(#_i1#_i2#_i3#_i4#_i5) #viewInterview .rcard.warn,html body:not(#_i1#_i2#_i3#_i4#_i5) #viewInterview .rcard.fail,html body:not(#_i1#_i2#_i3#_i4#_i5) #viewInterview .rcard.r-neg{background:#F8DFCF!important;border-left:6px solid #C8642E!important}
+html body:not(#_i1#_i2#_i3#_i4#_i5) #viewInterview .rcard.intent{background:#DCEBE6!important;border-left:6px solid #3F8F86!important}
+html body:not(#_i1#_i2#_i3#_i4#_i5) #viewInterview .rcard.risk{background:#F1F2C8!important;border-left:6px solid #A9AD3F!important}
+html body:not(#_i1#_i2#_i3#_i4#_i5) #viewInterview .rcard.test,html body:not(#_i1#_i2#_i3#_i4#_i5) #viewInterview .rcard.r-lav{background:#EADCF0!important;border-left:6px solid #6B5270!important}
+html body:not(#_i1#_i2#_i3#_i4#_i5) #viewInterview .rcard.r-plum{background:#2D1A30!important;color:#F7EEDC!important}
+html body:not(#_i1#_i2#_i3#_i4#_i5) #viewInterview .rcard.r-plum *{color:#F7EEDC!important}
+html body:not(#_i1#_i2#_i3#_i4#_i5) #viewInterview .rcard.r-plum svg *{stroke:#CEB6D6}
+html body:not(#_i1#_i2#_i3#_i4#_i5) #viewInterview .rcard :is(p,li,span,small,b){overflow-wrap:anywhere}
+html body:not(#_i1#_i2#_i3#_i4#_i5) #viewInterview .rcard{min-width:0;overflow:visible}
+/* Find jobs: space between role cards */
+html body #fList{display:flex!important;flex-direction:column;gap:16px}
+/* Applications: arm + spin follow the Sound button, not hover */
+html body .ws .room:not(.music-on) #player .platter .rot{animation-play-state:paused!important}
+html body .ws #player .arm{transition:transform .6s cubic-bezier(.2,.7,.2,1)!important}
+html body .ws .room:not(.music-on) #player:is(:hover,:focus-visible) .arm,html body .ws .room:not(.music-on) #player .arm{transform:rotate(-20deg)!important}
+html body .ws .room.music-on #player .arm{transform:rotate(14deg)!important}
+/* Applications: lower shelf sits closer to the top one */
+html body .ws .plank+.plank{margin-top:0!important}
+html body .ws .shelf{top:12%!important}
+/* Applications: an empty shelf grows a cobweb */
+html body .ws .plank:not(:has(.sleeve)){background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none' stroke='%23CEB6D6' stroke-opacity='.55' stroke-width='1'%3E%3Cpath d='M0 0L120 120M0 0L120 60M0 0L60 120M0 0L120 20M0 0L20 120'/%3E%3Cpath d='M30 4Q28 18 4 30M58 8Q52 36 8 58M86 12Q76 54 12 86M112 18Q100 70 18 112'/%3E%3C/svg%3E") left top/min(46%,150px) auto no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' fill='none' stroke='%23CEB6D6' stroke-opacity='.55' stroke-width='1'%3E%3Cpath d='M120 0L0 120M120 0L0 60M120 0L60 120M120 0L0 20M120 0L100 120'/%3E%3Cpath d='M90 4Q92 18 116 30M62 8Q68 36 112 58M34 12Q44 54 108 86M8 18Q20 70 102 112'/%3E%3C/svg%3E") right top/min(34%,110px) auto no-repeat}
+html body .ws .plank:not(:has(.sleeve))::before{content:"Empty shelf";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:500 13px/1 Inter,sans-serif;color:rgba(247,238,220,.6)}
+/* Offer & salary: the cost, rebuilt as a plain side-by-side */
+html body #viewSalary .sb-cost.r24{margin-top:40px}
+html body #viewSalary .sb-cost.r24 h2{font-size:28px;line-height:36px;margin:0 0 16px}
+.r24-wrap{display:grid;grid-template-columns:1fr 1fr;border-radius:16px;overflow:hidden;border:1px solid #2D1A30}
+.r24-side{padding:28px 28px 24px}
+.r24-side.a{background:#F7EEDC;color:#2D1A30}
+.r24-side.b{background:#2D1A30;color:#F7EEDC}
+.r24-tag{display:inline-block;font:600 13px/1 Inter,sans-serif;letter-spacing:.06em;padding:8px 12px;border-radius:999px;margin-bottom:16px}
+.r24-side.a .r24-tag{background:#E8D9BE;color:#6B5270}
+.r24-side.b .r24-tag{background:#CEB6D6;color:#2D1A30}
+.r24-num{font:800 44px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 4px}
+.r24-side.a .r24-num{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#C8642E}
+.r24-sub{font:500 15px/1.4 Inter,sans-serif;opacity:.8;margin:0 0 20px}
+.r24-side ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.r24-side li{display:grid;grid-template-columns:28px 1fr;gap:8px;font:400 16px/1.5 Inter,sans-serif}
+.r24-side li i{font:700 13px/28px Inter,sans-serif;font-style:normal;width:28px;height:28px;border-radius:50%;text-align:center}
+.r24-side.a li i{background:#E8D9BE;color:#6B5270}
+.r24-side.b li i{background:#CEB6D6;color:#2D1A30}
+.r24-gap{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;background:#E1E58A;color:#2D1A30;padding:16px 28px;font:500 16px/1.4 Inter,sans-serif}
+.r24-gap b{font:800 24px/1.2 "Inter Tight",Inter,sans-serif}
+@media (max-width:760px){.r24-wrap{grid-template-columns:1fr}.r24-side{padding:24px 20px}.r24-num{font-size:36px}.r24-gap{padding:16px 20px}}
+</style>
+<script id="round-2026-12-24-js">
+(function(){
+  /* Home record: face B in Side B, letters upright */
+  var sb=document.getElementById('side-b'),ab=document.querySelector('#home .hs-about'),st=document.getElementById('homeStage');
+  if(sb&&st){var on=null,raf=0;
+    function chk(){raf=0;var v=sb.getBoundingClientRect().top<=innerHeight*.35;if(v!==on){on=v;document.body.classList.toggle('rec-at-b',v)}}
+    addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(chk)},{passive:true});addEventListener('resize',chk);chk();
+    var txt=st.querySelectorAll('.disc .label'),last='';
+    (function up(){var d=st.querySelector('.disc'),m=d&&/rotate\((-?[\d.]+)deg\)/.exec(d.style.transform||''),k=m?m[1]:'0';
+      if(k!==last){last=k;txt.forEach(function(t){t.style.transform='rotate('+(-parseFloat(k))+'deg)'})}requestAnimationFrame(up)})();}
+  /* Interview prep: tag strengths as positive */
+  function tagIv(){document.querySelectorAll('#viewInterview .rcard').forEach(function(c){var h=c.querySelector('.rh');if(!h)return;var t=h.textContent.trim().toLowerCase();
+    if(/strength|best answer|went well/.test(t))c.classList.add('r-pos');
+    else if(/address|practise again|failure/.test(t))c.classList.add('r-neg');
+    else if(/how each track|questions to ask|bring these/.test(t))c.classList.add('r-lav');
+    else if(/before the interview/.test(t))c.classList.add('r-plum');})}
+  tagIv();var iv=document.getElementById('viewInterview');if(iv)new MutationObserver(function(){tagIv()}).observe(iv,{childList:true,subtree:true,attributes:false});
+  /* Offer & salary: rebuild the cost block */
+  var sc=document.querySelector('#viewSalary .sb-cost');
+  if(sc&&!sc.classList.contains('r24')){
+    var base=document.getElementById('sBase');
+    function k(n){return '€'+Math.round(n).toLocaleString('en-GB')}
+    function draw(){var o=base?+base.value||54000:54000,ask=Math.max(o,62000),g=ask-o;
+      sc.innerHTML='<h2 id="sbCostT">The cost of accepting the first offer</h2><div class="r24-wrap">'+
+      '<div class="r24-side a"><span class="r24-tag">If you say yes now</span><p class="r24-num">'+k(o)+'</p><p class="r24-sub">The first number on the table</p><ol><li><i>1</i>Every future raise builds on this lower base.</li><li><i>2</i>Bonus and pension are worked out from it too.</li><li><i>3</i>You learn later what others in the role earn.</li></ol></div>'+
+      '<div class="r24-side b"><span class="r24-tag">If you ask</span><p class="r24-num">'+k(ask)+'</p><p class="r24-sub">Inside the fair range for this role</p><ol><li><i>1</i>You know the fair range before you reply.</li><li><i>2</i>You ask with a script in your own words.</li><li><i>3</i>You practise the call with Sunil first.</li></ol></div>'+
+      '<p class="r24-gap"><span>One conversation is worth</span><b>'+k(g)+' a year · '+k(g*5)+' over five years</b></p></div>';}
+    sc.classList.add('r24');draw();base&&base.addEventListener('input',draw);}
+})();
+</script>
+
 </body></html>

@@ -3331,4 +3331,13 @@ html body .ws .room .obj>.tag{background:rgba(18,10,20,.84)!important;font-size:
   html body:not(#_a#_b) #viewWork .tool-tabs{flex-wrap:wrap!important;overflow:visible!important}
 }
 </style>
+<script id="remote-regions-2026-12-24">(function(){var sel=document.getElementById('rjWhere'),g=document.getElementById('boards');if(!sel||!g)return;
+var R=[['any','All regions'],['europe','Europe'],['north-america','North America'],['latin-america','Latin America'],['asia','Asia'],['south-asia','South Asia'],['middle-east','Middle East'],['africa','Africa'],['oceania','Oceania']];
+sel.innerHTML=R.map(function(r){return '<option value="'+r[0]+'">'+r[1]+'</option>'}).join('');
+var lab=document.getElementById('rjLive');if(lab)lab.textContent='Your region';
+function ok(c,v){var r=c.getAttribute('data-reach');if(v==='any')return true;if(r==='world'||r==='mixed')return true;if(v==='europe')return r==='europe';if(v==='north-america')return r==='us';return false}
+function apply(){var v=sel.value;g.querySelectorAll('.xp-card').forEach(function(c){if(ok(c,v))c.removeAttribute('data-hide-live');else c.setAttribute('data-hide-live','')});try{localStorage.setItem('aijm_region',v)}catch(e){}}
+try{var s=localStorage.getItem('aijm_region');if(s&&R.some(function(r){return r[0]===s}))sel.value=s;else sel.value='any'}catch(e){sel.value='any'}
+sel.addEventListener('change',function(e){e.stopImmediatePropagation();apply()},true);apply();})();</script>
+
 </body></html>
