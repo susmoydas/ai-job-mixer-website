@@ -5862,7 +5862,7 @@ html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8#_s9) #pf .bcv-f:nth-child(3n+3) :
 /* Now playing: disc sits on a white ring so it reads on lavender; content fills the card instead of floating at the top. */
 html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8#_s9) #pf .bcv-f:has(.bcv-song){display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:20px!important}
 html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8#_s9) #pf .bcv-song{display:flex!important;align-items:center!important;gap:20px!important;margin-top:auto!important}
-html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8#_s9) #pf .bcv-disc{width:88px!important;height:88px!important;flex:0 0 88px!important;border-radius:50%!important;background:#FFFFFF!important;padding:6px!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important}
+html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8#_s9) #pf .bcv-disc{width:88px!important;height:88px!important;flex:0 0 88px!important;border-radius:50%!important;background:transparent!important;padding:0!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important}
 html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8#_s9) #pf .bcv-disc img{width:100%!important;height:100%!important;border-radius:50%!important}
 html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8#_s9) #pf .bcv-song :not(.bcv-disc):not(img){font-size:22px!important;line-height:1.3!important;font-weight:700!important;color:#2D1A30!important}
 </style>
@@ -5881,7 +5881,7 @@ function cr(a,b){var x=L(a),y=L(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05
 function bgOf(el){while(el&&el!==document.documentElement){var v=rgb(getComputedStyle(el).backgroundColor);if(v&&(v[3]==null||v[3]>.85))return v;el=el.parentElement}return [255,255,255]}
 function run(){var pf=document.getElementById('pf');if(!pf)return;
 pf.querySelectorAll('[data-sf]').forEach(function(e){e.style.setProperty('transition','none','important');e.style.removeProperty('background-color');e.style.removeProperty('border-color');e.removeAttribute('data-sf')});
-pf.querySelectorAll('.genres > span,.bcv-f,.bcv-q,.bcv-disc').forEach(function(e){var own=rgb(getComputedStyle(e).backgroundColor);if(!own||own[3]===0)return;var page=bgOf(e.parentElement);if(cr(own,page)>=1.5)return;
+pf.querySelectorAll('.genres > span,.bcv-f,.bcv-q').forEach(function(e){var own=rgb(getComputedStyle(e).backgroundColor);if(!own||own[3]===0)return;var page=bgOf(e.parentElement);if(cr(own,page)>=1.5)return;
 var dark=L(page)<.18,opts=dark?[[247,238,220],[206,182,214]]:[[255,255,255],[45,26,48]],pick=opts[1];for(var q=0;q<opts.length;q++)if(cr(opts[q],page)>=1.5){pick=opts[q];break}var fill='rgb('+pick.join(',')+')';
 e.style.setProperty('transition','none','important');e.style.setProperty('background-color',fill,'important');e.style.setProperty('border-color',fill,'important');e.setAttribute('data-sf','1')})}
 var n=0,iv=setInterval(function(){if(document.getElementById('pf')||++n>60){clearInterval(iv);run();setInterval(function(){if(!document.hidden)run()},700)}},200);
