@@ -6291,7 +6291,7 @@ html body #viewSalary .sb-cost.r24 h2{font-size:28px;line-height:36px;margin:0 0
   /* Home record: face B in Side B, letters upright */
   var sb=document.getElementById('side-b'),ab=document.querySelector('#home .hs-about'),st=document.getElementById('homeStage');
   if(sb&&st){var on=null,raf=0;
-    function chk(){raf=0;var v=sb.getBoundingClientRect().top<=innerHeight*.35;if(v!==on){on=v;document.body.classList.toggle('rec-at-b',v)}}
+    function chk(){raf=0;var v=sb.getBoundingClientRect().top<=innerHeight*.85;if(v!==on){on=v;document.body.classList.toggle('rec-at-b',v)}}
     addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(chk)},{passive:true});addEventListener('resize',chk);chk();
     var txt=st.querySelectorAll('.disc .label'),last='';
     (function up(){var d=st.querySelector('.disc'),m=d&&/rotate\((-?[\d.]+)deg\)/.exec(d.style.transform||''),k=m?m[1]:'0';
@@ -6503,14 +6503,21 @@ try{var sv=localStorage.getItem('aijm_sp');if(sv){pn.querySelector('#spL').value
 /* Home record: in Side B only face B shows (no 3D see-through back to A) */
 body.rec-at-b:not(.rec-at-about) #homeStage .face-a{visibility:hidden!important}
 body.rec-at-b:not(.rec-at-about) #homeStage .face-b{visibility:visible!important}
-body.rec-at-b:not(.rec-at-about) #homeStage .flip2{transform:rotateY(var(--bsw,0deg)) rotateZ(var(--bsz,0deg))!important;transition:transform .15s linear!important}
+body.rec-at-b:not(.rec-at-about) #homeStage .flip2{transform:none!important;transition:none!important}
+body.rec-at-b:not(.rec-at-about) #homeStage .face-b .disc > svg,body.rec-at-b:not(.rec-at-about) #homeStage .face-b .disc .label{rotate:var(--bsz,0deg)}
+body.rec-at-about:not(.rec-at-close) #homeStage .flip2{animation:aflip .7s cubic-bezier(.3,.7,.3,1) both}
+@keyframes aflip{from{rotate:y 180deg}to{rotate:y 0deg}}
+body.rec-at-b:not(.rec-at-about) #homeStage .flip2{animation:bflip .7s cubic-bezier(.3,.7,.3,1) both}
+@keyframes bflip{from{rotate:y -180deg}to{rotate:y 0deg}}
+body.rec-at-b:not(.rec-at-about) #homeStage .disc .label{transform:none!important}
+@media (prefers-reduced-motion:reduce){body.rec-at-b #homeStage .flip2{animation:none!important}}
 body.rec-at-b:not(.rec-at-about) #homeStage .face-b{transform:none!important;backface-visibility:visible!important;-webkit-backface-visibility:visible!important}
 </style>
 <script id="home-side-b-swing-2026-12-25">
 /* Home Side B: record swings with scroll and stays on face B */
 (function(){var sb=document.getElementById('side-b'),fl=document.querySelector('#homeStage .flip2');if(!sb||!fl)return;
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var raf=0;
-function go(){raf=0;var y=-sb.getBoundingClientRect().top;var a=Math.sin(y/260)*38,z=y*0.18;fl.style.setProperty('--bsw',a.toFixed(1)+'deg');fl.style.setProperty('--bsz',(z%360).toFixed(1)+'deg')}
+function go(){raf=0;var y=innerHeight*.85-sb.getBoundingClientRect().top;if(y<0)y=0;fl.style.setProperty('--bsz',(y*0.4%360).toFixed(1)+'deg')}
 addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(go)},{passive:true});go()})();
 </script>
 </body></html>
