@@ -6503,7 +6503,14 @@ try{var sv=localStorage.getItem('aijm_sp');if(sv){pn.querySelector('#spL').value
 /* Home record: in Side B only face B shows (no 3D see-through back to A) */
 body.rec-at-b:not(.rec-at-about) #homeStage .face-a{visibility:hidden!important}
 body.rec-at-b:not(.rec-at-about) #homeStage .face-b{visibility:visible!important}
-body.rec-at-b:not(.rec-at-about) #homeStage .flip2{transform:none!important}
+body.rec-at-b:not(.rec-at-about) #homeStage .flip2{transform:rotateY(var(--bsw,0deg)) rotateZ(var(--bsz,0deg))!important;transition:transform .15s linear!important}
 body.rec-at-b:not(.rec-at-about) #homeStage .face-b{transform:none!important;backface-visibility:visible!important;-webkit-backface-visibility:visible!important}
 </style>
+<script id="home-side-b-swing-2026-12-25">
+/* Home Side B: record swings with scroll and stays on face B */
+(function(){var sb=document.getElementById('side-b'),fl=document.querySelector('#homeStage .flip2');if(!sb||!fl)return;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var raf=0;
+function go(){raf=0;var y=-sb.getBoundingClientRect().top;var a=Math.sin(y/260)*38,z=y*0.18;fl.style.setProperty('--bsw',a.toFixed(1)+'deg');fl.style.setProperty('--bsz',(z%360).toFixed(1)+'deg')}
+addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(go)},{passive:true});go()})();
+</script>
 </body></html>
