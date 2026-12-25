@@ -5820,11 +5820,6 @@ html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8) #pf .genres > span:nth-child(6n+
 html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8) #pf .genres > span:nth-child(6n+6){background:#F8DFCF!important}
 @media (max-width:520px){html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8) #pf .press > li{grid-template-columns:1fr!important} html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8) #pf .press > li .y{justify-content:flex-start!important;padding:12px 24px!important;font-size:16px!important}}
 </style>
-<style id="studio-label-2026-12-25">
-/* Vinyl centre label: its colour follows the palette, so the text sits on its own plum pill and always reads. */
-html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8#_s9) #pf .lbl .in{background:#2D1A30!important;color:#FFFFFF!important;border-radius:12px!important;padding:4px 8px!important}
-html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8#_s9) #pf .lbl .in *{color:#FFFFFF!important}
-</style>
 <style id="studio-media-2026-12-25">
 /* Photos: white polaroid frames, demo photos, camera icon on a solid plum disc. */
 html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8#_s9) #pf .wall .pol{background:#FFFFFF!important;border:1.5px solid rgba(45,26,48,.14)!important}
@@ -5871,4 +5866,24 @@ html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8#_s9) #pf .bcv-disc{width:88px!imp
 html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8#_s9) #pf .bcv-disc img{width:100%!important;height:100%!important;border-radius:50%!important}
 html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8#_s9) #pf .bcv-song :not(.bcv-disc):not(img){font-size:22px!important;line-height:1.3!important;font-weight:700!important;color:#2D1A30!important}
 </style>
+<style id="studio-surface-2026-12-25">
+/* Experience vinyl on light covers: visible grooves and a cream label instead of a flat black disc. */
+html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8#_s9#_s10) #pf .album .cov:not(.cov-dark) .rec{background:radial-gradient(circle,#F7EEDC 0 17%,#2D1A30 17% 20%,transparent 20%),repeating-radial-gradient(circle,#2D1A30 0 1.6px,#5A4560 1.6px 3.2px)!important;outline:0!important}
+/* Vinyl centre label: no extra pill; the label keeps its own shape and clips its text. */
+html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8#_s9#_s10) #pf .lbl .in{background:transparent!important;padding:0!important;border-radius:0!important}
+html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8#_s9#_s10) #pf .lbl{overflow:hidden!important}
+</style>
+<script id="studio-surface-2026-12-25-js">(function(){
+/* Surfaces (chips, fact cards, quote card) that end up the same colour as the page get a contrasting fill. The readability guard then sets the text colour. */
+function rgb(c){var m=String(c).match(/[\d.]+/g);if(!m)return null;var v=m.map(Number);if(/color\(srgb/.test(c))v=[v[0]*255,v[1]*255,v[2]*255,v[3]==null?1:v[3]];return v}
+function L(v){var f=function(x){x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)};return .2126*f(v[0])+.7152*f(v[1])+.0722*f(v[2])}
+function cr(a,b){var x=L(a),y=L(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+function bgOf(el){while(el&&el!==document.documentElement){var v=rgb(getComputedStyle(el).backgroundColor);if(v&&(v[3]==null||v[3]>.85))return v;el=el.parentElement}return [255,255,255]}
+function run(){var pf=document.getElementById('pf');if(!pf)return;
+pf.querySelectorAll('[data-sf]').forEach(function(e){e.style.setProperty('transition','none','important');e.style.removeProperty('background-color');e.style.removeProperty('border-color');e.removeAttribute('data-sf')});
+pf.querySelectorAll('.genres > span,.bcv-f,.bcv-q,.bcv-disc').forEach(function(e){var own=rgb(getComputedStyle(e).backgroundColor);if(!own||own[3]===0)return;var page=bgOf(e.parentElement);if(cr(own,page)>=1.5)return;
+var dark=L(page)<.18,opts=dark?[[247,238,220],[206,182,214]]:[[255,255,255],[45,26,48]],pick=opts[1];for(var q=0;q<opts.length;q++)if(cr(opts[q],page)>=1.5){pick=opts[q];break}var fill='rgb('+pick.join(',')+')';
+e.style.setProperty('transition','none','important');e.style.setProperty('background-color',fill,'important');e.style.setProperty('border-color',fill,'important');e.setAttribute('data-sf','1')})}
+var n=0,iv=setInterval(function(){if(document.getElementById('pf')||++n>60){clearInterval(iv);run();setInterval(function(){if(!document.hidden)run()},700)}},200);
+})();</script>
 </body></html>
