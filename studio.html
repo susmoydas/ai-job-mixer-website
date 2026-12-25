@@ -5825,4 +5825,25 @@ html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8) #pf .genres > span:nth-child(6n+
 html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8#_s9) #pf .lbl .in{background:#2D1A30!important;color:#FFFFFF!important;border-radius:12px!important;padding:4px 8px!important}
 html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8#_s9) #pf .lbl .in *{color:#FFFFFF!important}
 </style>
+<style id="studio-media-2026-12-25">
+/* Photos: white polaroid frames, demo photos, camera icon on a solid plum disc. */
+html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8#_s9) #pf .wall .pol{background:#FFFFFF!important;border:1.5px solid rgba(45,26,48,.14)!important}
+html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8#_s9) #pf .wall .pol .cap{color:#2D1A30!important;background:transparent!important}
+html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8#_s9) #pf .wall .pol .img{background-size:cover!important;background-position:center!important}
+html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8#_s9) #pf .wall .pol .ph{background:#2D1A30!important;color:#FFFFFF!important;border-radius:999px!important;width:36px!important;height:36px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;opacity:1!important}
+html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8#_s9) #pf .wall .pol .ph svg{color:#FFFFFF!important;stroke:#FFFFFF!important;width:18px;height:18px}
+/* Videos: solid plum platform tag and title bar with white text, demo poster behind. */
+html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8#_s9) #pf .reels .reel{background-size:cover!important;background-position:center!important}
+html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8#_s9) #pf .reels .reel .plat,html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8#_s9) #pf .reels .reel .rt{background:#2D1A30!important;color:#FFFFFF!important;opacity:1!important;backdrop-filter:none!important}
+html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8#_s9) #pf .reels .reel .play{background:#FFFFFF!important;color:#2D1A30!important}
+</style>
+<script id="studio-media-2026-12-25-js">(function(){
+var IMG=[1181396,2774556,3184465,3183150,1181622,3184418,3184292,3182812,1709003,2833037,3183197,1181406,3184360,7648047,2608517],VID=[2833037,3182812,1709003,2774556,1181622,2608517];
+function u(i,w){return 'url("https://images.pexels.com/photos/'+i+'/pexels-photo-'+i+'.jpeg?auto=compress&cs=tinysrgb&w='+w+'")'}
+function apply(){var pf=document.getElementById('pf');if(!pf)return;
+pf.querySelectorAll('.wall .pol .img').forEach(function(e,k){if(/url\(/.test(e.getAttribute('style')||'')&&!e.hasAttribute('data-demo'))return;if(e.getAttribute('data-demo')!==String(k)){e.style.setProperty('background-image',u(IMG[k%IMG.length],600),'important');e.setAttribute('data-demo',String(k))}});
+pf.querySelectorAll('.reels .reel').forEach(function(e,k){if(/url\(/.test(e.getAttribute('style')||'')&&!e.hasAttribute('data-demo'))return;if(e.getAttribute('data-demo')!==String(k)){e.style.setProperty('background-image',u(VID[k%VID.length],500),'important');e.setAttribute('data-demo',String(k))}})}
+var t;function later(){clearTimeout(t);t=setTimeout(apply,150)}
+var n=0,iv=setInterval(function(){var pf=document.getElementById('pf');if(pf||++n>60){clearInterval(iv);if(pf){apply();new MutationObserver(later).observe(pf,{childList:true,subtree:true})}}},200);
+})();</script>
 </body></html>
