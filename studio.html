@@ -5735,7 +5735,7 @@ function fix(){if(busy)return;busy=true;var s=pf.style;
  [['--hero-ink','--hero-on'],['--acc','--acc-ink'],['--acc2','--acc2-ink']].forEach(function(p){var l=lum(s.getPropertyValue(p[0]));if(l===null)return;
    setv(s,p[1],l>.4?'#2D1A30':'#FFFAF0')});
  busy=false}
-fix();new MutationObserver(function(){fix()}).observe(pf,{attributes:true,attributeFilter:['style']});})();</script>
+function start(){fix();new MutationObserver(function(){fix()}).observe(pf,{attributes:true,attributeFilter:['style']})}})();</script>
 
 <style id="studio-contrast-2026-12-24b">
 /* A / B switch: solid cream track, full-strength text */
@@ -5755,13 +5755,13 @@ function bgOf(el){while(el&&el!==document.documentElement){var cs=getComputedSty
 var W=[255,255,255],P=[45,26,48],busy=false,pf=null,t;
 function run(reset){pf.querySelectorAll('.album .cov').forEach(function(c){var v=rgb(getComputedStyle(c).backgroundColor);c.classList.toggle('cov-dark',!!v&&L(v)<.2)});
 pf.querySelectorAll('[data-rdb]').forEach(function(e){e.style.removeProperty('background-color');e.removeAttribute('data-rdb')});pf.querySelectorAll('[data-rd]').forEach(function(e){e.style.setProperty('transition','none','important');e.style.removeProperty('color');e.removeAttribute('data-rd')});
-var all=pf.querySelectorAll('h1,h2,h3,h4,p,span,small,b,strong,em,i,a,button,li,time,div');
+var all=pf.querySelectorAll('*:not(svg):not(svg *):not(script):not(style)');
 for(var i=0;i<all.length;i++){var e=all[i],own=false;for(var n=e.firstChild;n;n=n.nextSibling)if(n.nodeType===3&&n.nodeValue.trim()){own=true;break}if(!own||e.closest('.flip'))continue;
 var cs=getComputedStyle(e);if(cs.webkitBackgroundClip==='text')continue;var fg=rgb(cs.color),bg=bgOf(e);if(!fg||!bg)continue;
 if(cr(fg,bg)<7||(L(bg)<.1&&L(fg)<.75)){var c=cr(W,bg)>=cr(P,bg)?'#FFFFFF':'#2D1A30';if(Math.max(cr(W,bg),cr(P,bg))<7){var h=e;while(h&&h!==pf){var hb=rgb(getComputedStyle(h).backgroundColor);if(hb&&(hb[3]==null||hb[3]>.85))break;h=h.parentElement}if(h&&h!==pf){h.style.setProperty('background-color','#2D1A30','important');h.setAttribute('data-rdb','1');c='#FFFFFF'}}e.style.setProperty('transition','none','important');e.style.setProperty('color',c,'important');e.setAttribute('data-rd','1')}}}
 var needReset=true;function fix(){if(busy)return;busy=true;var rs=needReset;needReset=false;try{run(rs)}catch(err){console.warn('readability guard',err)}setTimeout(function(){busy=false},60)}
-function later(){if(t)return;t=setTimeout(function(){t=0;fix()},200)}
-function start(){new MutationObserver(function(ms){if(busy)return;for(var k=0;k<ms.length;k++)if(ms[k].target===pf){needReset=true;break}later()}).observe(pf,{attributes:true,attributeFilter:['style','class'],childList:true,subtree:true});setTimeout(fix,600)}
+var t2;function later(){clearTimeout(t2);t2=setTimeout(function(){needReset=true;fix()},500);if(t)return;t=setTimeout(function(){t=0;fix()},200)}
+function start(){new MutationObserver(function(ms){if(busy)return;var real=false;for(var k=0;k<ms.length;k++){var m=ms[k];if(m.type==='attributes'&&m.attributeName==='style'&&m.target.classList&&(m.target.classList.contains('spin')||m.target.closest('.rec,.flip')))continue;real=true;if(m.target===pf)needReset=true}if(real)later()}).observe(pf,{attributes:true,attributeFilter:['style','class','data-side','hidden','aria-pressed'],childList:true,subtree:true});setTimeout(fix,600);setInterval(function(){if(document.hidden)return;needReset=true;fix()},900);pf.addEventListener('transitionend',function(){later()},true);document.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('.flip,[role=radio],[role=tab]')){needReset=true;setTimeout(later,350);setTimeout(later,900)}},true)}
 var tries=0,iv=setInterval(function(){pf=document.getElementById('pf');if(pf||++tries>60){clearInterval(iv);if(pf)start()}},200);
 })();</script>
 <style id="studio-white-cards-2026-12-24">
@@ -5819,5 +5819,10 @@ html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8) #pf .genres > span:nth-child(6n+
 html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8) #pf .genres > span:nth-child(6n+5){background:#F7EEDC!important}
 html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8) #pf .genres > span:nth-child(6n+6){background:#F8DFCF!important}
 @media (max-width:520px){html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8) #pf .press > li{grid-template-columns:1fr!important} html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8) #pf .press > li .y{justify-content:flex-start!important;padding:12px 24px!important;font-size:16px!important}}
+</style>
+<style id="studio-label-2026-12-25">
+/* Vinyl centre label: its colour follows the palette, so the text sits on its own plum pill and always reads. */
+html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8#_s9) #pf .lbl .in{background:#2D1A30!important;color:#FFFFFF!important;border-radius:12px!important;padding:4px 8px!important}
+html body:not(#_s1#_s2#_s3#_s4#_s5#_s6#_s7#_s8#_s9) #pf .lbl .in *{color:#FFFFFF!important}
 </style>
 </body></html>
