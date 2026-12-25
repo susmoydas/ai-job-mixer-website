@@ -6503,5 +6503,7 @@ try{var sv=localStorage.getItem('aijm_sp');if(sv){pn.querySelector('#spL').value
 /* Home record: in Side B only face B shows (no 3D see-through back to A) */
 body.rec-at-b:not(.rec-at-about) #homeStage .face-a{visibility:hidden!important}
 body.rec-at-b:not(.rec-at-about) #homeStage .face-b{visibility:visible!important}
+body.rec-at-b:not(.rec-at-about) #homeStage .flip2{transform:none!important}
+body.rec-at-b:not(.rec-at-about) #homeStage .face-b{transform:none!important;backface-visibility:visible!important;-webkit-backface-visibility:visible!important}
 </style>
 </body></html>
