@@ -3510,4 +3510,11 @@ html body .ws .room .obj>.tag{background:rgba(18,10,20,.84)!important;font-size:
   html body:not(#_a#_b) #viewWork .tool-tabs{flex-wrap:wrap!important;overflow:visible!important}
 }
 </style>
+<style id="mk-arm-2026-12-25">
+/* Tonearm: parked to the right when paused, swings onto the record when playing. */
+html body:not(#_a#_b#_c#_d#_e#_f#_g#_h#_i) .mk5-rig .mk5-player span.mk5-arm{width:52%!important;right:2%!important;top:2%!important;transform-origin:70% 12%!important;transform:rotate(-30deg)!important;transition:transform .9s cubic-bezier(.4,0,.2,1)!important}
+html body:not(#_a#_b#_c#_d#_e#_f#_g#_h#_i) .mk5.playing .mk5-rig .mk5-player span.mk5-arm{transform:rotate(2deg)!important}
+html body .mk5-arm svg path{stroke-width:7!important}
+@media (prefers-reduced-motion:reduce){html body:not(#_a#_b#_c#_d#_e#_f#_g#_h#_i) .mk5-rig .mk5-player span.mk5-arm{transition:none!important}}
+</style>
 </body></html>
